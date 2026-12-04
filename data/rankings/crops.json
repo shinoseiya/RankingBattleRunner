@@ -1,0 +1,138 @@
+[
+  {
+    "id": "rice",
+    "categoryId": "crops",
+    "title": "米（水稲・子実用）の収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2023,
+    "period": "2023年産",
+    "classification": "作物統計・子実用の収穫量",
+    "source": {
+      "name": "農林水産省 東北農政局「令和5年産水稲の生産量」表1",
+      "url": "https://www.maff.go.jp/tohoku/stinfo/bunseki/attach/pdf/maffnabi-54.pdf#page=1"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"niigata","name":"新潟県","shortName":"新潟","reading":"にいがたけん","rank":1,"value":591700,"share":8.3},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":2,"value":540200,"share":7.5},
+      {"entityId":"akita","name":"秋田県","shortName":"秋田","reading":"あきたけん","rank":3,"value":458200,"share":6.4},
+      {"entityId":"yamagata","name":"山形県","shortName":"山形","reading":"やまがたけん","rank":4,"value":359300,"share":5},
+      {"entityId":"miyagi","name":"宮城県","shortName":"宮城","reading":"みやぎけん","rank":5,"value":344700,"share":4.8},
+      {"entityId":"fukushima","name":"福島県","shortName":"福島","reading":"ふくしまけん","rank":6,"value":327600,"share":4.6},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":7,"value":316400,"share":4.4},
+      {"entityId":"tochigi","name":"栃木県","shortName":"栃木","reading":"とちぎけん","rank":8,"value":284200,"share":4},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":9,"value":265700,"share":3.7},
+      {"entityId":"iwate","name":"岩手県","shortName":"岩手","reading":"いわてけん","rank":10,"value":249100,"share":3.5},
+      {"entityId":"aomori","name":"青森県","shortName":"青森","reading":"あおもりけん","rank":11,"value":248700,"share":3.5},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":12,"value":187900,"share":2.6},
+      {"entityId":"toyama","name":"富山県","shortName":"富山","reading":"とやまけん","rank":13,"value":185900,"share":2.6}
+    ]
+  },
+  {
+    "id": "wheat",
+    "categoryId": "crops",
+    "title": "小麦の収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2024,
+    "period": "2024年産",
+    "classification": "作物統計・子実用の収穫量",
+    "source": {
+      "name": "農林水産省「統計データを使いこなして自由研究を攻略しよう！」",
+      "url": "https://www.maff.go.jp/j/kids/kodomo_kasumi/2025/content/toukei.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":714200,"share":69.4},
+      {"entityId":"fukuoka","name":"福岡県","shortName":"福岡","reading":"ふくおかけん","rank":2,"value":52800,"share":5.1},
+      {"entityId":"saga","name":"佐賀県","shortName":"佐賀","reading":"さがけん","rank":3,"value":36200,"share":3.5},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":4,"value":28900,"share":2.8},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":5,"value":23300,"share":2.3}
+    ]
+  },
+  {
+    "id": "buckwheat",
+    "categoryId": "crops",
+    "title": "そばの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・そばの収穫量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":18300,"share":45.8},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":2,"value":3190,"share":8},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":3,"value":3000,"share":7.5},
+      {"entityId":"tochigi","name":"栃木県","shortName":"栃木","reading":"とちぎけん","rank":4,"value":2760,"share":6.9},
+      {"entityId":"yamagata","name":"山形県","shortName":"山形","reading":"やまがたけん","rank":5,"value":2340,"share":5.9}
+    ]
+  },
+  {
+    "id": "tea",
+    "categoryId": "crops",
+    "title": "茶（生葉）の収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・生葉の収穫量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":1,"value":130400,"share":39.4},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":2,"value":129200,"share":39},
+      {"entityId":"mie","name":"三重県","shortName":"三重","reading":"みえけん","rank":3,"value":25800,"share":7.8},
+      {"entityId":"miyazaki","name":"宮崎県","shortName":"宮崎","reading":"みやざきけん","rank":4,"value":14500,"share":4.4},
+      {"entityId":"kyoto","name":"京都府","shortName":"京都","reading":"きょうとふ","rank":5,"value":12600,"share":3.8}
+    ]
+  }
+]

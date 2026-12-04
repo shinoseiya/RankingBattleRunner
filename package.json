@@ -1,0 +1,9 @@
+{
+  "name": "ranking-battle-runner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "test": "node --test tests/core.test.mjs"
+  }
+}

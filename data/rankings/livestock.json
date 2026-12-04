@@ -1,0 +1,130 @@
+[
+  {
+    "id": "dairy_cattle",
+    "categoryId": "livestock",
+    "title": "乳用牛（めす）の飼養頭数",
+    "entityType": "prefecture",
+    "unit": "頭",
+    "year": 2023,
+    "period": "2023年2月1日",
+    "classification": "畜産統計・飼養頭数",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":842700,"share":62.1},
+      {"entityId":"tochigi","name":"栃木県","shortName":"栃木","reading":"とちぎけん","rank":2,"value":54000,"share":4},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":3,"value":43800,"share":3.2},
+      {"entityId":"iwate","name":"岩手県","shortName":"岩手","reading":"いわてけん","rank":4,"value":40200,"share":3},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":5,"value":32900,"share":2.4}
+    ]
+  },
+  {
+    "id": "beef_cattle",
+    "categoryId": "livestock",
+    "title": "肉用牛の飼養頭数",
+    "entityType": "prefecture",
+    "unit": "頭",
+    "year": 2023,
+    "period": "2023年2月1日",
+    "classification": "畜産統計・飼養頭数",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":566400,"share":21.1},
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":2,"value":357800,"share":13.3},
+      {"entityId":"miyazaki","name":"宮崎県","shortName":"宮崎","reading":"みやざきけん","rank":3,"value":260200,"share":9.7},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":4,"value":139100,"share":5.2},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":5,"value":91700,"share":3.4}
+    ]
+  },
+  {
+    "id": "pig",
+    "categoryId": "livestock",
+    "title": "豚の飼養頭数",
+    "entityType": "prefecture",
+    "unit": "頭",
+    "year": 2023,
+    "period": "2023年2月1日",
+    "classification": "畜産統計・飼養頭数",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":1,"value":1153000,"share":12.9},
+      {"entityId":"miyazaki","name":"宮崎県","shortName":"宮崎","reading":"みやざきけん","rank":2,"value":818200,"share":9.1},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":3,"value":759600,"share":8.5},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":4,"value":593700,"share":6.6},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":5,"value":588400,"share":6.6}
+    ]
+  },
+  {
+    "id": "milk",
+    "categoryId": "livestock",
+    "title": "生乳の生産量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2021,
+    "period": "2021年",
+    "classification": "牛乳乳製品統計・生乳生産量",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」生乳生産量",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":4265600,"share":56.2},
+      {"entityId":"tochigi","name":"栃木県","shortName":"栃木","reading":"とちぎけん","rank":2,"value":347879,"share":4.6},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":3,"value":267173,"share":3.5},
+      {"entityId":"iwate","name":"岩手県","shortName":"岩手","reading":"いわてけん","rank":4,"value":211532,"share":2.8},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":5,"value":208496,"share":2.7}
+    ]
+  }
+]

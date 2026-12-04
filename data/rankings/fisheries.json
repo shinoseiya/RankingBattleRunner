@@ -1,0 +1,70 @@
+[
+  {
+    "id": "marine_catch",
+    "categoryId": "fisheries",
+    "title": "海面漁業の漁獲量",
+    "entityType": "prefecture",
+    "unit": "百t",
+    "year": 2022,
+    "period": "2022年",
+    "classification": "海面漁業生産統計・漁獲量（港別水揚げ量と区別）",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "rankScope": "公表表で",
+    "note": "概数。資料の秘匿値は候補に使用していません。",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":8702,"share":30.1},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":2,"value":2710,"share":9.4},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":3,"value":2419,"share":8.4},
+      {"entityId":"miyagi","name":"宮城県","shortName":"宮城","reading":"みやぎけん","rank":4,"value":1700,"share":5.9},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":5,"value":1524,"share":5.3}
+    ]
+  },
+  {
+    "id": "marine_aqua",
+    "categoryId": "fisheries",
+    "title": "海面養殖業の収獲量",
+    "entityType": "prefecture",
+    "unit": "百t",
+    "year": 2022,
+    "period": "2022年",
+    "classification": "海面漁業生産統計・養殖収獲量",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "rankScope": "公表表で",
+    "note": "概数。資料の秘匿値は候補に使用していません。",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":1148,"share":12.6},
+      {"entityId":"hiroshima","name":"広島県","shortName":"広島","reading":"ひろしまけん","rank":2,"value":993,"share":10.9},
+      {"entityId":"miyagi","name":"宮城県","shortName":"宮城","reading":"みやぎけん","rank":3,"value":888,"share":9.7},
+      {"entityId":"aomori","name":"青森県","shortName":"青森","reading":"あおもりけん","rank":4,"value":796,"share":8.7},
+      {"entityId":"ehime","name":"愛媛県","shortName":"愛媛","reading":"えひめけん","rank":5,"value":641,"share":7}
+    ]
+  }
+]

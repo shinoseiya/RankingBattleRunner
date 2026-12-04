@@ -1,0 +1,217 @@
+[
+  {
+    "id": "apple",
+    "categoryId": "fruits",
+    "title": "りんごの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2024,
+    "period": "2024年産",
+    "classification": "果樹生産出荷統計・主産県調査（概数）",
+    "source": {
+      "name": "農林水産省 東北農政局「MAFF NAVI あおもり」",
+      "url": "https://www.maff.go.jp/tohoku/tiiki/aomori/attach/pdf/250908-1.pdf#page=1"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "rankScope": "主産県調査で",
+    "entries": [
+      {"entityId":"aomori","name":"青森県","shortName":"青森","reading":"あおもりけん","rank":1,"value":370500,"share":60.8},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":2,"value":106400,"share":17.5},
+      {"entityId":"iwate","name":"岩手県","shortName":"岩手","reading":"いわてけん","rank":3,"value":36700,"share":6},
+      {"entityId":"yamagata","name":"山形県","shortName":"山形","reading":"やまがたけん","rank":4,"value":32700,"share":5.4},
+      {"entityId":"fukushima","name":"福島県","shortName":"福島","reading":"ふくしまけん","rank":5,"value":19400,"share":3.2},
+      {"entityId":"akita","name":"秋田県","shortName":"秋田","reading":"あきたけん","rank":6,"value":18600,"share":3.1}
+    ]
+  },
+  {
+    "id": "mikan",
+    "categoryId": "fruits",
+    "title": "みかんの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2024,
+    "period": "2024年産",
+    "classification": "果樹生産出荷統計・うんしゅうみかん（概数）",
+    "source": {
+      "name": "農林水産省「令和6年産みかん」図4",
+      "url": "https://www.maff.go.jp/j/tokei/kouhyou/sakumotu/pdf/syukaku_mikan_24.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "rankScope": "主産県調査で",
+    "entries": [
+      {"entityId":"wakayama","name":"和歌山県","shortName":"和歌山","reading":"わかやまけん","rank":1,"value":141700,"share":25.3},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":2,"value":87500,"share":15.6},
+      {"entityId":"ehime","name":"愛媛県","shortName":"愛媛","reading":"えひめけん","rank":3,"value":76100,"share":13.6},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":4,"value":63800,"share":11.4},
+      {"entityId":"saga","name":"佐賀県","shortName":"佐賀","reading":"さがけん","rank":5,"value":29400,"share":5.3}
+    ]
+  },
+  {
+    "id": "strawberry",
+    "categoryId": "fruits",
+    "title": "いちごの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2024,
+    "period": "2024年産",
+    "classification": "作物統計・果実的野菜",
+    "source": {
+      "name": "農林水産省「全国いちご収穫量TOP15県」",
+      "url": "https://www.maff.go.jp/j/pr/aff/2612/spe1_01.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"tochigi","name":"栃木県","shortName":"栃木","reading":"とちぎけん","rank":1,"value":25700,"share":null},
+      {"entityId":"fukuoka","name":"福岡県","shortName":"福岡","reading":"ふくおかけん","rank":2,"value":14400,"share":null},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":3,"value":11100,"share":null},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":4,"value":10500,"share":null},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":5,"value":10100,"share":null},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":6,"value":9970,"share":null},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":7,"value":9600,"share":null},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":8,"value":6590,"share":null},
+      {"entityId":"saga","name":"佐賀県","shortName":"佐賀","reading":"さがけん","rank":9,"value":5790,"share":null},
+      {"entityId":"miyagi","name":"宮城県","shortName":"宮城","reading":"みやぎけん","rank":10,"value":5160,"share":null},
+      {"entityId":"kagawa","name":"香川県","shortName":"香川","reading":"かがわけん","rank":11,"value":3580,"share":null},
+      {"entityId":"gifu","name":"岐阜県","shortName":"岐阜","reading":"ぎふけん","rank":12,"value":3480,"share":null},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":13,"value":2930,"share":null},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":14,"value":2590,"share":null},
+      {"entityId":"fukushima","name":"福島県","shortName":"福島","reading":"ふくしまけん","rank":15,"value":2300,"share":null}
+    ]
+  },
+  {
+    "id": "melon",
+    "categoryId": "fruits",
+    "title": "メロンの作付面積",
+    "entityType": "prefecture",
+    "unit": "ha",
+    "year": 2023,
+    "period": "2023年産",
+    "classification": "作物統計・果実的野菜の作付面積",
+    "source": {
+      "name": "農林水産省 関東農政局「メロンの作付面積と単収」",
+      "url": "https://www.maff.go.jp/kanto/chiikinet/ibaraki/ibarakitokei_bunnseki/attach/pdf/ibarakibunseki-3.pdf#page=3"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "広い",
+    "low": "狭い",
+    "entries": [
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":1,"value":1180,"share":null},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":2,"value":810,"share":null},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":3,"value":786,"share":null},
+      {"entityId":"yamagata","name":"山形県","shortName":"山形","reading":"やまがたけん","rank":4,"value":466,"share":null},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":5,"value":225,"share":null}
+    ]
+  },
+  {
+    "id": "melon_harvest",
+    "categoryId": "fruits",
+    "title": "メロンの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2023,
+    "period": "2023年産",
+    "classification": "作物統計・果実的野菜の収穫量",
+    "source": {
+      "name": "農林水産省 関東農政局「令和5年産メロンの県別収穫量」",
+      "url": "https://www.maff.go.jp/kanto/seisan/engei/yasai/pdf/R7yasai.pdf#page=16"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":1,"value":37500,"share":25.8},
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":2,"value":24100,"share":16.6},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":3,"value":19400,"share":13.4},
+      {"entityId":"yamagata","name":"山形県","shortName":"山形","reading":"やまがたけん","rank":4,"value":9790,"share":6.7},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":5,"value":8890,"share":6.1},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":6,"value":8060,"share":5.6},
+      {"entityId":"aomori","name":"青森県","shortName":"青森","reading":"あおもりけん","rank":7,"value":7820,"share":5.4},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":8,"value":5760,"share":4},
+      {"entityId":"akita","name":"秋田県","shortName":"秋田","reading":"あきたけん","rank":9,"value":3260,"share":2.2},
+      {"entityId":"tottori","name":"鳥取県","shortName":"鳥取","reading":"とっとりけん","rank":10,"value":1130,"share":0.8}
+    ]
+  },
+  {
+    "id": "watermelon",
+    "categoryId": "fruits",
+    "title": "すいかの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2023,
+    "period": "2023年産",
+    "classification": "作物統計・果実的野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「すいかの出荷量上位10県」",
+      "url": "https://www.maff.go.jp/kanto/chiikinet/ibaraki/ibarakitokei_bunnseki/attach/pdf/ibarakibunseki-4.pdf#page=3"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":1,"value":43800,"share":16.5},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":2,"value":34700,"share":13.1},
+      {"entityId":"yamagata","name":"山形県","shortName":"山形","reading":"やまがたけん","rank":3,"value":25200,"share":9.5},
+      {"entityId":"tottori","name":"鳥取県","shortName":"鳥取","reading":"とっとりけん","rank":4,"value":16900,"share":6.4},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":5,"value":15000,"share":5.7},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":5,"value":15000,"share":5.7},
+      {"entityId":"niigata","name":"新潟県","shortName":"新潟","reading":"にいがたけん","rank":7,"value":14100,"share":5.3},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":8,"value":14000,"share":5.3},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":9,"value":13900,"share":5.2},
+      {"entityId":"ishikawa","name":"石川県","shortName":"石川","reading":"いしかわけん","rank":10,"value":11000,"share":4.2}
+    ]
+  }
+]

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "onion",
+    "categoryId": "vegetables",
+    "title": "玉ねぎの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2021,
+    "period": "2021年産",
+    "classification": "作物統計・野菜の収穫量",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":665800,"share":60.7},
+      {"entityId":"saga","name":"佐賀県","shortName":"佐賀","reading":"さがけん","rank":2,"value":100800,"share":9.2},
+      {"entityId":"hyogo","name":"兵庫県","shortName":"兵庫","reading":"ひょうごけん","rank":3,"value":100200,"share":9.1},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":4,"value":32600,"share":3},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":5,"value":26900,"share":2.5}
+    ]
+  },
+  {
+    "id": "pumpkin",
+    "categoryId": "vegetables",
+    "title": "かぼちゃの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2021,
+    "period": "2021年産",
+    "classification": "作物統計・野菜の収穫量",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":81400,"share":46.7},
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":2,"value":7140,"share":4.1},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":3,"value":6960,"share":4},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":4,"value":6410,"share":3.7},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":5,"value":4960,"share":2.8}
+    ]
+  },
+  {
+    "id": "carrot",
+    "categoryId": "vegetables",
+    "title": "にんじんの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2021,
+    "period": "2021年産",
+    "classification": "作物統計・野菜の収穫量",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":201600,"share":31.7},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":2,"value":112200,"share":17.7},
+      {"entityId":"tokushima","name":"徳島県","shortName":"徳島","reading":"とくしまけん","rank":3,"value":49900,"share":7.9},
+      {"entityId":"aomori","name":"青森県","shortName":"青森","reading":"あおもりけん","rank":4,"value":42500,"share":6.7},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":5,"value":33000,"share":5.2}
+    ]
+  },
+  {
+    "id": "broccoli",
+    "categoryId": "vegetables",
+    "title": "ブロッコリーの収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2021,
+    "period": "2021年産",
+    "classification": "作物統計・野菜の収穫量",
+    "source": {
+      "name": "農林水産省 北海道農政事務所「令和5年なんばんBOOK」",
+      "url": "https://www.maff.go.jp/hokkaido/toukei/kikaku/gurafu_gaiyou/nanbanbook/attach/pdf/r5nanban-66.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":27900,"share":16.3},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":2,"value":16000,"share":9.3},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":3,"value":14600,"share":8.5},
+      {"entityId":"kagawa","name":"香川県","shortName":"香川","reading":"かがわけん","rank":4,"value":13400,"share":7.8},
+      {"entityId":"tokushima","name":"徳島県","shortName":"徳島","reading":"とくしまけん","rank":5,"value":11600,"share":6.8}
+    ]
+  },
+  {
+    "id": "daikon",
+    "categoryId": "vegetables",
+    "title": "大根の収穫量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2024,
+    "period": "2024年産",
+    "classification": "作物統計・指定野菜の収穫量",
+    "source": {
+      "name": "農林水産省 東北農政局「青森県のだいこん」",
+      "url": "https://www.maff.go.jp/tohoku/tiiki/aomori/attach/pdf/250908-7.pdf#page=1"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":1,"value":135800,"share":12.6},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":2,"value":127000,"share":11.7},
+      {"entityId":"aomori","name":"青森県","shortName":"青森","reading":"あおもりけん","rank":3,"value":110000,"share":10.2},
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":4,"value":82400,"share":7.6},
+      {"entityId":"kanagawa","name":"神奈川県","shortName":"神奈川","reading":"かながわけん","rank":5,"value":66500,"share":6.1}
+    ]
+  },
+  {
+    "id": "cabbage",
+    "categoryId": "vegetables",
+    "title": "キャベツの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":1,"value":253800,"share":19.4},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":2,"value":243200,"share":18.6},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":3,"value":102700,"share":7.8},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":4,"value":101000,"share":7.7},
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":5,"value":68200,"share":5.2}
+    ]
+  },
+  {
+    "id": "lettuce",
+    "categoryId": "vegetables",
+    "title": "レタスの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":1,"value":174700,"share":33.6},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":2,"value":83400,"share":16},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":3,"value":53500,"share":10.3},
+      {"entityId":"nagasaki","name":"長崎県","shortName":"長崎","reading":"ながさきけん","rank":4,"value":34000,"share":6.5},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":5,"value":24700,"share":4.8}
+    ]
+  },
+  {
+    "id": "chinese_cabbage",
+    "categoryId": "vegetables",
+    "title": "白菜の出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":1,"value":227600,"share":31.2},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":2,"value":207200,"share":28.4},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":3,"value":22000,"share":3},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":4,"value":20800,"share":2.9},
+      {
+        "name": "大分県",
+        "reading": "おおいたけん",
+        "entityId": "oita",
+        "shortName": "大分",
+        "rank": 5,
+        "value": 20500,
+        "share": 2.8
+      }
+    ]
+  },
+  {
+    "id": "tomato",
+    "categoryId": "vegetables",
+    "title": "トマトの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"kumamoto","name":"熊本県","shortName":"熊本","reading":"くまもとけん","rank":1,"value":125800,"share":19.5},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":2,"value":58700,"share":9.1},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":3,"value":44600,"share":6.9},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":4,"value":43900,"share":6.8},
+      {"entityId":"tochigi","name":"栃木県","shortName":"栃木","reading":"とちぎけん","rank":5,"value":30400,"share":4.7}
+    ]
+  },
+  {
+    "id": "cucumber",
+    "categoryId": "vegetables",
+    "title": "きゅうりの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"miyazaki","name":"宮崎県","shortName":"宮崎","reading":"みやざきけん","rank":1,"value":60800,"share":12.7},
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":2,"value":50000,"share":10.5},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":3,"value":40000,"share":8.4},
+      {"entityId":"fukushima","name":"福島県","shortName":"福島","reading":"ふくしまけん","rank":4,"value":36500,"share":7.7},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":5,"value":28400,"share":6}
+    ]
+  },
+  {
+    "id": "green_pepper",
+    "categoryId": "vegetables",
+    "title": "ピーマンの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":1,"value":31500,"share":23.5},
+      {"entityId":"miyazaki","name":"宮崎県","shortName":"宮崎","reading":"みやざきけん","rank":2,"value":26400,"share":19.7},
+      {
+        "name": "高知県",
+        "reading": "こうちけん",
+        "entityId": "kochi",
+        "shortName": "高知",
+        "rank": 3,
+        "value": 13100,
+        "share": 9.8
+      },
+      {"entityId":"kagoshima","name":"鹿児島県","shortName":"鹿児島","reading":"かごしまけん","rank":4,"value":12700,"share":9.5},
+      {"entityId":"iwate","name":"岩手県","shortName":"岩手","reading":"いわてけん","rank":5,"value":7390,"share":5.5}
+    ]
+  },
+  {
+    "id": "spinach",
+    "categoryId": "vegetables",
+    "title": "ほうれんそうの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"gunma","name":"群馬県","shortName":"群馬","reading":"ぐんまけん","rank":1,"value":20200,"share":11.3},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":2,"value":19000,"share":10.6},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":3,"value":18100,"share":10.1},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":4,"value":16300,"share":9.1},
+      {"entityId":"miyazaki","name":"宮崎県","shortName":"宮崎","reading":"みやざきけん","rank":5,"value":11000,"share":6.1}
+    ]
+  },
+  {
+    "id": "spring_onion",
+    "categoryId": "vegetables",
+    "title": "ねぎの出荷量",
+    "entityType": "prefecture",
+    "unit": "t",
+    "year": 2022,
+    "period": "2022年産",
+    "classification": "作物統計・野菜の出荷量",
+    "source": {
+      "name": "農林水産省 関東農政局「ポケット関東農林水産統計」正誤情報・令和4年産",
+      "url": "https://www.maff.go.jp/kanto/to_jyo/2024data/pdf/2023p_seigo_02.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":1,"value":48800,"share":13.3},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":2,"value":47400,"share":12.9},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":3,"value":42900,"share":11.7},
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":4,"value":18500,"share":5},
+      {
+        "name": "大分県",
+        "reading": "おおいたけん",
+        "entityId": "oita",
+        "shortName": "大分",
+        "rank": 5,
+        "value": 16500,
+        "share": 4.5
+      }
+    ]
+  }
+]

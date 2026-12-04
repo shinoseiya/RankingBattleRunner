@@ -1,0 +1,113 @@
+[
+  {
+    "id": "river_length",
+    "categoryId": "rivers_lakes",
+    "title": "河川の長さ",
+    "entityType": "river",
+    "unit": "km",
+    "year": null,
+    "period": "北海道開発局掲載値",
+    "classification": "河川の幹川流路延長",
+    "source": {
+      "name": "国土交通省 北海道開発局「川の長さ・流域面積ベスト10」",
+      "url": "https://www.hkd.mlit.go.jp/sp/kasen_keikaku/kluhh40000001okc.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "比較的安定",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "長い",
+    "low": "短い",
+    "entries": [
+      {"entityId":"shinano","name":"信濃川","shortName":"信濃川","reading":"しなのがわ","rank":1,"value":367,"share":null},
+      {"entityId":"tone","name":"利根川","shortName":"利根川","reading":"とねがわ","rank":2,"value":322,"share":null},
+      {"entityId":"ishikari","name":"石狩川","shortName":"石狩川","reading":"いしかりがわ","rank":3,"value":268,"share":null},
+      {"entityId":"teshio","name":"天塩川","shortName":"天塩川","reading":"てしおがわ","rank":4,"value":256,"share":null},
+      {"entityId":"kitakami","name":"北上川","shortName":"北上川","reading":"きたかみがわ","rank":5,"value":249,"share":null},
+      {"entityId":"abukuma","name":"阿武隈川","shortName":"阿武隈川","reading":"あぶくまがわ","rank":6,"value":239,"share":null},
+      {"entityId":"mogami","name":"最上川","shortName":"最上川","reading":"もがみがわ","rank":7,"value":229,"share":null},
+      {"entityId":"kiso","name":"木曽川","shortName":"木曽川","reading":"きそがわ","rank":8,"value":227,"share":null},
+      {"entityId":"tenryu","name":"天竜川","shortName":"天竜川","reading":"てんりゅうがわ","rank":9,"value":213,"share":null},
+      {"entityId":"agano","name":"阿賀野川","shortName":"阿賀野川","reading":"あがのがわ","rank":10,"value":210,"share":null}
+    ]
+  },
+  {
+    "id": "river_basin",
+    "categoryId": "rivers_lakes",
+    "title": "河川の流域面積",
+    "entityType": "river",
+    "unit": "km²",
+    "year": null,
+    "period": "北海道開発局掲載値",
+    "classification": "河川の流域面積",
+    "source": {
+      "name": "国土交通省 北海道開発局「川の長さ・流域面積ベスト10」",
+      "url": "https://www.hkd.mlit.go.jp/sp/kasen_keikaku/kluhh40000001okc.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "比較的安定",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "広い",
+    "low": "狭い",
+    "entries": [
+      {"entityId":"tone","name":"利根川","shortName":"利根川","reading":"とねがわ","rank":1,"value":16840,"share":null},
+      {"entityId":"ishikari","name":"石狩川","shortName":"石狩川","reading":"いしかりがわ","rank":2,"value":14330,"share":null},
+      {"entityId":"shinano","name":"信濃川","shortName":"信濃川","reading":"しなのがわ","rank":3,"value":11900,"share":null},
+      {"entityId":"kitakami","name":"北上川","shortName":"北上川","reading":"きたかみがわ","rank":4,"value":10150,"share":null},
+      {"entityId":"kiso","name":"木曽川","shortName":"木曽川","reading":"きそがわ","rank":5,"value":9100,"share":null},
+      {"entityId":"tokachi","name":"十勝川","shortName":"十勝川","reading":"とかちがわ","rank":6,"value":9010,"share":null},
+      {"entityId":"yodo","name":"淀川","shortName":"淀川","reading":"よどがわ","rank":7,"value":8240,"share":null},
+      {"entityId":"agano","name":"阿賀野川","shortName":"阿賀野川","reading":"あがのがわ","rank":8,"value":7710,"share":null},
+      {"entityId":"mogami","name":"最上川","shortName":"最上川","reading":"もがみがわ","rank":9,"value":7040,"share":null},
+      {"entityId":"teshio","name":"天塩川","shortName":"天塩川","reading":"てしおがわ","rank":10,"value":5590,"share":null}
+    ]
+  },
+  {
+    "id": "lake_area",
+    "categoryId": "rivers_lakes",
+    "title": "湖の面積",
+    "entityType": "lake",
+    "unit": "km²",
+    "year": 2024,
+    "period": "2024年10月1日",
+    "classification": "面積調・湖沼面積20傑",
+    "source": {
+      "name": "国土地理院「令和6年10月面積調」付2 湖沼面積20傑",
+      "url": "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/GSI-menseki20241001.pdf#page=85"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "広い",
+    "low": "狭い",
+    "entries": [
+      {"entityId":"biwa","name":"琵琶湖","shortName":"琵琶湖","reading":"びわこ","rank":1,"value":669.26,"share":null},
+      {"entityId":"kasumi","name":"霞ヶ浦","shortName":"霞ヶ浦","reading":"かすみがうら","rank":2,"value":168.21,"share":null},
+      {"entityId":"saroma","name":"サロマ湖","shortName":"サロマ湖","reading":"さろまこ","rank":3,"value":151.63,"share":null},
+      {"entityId":"inawashiro","name":"猪苗代湖","shortName":"猪苗代湖","reading":"いなわしろこ","rank":4,"value":103.24,"share":null},
+      {"entityId":"nakaumi","name":"中海","shortName":"中海","reading":"なかうみ","rank":5,"value":85.82,"share":null},
+      {"entityId":"kussharo","name":"屈斜路湖","shortName":"屈斜路湖","reading":"くっしゃろこ","rank":6,"value":79.54,"share":null},
+      {"entityId":"shinji","name":"宍道湖","shortName":"宍道湖","reading":"しんじこ","rank":7,"value":79.25,"share":null},
+      {"entityId":"shikotsu","name":"支笏湖","shortName":"支笏湖","reading":"しこつこ","rank":8,"value":78.48,"share":null},
+      {"entityId":"toya","name":"洞爺湖","shortName":"洞爺湖","reading":"とうやこ","rank":9,"value":70.72,"share":null},
+      {"entityId":"hamana","name":"浜名湖","shortName":"浜名湖","reading":"はまなこ","rank":10,"value":64.91,"share":null}
+    ]
+  }
+]

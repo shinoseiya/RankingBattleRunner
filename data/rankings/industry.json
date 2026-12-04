@@ -1,0 +1,108 @@
+[
+  {
+    "id": "manufacturing_shipments",
+    "categoryId": "industry",
+    "title": "製造品出荷額等",
+    "entityType": "prefecture",
+    "unit": "億円",
+    "year": 2020,
+    "period": "2020年",
+    "classification": "製造業計・従業者4人以上の事業所",
+    "source": {
+      "name": "経済産業省「令和3年経済センサス‐活動調査 製造業」 第5表",
+      "url": "https://www.meti.go.jp/press/2022/09/20220930003/20220930003-1-2.pdf#page=11"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":1,"value":439880,"share":14.6},
+      {"entityId":"osaka","name":"大阪府","shortName":"大阪","reading":"おおさかふ","rank":2,"value":169758,"share":5.6},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":3,"value":164513,"share":5.4},
+      {"entityId":"kanagawa","name":"神奈川県","shortName":"神奈川","reading":"かながわけん","rank":4,"value":158353,"share":5.2},
+      {"entityId":"hyogo","name":"兵庫県","shortName":"兵庫","reading":"ひょうごけん","rank":5,"value":152499,"share":5},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":6,"value":128630,"share":4.3},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":7,"value":121773,"share":4},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":8,"value":119264,"share":3.9},
+      {"entityId":"mie","name":"三重県","shortName":"三重","reading":"みえけん","rank":9,"value":104919,"share":3.5},
+      {"entityId":"fukuoka","name":"福岡県","shortName":"福岡","reading":"ふくおかけん","rank":10,"value":89519,"share":3}
+    ]
+  },
+  {
+    "id": "manufacturing_value_added",
+    "categoryId": "industry",
+    "title": "製造業の付加価値額",
+    "entityType": "prefecture",
+    "unit": "億円",
+    "year": 2020,
+    "period": "2020年",
+    "classification": "製造業計・従業者4人以上（4～29人は粗付加価値額）",
+    "source": {
+      "name": "経済産業省「令和3年経済センサス‐活動調査 製造業」 第7表",
+      "url": "https://www.meti.go.jp/press/2022/09/20220930003/20220930003-1-2.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":1,"value":118718,"share":12.3},
+      {"entityId":"osaka","name":"大阪府","shortName":"大阪","reading":"おおさかふ","rank":2,"value":57031,"share":5.9},
+      {"entityId":"shizuoka","name":"静岡県","shortName":"静岡","reading":"しずおかけん","rank":3,"value":55793,"share":5.8},
+      {"entityId":"hyogo","name":"兵庫県","shortName":"兵庫","reading":"ひょうごけん","rank":4,"value":50914,"share":5.3},
+      {"entityId":"kanagawa","name":"神奈川県","shortName":"神奈川","reading":"かながわけん","rank":5,"value":49528,"share":5.1},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":6,"value":45459,"share":4.7},
+      {"entityId":"ibaraki","name":"茨城県","shortName":"茨城","reading":"いばらきけん","rank":7,"value":41954,"share":4.3},
+      {"entityId":"mie","name":"三重県","shortName":"三重","reading":"みえけん","rank":8,"value":31785,"share":3.3},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":9,"value":31365,"share":3.2},
+      {"entityId":"tokyo","name":"東京都","shortName":"東京","reading":"とうきょうと","rank":10,"value":28403,"share":2.9}
+    ]
+  },
+  {
+    "id": "industry_sector_shipments",
+    "categoryId": "industry",
+    "title": "産業中分類別の製造品出荷額等",
+    "entityType": "industry_sector",
+    "unit": "億円",
+    "year": 2023,
+    "period": "2023年",
+    "classification": "経済構造実態調査・製造業事業所調査（全事業所、個人経営を除く）",
+    "source": {
+      "name": "経済産業省「2024年経済構造実態調査 製造業」第3表",
+      "url": "https://www.meti.go.jp/statistics/tyo/kkj/pdf/seizo_gaikyo2024.pdf#page=11"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "entries": [
+      {"entityId":"transport","name":"輸送用機械器具製造業","shortName":"輸送用機械","reading":"ゆそうようきかいきぐせいぞうぎょう","rank":1,"value":798417,"share":21.4},
+      {"entityId":"chemical","name":"化学工業","shortName":"化学工業","reading":"かがくこうぎょう","rank":2,"value":333846,"share":8.9},
+      {"entityId":"food","name":"食料品製造業","shortName":"食料品","reading":"しょくりょうひんせいぞうぎょう","rank":3,"value":330039,"share":8.8},
+      {"entityId":"production","name":"生産用機械器具製造業","shortName":"生産用機械","reading":"せいさんようきかいきぐせいぞうぎょう","rank":4,"value":248235,"share":6.7},
+      {"entityId":"steel","name":"鉄鋼業","shortName":"鉄鋼業","reading":"てっこうぎょう","rank":5,"value":238346,"share":6.4}
+    ]
+  }
+]

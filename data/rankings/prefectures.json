@@ -1,0 +1,81 @@
+[
+  {
+    "id": "prefecture_area",
+    "categoryId": "prefectures",
+    "title": "都道府県の面積",
+    "entityType": "prefecture",
+    "unit": "km²",
+    "year": 2024,
+    "period": "2024年4月1日",
+    "classification": "全国都道府県市区町村別面積調",
+    "source": {
+      "name": "国土地理院「令和6年4月1日面積調」都道府県別面積の順位",
+      "url": "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R6_4_sanko.pdf#page=1"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "比較的安定",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "広い",
+    "low": "狭い",
+    "extraRanks": [
+      47
+    ],
+    "note": "境界未定地域を含む場合は出典の参考値。",
+    "entries": [
+      {"entityId":"hokkaido","name":"北海道","shortName":"北海道","reading":"ほっかいどう","rank":1,"value":83422.23,"share":null},
+      {"entityId":"iwate","name":"岩手県","shortName":"岩手","reading":"いわてけん","rank":2,"value":15275.04,"share":null},
+      {"entityId":"fukushima","name":"福島県","shortName":"福島","reading":"ふくしまけん","rank":3,"value":13784.39,"share":null},
+      {"entityId":"nagano","name":"長野県","shortName":"長野","reading":"ながのけん","rank":4,"value":13561.56,"share":null},
+      {"entityId":"niigata","name":"新潟県","shortName":"新潟","reading":"にいがたけん","rank":5,"value":12583.88,"share":null},
+      {"entityId":"tottori","name":"鳥取県","shortName":"鳥取","reading":"とっとりけん","rank":41,"value":3507.03,"share":null},
+      {"entityId":"saga","name":"佐賀県","shortName":"佐賀","reading":"さがけん","rank":42,"value":2440.67,"share":null},
+      {"entityId":"kanagawa","name":"神奈川県","shortName":"神奈川","reading":"かながわけん","rank":43,"value":2416.55,"share":null},
+      {"entityId":"tokyo","name":"東京都","shortName":"東京","reading":"とうきょうと","rank":45,"value":2199.94,"share":null},
+      {"entityId":"kagawa","name":"香川県","shortName":"香川","reading":"かがわけん","rank":47,"value":1876.86,"share":null}
+    ]
+  },
+  {
+    "id": "population",
+    "categoryId": "prefectures",
+    "title": "都道府県の人口",
+    "entityType": "prefecture",
+    "unit": "人",
+    "year": 2020,
+    "period": "2020年10月1日",
+    "classification": "国勢調査・総人口",
+    "source": {
+      "name": "総務省統計局「令和2年国勢調査 人口等基本集計」表I-2-1",
+      "url": "https://www.stat.go.jp/data/kokusei/2020/kekka/pdf/outline_01.pdf"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "extraRanks": [
+      47
+    ],
+    "entries": [
+      {"entityId":"tokyo","name":"東京都","shortName":"東京","reading":"とうきょうと","rank":1,"value":14047594,"share":11.1},
+      {"entityId":"kanagawa","name":"神奈川県","shortName":"神奈川","reading":"かながわけん","rank":2,"value":9237337,"share":7.3},
+      {"entityId":"osaka","name":"大阪府","shortName":"大阪","reading":"おおさかふ","rank":3,"value":8837685,"share":7},
+      {"entityId":"aichi","name":"愛知県","shortName":"愛知","reading":"あいちけん","rank":4,"value":7542415,"share":6},
+      {"entityId":"saitama","name":"埼玉県","shortName":"埼玉","reading":"さいたまけん","rank":5,"value":7344765,"share":5.8},
+      {"entityId":"chiba","name":"千葉県","shortName":"千葉","reading":"ちばけん","rank":6,"value":6284480,"share":5},
+      {"entityId":"hyogo","name":"兵庫県","shortName":"兵庫","reading":"ひょうごけん","rank":7,"value":5465002,"share":4.3},
+      {"entityId":"tottori","name":"鳥取県","shortName":"鳥取","reading":"とっとりけん","rank":47,"value":553407,"share":0.4}
+    ]
+  }
+]

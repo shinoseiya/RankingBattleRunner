@@ -1,0 +1,275 @@
+[
+  {
+    "id": "mean_temp",
+    "categoryId": "climate",
+    "title": "年平均気温",
+    "entityType": "station",
+    "unit": "℃",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "高い",
+    "low": "低い",
+    "rankScope": "掲載地点内で",
+    "note": "収録した9地点の比較。",
+    "entries": [
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":1,"value":23.3,"share":null},
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":2,"value":18.8,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":3,"value":17.3,"share":null},
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":4,"value":17.1,"share":null},
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":5,"value":16.2,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":6,"value":15.8,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":7,"value":13.9,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":8,"value":12.8,"share":null},
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":9,"value":9.2,"share":null}
+    ]
+  },
+  {
+    "id": "jan_temp",
+    "categoryId": "climate",
+    "title": "1月の平均気温",
+    "entityType": "station",
+    "unit": "℃",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "高い",
+    "low": "低い",
+    "rankScope": "掲載地点内で",
+    "note": "収録した9地点の比較。",
+    "entries": [
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":1,"value":17.3,"share":null},
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":2,"value":8.7,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":3,"value":6.9,"share":null},
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":4,"value":6.2,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":5,"value":5.4,"share":null},
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":6,"value":4.8,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":7,"value":2.5,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":8,"value":2,"share":null},
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":9,"value":-3.2,"share":null}
+    ]
+  },
+  {
+    "id": "aug_temp",
+    "categoryId": "climate",
+    "title": "8月の平均気温",
+    "entityType": "station",
+    "unit": "℃",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "高い",
+    "low": "低い",
+    "rankScope": "掲載地点内で",
+    "note": "収録した9地点の比較。",
+    "entries": [
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":1,"value":29,"share":null},
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":1,"value":29,"share":null},
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":3,"value":28.8,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":4,"value":28.4,"share":null},
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":5,"value":28.2,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":6,"value":26.9,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":7,"value":26.5,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":8,"value":24.4,"share":null},
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":9,"value":22.3,"share":null}
+    ]
+  },
+  {
+    "id": "rain_year",
+    "categoryId": "climate",
+    "title": "年間降水量",
+    "entityType": "station",
+    "unit": "mm",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "rankScope": "掲載地点内で",
+    "note": "収録した9地点の比較。",
+    "entries": [
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":1,"value":2434.7,"share":null},
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":2,"value":2161,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":3,"value":1845.9,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":4,"value":1686.9,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":5,"value":1598.2,"share":null},
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":6,"value":1578.9,"share":null},
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":7,"value":1338.3,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":8,"value":1276.7,"share":null},
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":9,"value":1146.1,"share":null}
+    ]
+  },
+  {
+    "id": "rain_june",
+    "categoryId": "climate",
+    "title": "6月の降水量",
+    "entityType": "station",
+    "unit": "mm",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "多い",
+    "low": "少ない",
+    "rankScope": "掲載地点内で",
+    "note": "収録した9地点の比較。",
+    "entries": [
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":1,"value":570,"share":null},
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":2,"value":284.4,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":3,"value":249.6,"share":null},
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":4,"value":186.5,"share":null},
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":5,"value":185.1,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":6,"value":167.8,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":7,"value":143.7,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":8,"value":121.1,"share":null},
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":9,"value":60.4,"share":null}
+    ]
+  },
+  {
+    "id": "sun_year",
+    "categoryId": "climate",
+    "title": "年間日照時間",
+    "entityType": "station",
+    "unit": "時間",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "長い",
+    "low": "短い",
+    "rankScope": "掲載地点内で",
+    "note": "収録した9地点の比較。",
+    "entries": [
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":1,"value":2141,"share":null},
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":2,"value":2048.6,"share":null},
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":3,"value":1942.1,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":4,"value":1926.7,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":5,"value":1889.4,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":6,"value":1836.9,"share":null},
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":7,"value":1727.1,"share":null},
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":8,"value":1718,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":9,"value":1639.6,"share":null}
+    ]
+  },
+  {
+    "id": "temp_range",
+    "categoryId": "climate",
+    "title": "気温の年較差",
+    "entityType": "station",
+    "unit": "℃",
+    "year": 2020,
+    "period": "1991〜2020年の平年値",
+    "classification": "気象観測地点・1991〜2020年の平年値",
+    "source": {
+      "name": "気象庁「主要地点の気候平年値（1991–2020）」",
+      "url": "https://www.data.jma.go.jp/stats/data/en/normal/normal.html"
+    },
+    "verificationStatus": "verified",
+    "importance": 4,
+    "rankStability": "未評価",
+    "allowedQuestionTypes": [
+      "highest",
+      "specified_rank",
+      "lowest",
+      "sequence",
+      "reverse"
+    ],
+    "high": "大きい",
+    "low": "小さい",
+    "rankScope": "掲載地点内で",
+    "note": "掲載地点の最高月（8月）と最低月（1月）の月平均気温の差。",
+    "entries": [
+      {"entityId":"sapporo","name":"札幌","shortName":"札幌","reading":"さっぽろ","rank":1,"value":25.5,"share":null},
+      {"entityId":"niigata","name":"新潟","shortName":"新潟","reading":"にいがた","rank":2,"value":24,"share":null},
+      {"entityId":"nagoya","name":"名古屋","shortName":"名古屋","reading":"なごや","rank":3,"value":23.4,"share":null},
+      {"entityId":"osaka","name":"大阪","shortName":"大阪","reading":"おおさか","rank":4,"value":22.8,"share":null},
+      {"entityId":"sendai","name":"仙台","shortName":"仙台","reading":"せんだい","rank":5,"value":22.4,"share":null},
+      {"entityId":"tokyo","name":"東京","shortName":"東京","reading":"とうきょう","rank":6,"value":21.5,"share":null},
+      {"entityId":"fukuoka","name":"福岡","shortName":"福岡","reading":"ふくおか","rank":6,"value":21.5,"share":null},
+      {"entityId":"kagoshima","name":"鹿児島","shortName":"鹿児島","reading":"かごしま","rank":8,"value":20.1,"share":null},
+      {"entityId":"naha","name":"那覇","shortName":"那覇","reading":"なは","rank":9,"value":11.7,"share":null}
+    ]
+  }
+]

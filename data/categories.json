@@ -1,0 +1,362 @@
+{
+  "version": "1.0.0",
+  "categories": [
+    {
+      "id": "crops",
+      "name": "穀物・農作物",
+      "theme": "crops",
+      "enabled": true,
+      "file": "crops.json",
+      "topics": [
+        {
+          "name": "米"
+        },
+        {
+          "name": "小麦"
+        },
+        {
+          "name": "大麦"
+        },
+        {
+          "name": "大豆"
+        },
+        {
+          "name": "そば"
+        },
+        {
+          "name": "じゃがいも"
+        },
+        {
+          "name": "さつまいも"
+        },
+        {
+          "name": "茶"
+        },
+        {
+          "name": "てんさい"
+        },
+        {
+          "name": "さとうきび"
+        }
+      ]
+    },
+    {
+      "id": "vegetables",
+      "name": "野菜",
+      "theme": "vegetables",
+      "enabled": true,
+      "file": "vegetables.json",
+      "topics": [
+        {
+          "name": "キャベツ"
+        },
+        {
+          "name": "レタス"
+        },
+        {
+          "name": "白菜"
+        },
+        {
+          "name": "大根"
+        },
+        {
+          "name": "にんじん"
+        },
+        {
+          "name": "トマト"
+        },
+        {
+          "name": "きゅうり"
+        },
+        {
+          "name": "ピーマン"
+        },
+        {
+          "name": "玉ねぎ"
+        },
+        {
+          "name": "なす"
+        },
+        {
+          "name": "ねぎ"
+        },
+        {
+          "name": "ほうれんそう"
+        },
+        {
+          "name": "ブロッコリー"
+        },
+        {
+          "name": "かぼちゃ"
+        }
+      ]
+    },
+    {
+      "id": "fruits",
+      "name": "果物",
+      "theme": "fruits",
+      "enabled": true,
+      "file": "fruits.json",
+      "topics": [
+        {
+          "name": "りんご"
+        },
+        {
+          "name": "みかん"
+        },
+        {
+          "name": "ぶどう"
+        },
+        {
+          "name": "桃"
+        },
+        {
+          "name": "梨"
+        },
+        {
+          "name": "柿"
+        },
+        {
+          "name": "さくらんぼ"
+        },
+        {
+          "name": "いちご",
+          "classification": "作物統計・果実的野菜"
+        },
+        {
+          "name": "メロン",
+          "classification": "作物統計・果実的野菜"
+        },
+        {
+          "name": "すいか",
+          "classification": "作物統計・果実的野菜"
+        },
+        {
+          "name": "キウイフルーツ"
+        }
+      ]
+    },
+    {
+      "id": "livestock",
+      "name": "畜産",
+      "theme": "livestock",
+      "enabled": true,
+      "file": "livestock.json",
+      "topics": [
+        {
+          "name": "生乳生産量"
+        },
+        {
+          "name": "乳用牛飼養頭数"
+        },
+        {
+          "name": "肉用牛飼養頭数"
+        },
+        {
+          "name": "豚飼養頭数"
+        },
+        {
+          "name": "採卵鶏飼養羽数"
+        },
+        {
+          "name": "ブロイラー飼養羽数"
+        },
+        {
+          "name": "鶏卵生産量"
+        }
+      ]
+    },
+    {
+      "id": "fisheries",
+      "name": "水産業",
+      "theme": "fisheries",
+      "enabled": true,
+      "file": "fisheries.json",
+      "topics": [
+        {
+          "name": "海面漁業漁獲量"
+        },
+        {
+          "name": "魚種別漁獲量"
+        },
+        {
+          "name": "海面養殖業収獲量"
+        },
+        {
+          "name": "かつお"
+        },
+        {
+          "name": "まぐろ類"
+        },
+        {
+          "name": "さば類"
+        },
+        {
+          "name": "いわし類"
+        },
+        {
+          "name": "さんま"
+        },
+        {
+          "name": "ほたてがい"
+        },
+        {
+          "name": "かき類"
+        },
+        {
+          "name": "のり"
+        },
+        {
+          "name": "わかめ"
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "工業",
+      "theme": "industry",
+      "enabled": true,
+      "file": "industry.json",
+      "topics": [
+        {
+          "name": "製造品出荷額等"
+        },
+        {
+          "name": "自動車関連産業"
+        },
+        {
+          "name": "輸送用機械器具"
+        },
+        {
+          "name": "鉄鋼業"
+        },
+        {
+          "name": "化学工業"
+        },
+        {
+          "name": "食料品製造業"
+        },
+        {
+          "name": "電子部品関連産業"
+        },
+        {
+          "name": "電気機械器具"
+        },
+        {
+          "name": "工業地帯・工業地域"
+        }
+      ]
+    },
+    {
+      "id": "prefectures",
+      "name": "都道府県",
+      "theme": "prefectures",
+      "enabled": true,
+      "file": "prefectures.json",
+      "topics": [
+        {
+          "name": "面積"
+        },
+        {
+          "name": "人口"
+        },
+        {
+          "name": "人口密度"
+        },
+        {
+          "name": "森林面積"
+        },
+        {
+          "name": "森林率"
+        },
+        {
+          "name": "耕地面積"
+        },
+        {
+          "name": "耕地率"
+        }
+      ]
+    },
+    {
+      "id": "mountains",
+      "name": "山・山地",
+      "theme": "mountains",
+      "enabled": true,
+      "file": "mountains.json",
+      "topics": [
+        {
+          "name": "山の標高"
+        },
+        {
+          "name": "山地・山脈の最高峰"
+        },
+        {
+          "name": "都道府県の最高地点"
+        },
+        {
+          "name": "火山の標高"
+        }
+      ]
+    },
+    {
+      "id": "rivers_lakes",
+      "name": "川・湖",
+      "theme": "rivers_lakes",
+      "enabled": true,
+      "file": "rivers_lakes.json",
+      "topics": [
+        {
+          "name": "河川の長さ"
+        },
+        {
+          "name": "河川の流域面積"
+        },
+        {
+          "name": "湖の面積"
+        },
+        {
+          "name": "湖の最大水深"
+        },
+        {
+          "name": "湖の貯水量"
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "name": "気候",
+      "theme": "climate",
+      "enabled": true,
+      "file": "climate.json",
+      "topics": [
+        {
+          "name": "年平均気温"
+        },
+        {
+          "name": "1月の平均気温"
+        },
+        {
+          "name": "8月の平均気温"
+        },
+        {
+          "name": "年間降水量"
+        },
+        {
+          "name": "月別降水量"
+        },
+        {
+          "name": "年間日照時間"
+        },
+        {
+          "name": "年間降雪量"
+        },
+        {
+          "name": "最深積雪"
+        },
+        {
+          "name": "気温の年較差"
+        }
+      ]
+    }
+  ]
+}
