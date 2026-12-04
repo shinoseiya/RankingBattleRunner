@@ -190,31 +190,34 @@ export class Renderer {
     const labelWidth = laneWidth*.91;
     const fontSize = Math.round(limit(Math.min(laneWidth*.29,h*.052),12,21));
     const labelHeight = Math.max(38, fontSize*3.07);
+    const top = y-halfHeight;
+    const labelY = Math.max(Math.min(h*.52, Math.max(109,h*.29)),top-labelHeight*.28);
+    const labels = [];
+    ctx.globalAlpha = ghost ? .42 : 1;
     for (let lane=0;lane<lanes;lane++) {
       const worldX = w/2 + (lane+.5-lanes/2)*width/lanes;
       const edge = width/lanes*.47;
-      const x = w/2 + (lane+.5-lanes/2)*laneWidth;
-      const color = state?.lane === lane ? (state.correct?'#d7ff72':'#ff9984') : '#d2eacf';
-      const top = y-halfHeight;
-      ctx.globalAlpha = ghost ? .42 : 1;
       box(ctx,worldX-edge,top,edge*2,4,'#d3eea7',2);
       box(ctx,worldX-edge,top,Math.max(2,edge*.1),halfHeight,'#d3eea7',2);
       box(ctx,worldX+edge-Math.max(2,edge*.1),top,Math.max(2,edge*.1),halfHeight,'#d3eea7',2);
       if (options) {
-        const labelY = Math.max(Math.min(h*.52, Math.max(109,h*.29)),top-labelHeight*.28);
-        const connectorY = labelY+labelHeight/2;
-        limb(ctx,[[worldX,top+2],[x,connectorY]],2,color);
-        box(ctx,x-labelWidth/2,labelY,labelWidth,labelHeight,color,8);
-        box(ctx,x-labelWidth/2+2,labelY+2,labelWidth-4,labelHeight-4,'#213d34',6);
-        const {rows,font} = fitLabel(ctx,options[lane].shortName,labelWidth-8,fontSize);
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#f7f9ea';
-        rows.forEach((row,i) => ctx.fillText(row,x,labelY+labelHeight/2+(i-(rows.length-1)/2)*font*1.04,labelWidth-6));
-        this.hitAreas.push({ x:x-labelWidth/2-2, y:labelY-3, w:labelWidth+4, h:labelHeight+6, lane });
+        const x = w/2 + (lane+.5-lanes/2)*laneWidth;
+        const color = state?.lane === lane ? (state.correct?'#d7ff72':'#ff9984') : '#d2eacf';
+        limb(ctx,[[worldX,top+2],[x,labelY+labelHeight/2]],2,color);
+        labels.push({lane,x,color});
       }
     }
     ctx.globalAlpha = 1;
+    for (const {lane,x,color} of labels) {
+      box(ctx,x-labelWidth/2,labelY,labelWidth,labelHeight,color,8);
+      box(ctx,x-labelWidth/2+2,labelY+2,labelWidth-4,labelHeight-4,'#213d34',6);
+      const {rows,font} = fitLabel(ctx,options[lane].shortName,labelWidth-8,fontSize);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#f7f9ea';
+      rows.forEach((row,i) => ctx.fillText(row,x,labelY+labelHeight/2+(i-(rows.length-1)/2)*font*1.04,labelWidth-6));
+      this.hitAreas.push({ x:x-labelWidth/2-2, y:labelY-3, w:labelWidth+4, h:labelHeight+6, lane });
+    }
   }
 
   draw({ category = 'crops', lanes = 4, selected = 1.5, time = 0, gateTime = 1600, options, feedback, mood,
@@ -282,10 +285,6 @@ export class Renderer {
     }
     this.hitAreas = [];
     this.gate(gateRange*.91,lanes,null,null,true);
-    if (options || preview) {
-      const depth = Math.max(0,gateTime/1000*config.speed);
-      this.gate(depth,lanes,options,finishAge>0?feedback:null);
-    }
     if (this.lane === null) this.lane = selected;
     const dt = limit(timeStamp-this.previousTime,0,68);
     this.previousTime = timeStamp;
@@ -307,6 +306,10 @@ export class Renderer {
       box(ctx,x-effectWidth/2,pos.y-58,4,56,color,2);
       box(ctx,x+effectWidth/2-4,pos.y-58,4,56,color,2);
       ctx.restore();
+    }
+    if (options || preview) {
+      const depth = Math.max(0,gateTime/1000*config.speed);
+      this.gate(depth,lanes,options,finishAge>0?feedback:null);
     }
     runner(ctx,w/2+(this.lane+.5-lanes/2)*pos.width/lanes,pos.y,limit(Math.min(w,h)/410,.58,1.55),runnerTime,mood,finishAge);
   }

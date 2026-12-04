@@ -1,5 +1,5 @@
 const prefix = 'ranking-battle-runner:' + self.registration.scope + ':';
-const cacheName = prefix + 'release-3';
+const cacheName = prefix + 'release-4';
 const masterPath = './data/social_ranking_master.json';
 const masterUrl = new URL(masterPath,self.registration.scope).href;
 const curriculumPath = './data/curriculum-mapping.json';
