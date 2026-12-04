@@ -1,8 +1,12 @@
 const prefix = 'ranking-battle-runner:' + self.registration.scope + ':';
-const cacheName = prefix + 'release-1';
+const cacheName = prefix + 'release-3';
+const masterPath = './data/social_ranking_master.json';
+const masterUrl = new URL(masterPath,self.registration.scope).href;
+const curriculumPath = './data/curriculum-mapping.json';
+const curriculumUrl = new URL(curriculumPath,self.registration.scope).href;
 const shell = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
-  './assets/icon-192.png', './assets/icon-512.png', './data/categories.json',
+  './assets/icon-192.png', './assets/icon-512.png', masterPath, curriculumPath, './js/curriculum.js',
   './js/main.js', './js/config.js', './js/game-engine.js', './js/question-generator.js',
   './js/ranking-manager.js', './js/renderer.js', './js/audio-manager.js', './js/storage.js', './js/ui.js'
 ];
@@ -12,10 +16,6 @@ self.addEventListener('install',event=>{
     const cache = await caches.open(cacheName);
     try {
       await cache.addAll(shell.map(asRequest));
-      const manifest = await cache.match(new URL('./data/categories.json',self.registration.scope));
-      const {categories} = await manifest.json();
-      await cache.addAll(categories.filter(category=>category.enabled!==false)
-        .map(category=>asRequest('./data/rankings/'+category.file)));
     } catch (error) {
       await caches.delete(cacheName);
       throw error;
@@ -34,6 +34,24 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache = await caches.open(cacheName);
     const saved = await cache.match(event.request);
+    if (event.request.url === masterUrl || event.request.url === curriculumUrl) {
+      try {
+        const fresh = await fetch(event.request,{cache:'no-cache'});
+        if (fresh.ok) {
+          const data = await fresh.clone().json();
+          const valid = event.request.url === masterUrl
+            ? data.rules && Array.isArray(data.categories) && Array.isArray(data.rankings)
+            : data.categories && data.rankings;
+          if (typeof data.version==='string' && valid) {
+            await cache.put(event.request,fresh.clone());
+            return fresh;
+          }
+        }
+      } catch {
+        // Keep the last available master for offline sessions.
+      }
+      return saved ?? Response.error();
+    }
     if (saved) return saved;
     if (event.request.mode==='navigate') return (await cache.match(new URL('./index.html',self.registration.scope))) ?? fetch(event.request);
     return fetch(event.request);

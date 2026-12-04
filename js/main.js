@@ -1,5 +1,6 @@
 import { config, difficulty, modes, types } from './config.js';
-import { activeCategories, loadMaster } from './ranking-manager.js';
+import { loadMaster } from './ranking-manager.js';
+import { loadCurriculum, scopeAvailability } from './curriculum.js';
 import { Game } from './game-engine.js';
 import { Renderer } from './renderer.js';
 import { AudioManager } from './audio-manager.js';
@@ -13,10 +14,10 @@ const preview = new Renderer($('preview'));
 const renderer = new Renderer($('road'));
 const track = $('track');
 const settings = store.settings;
-let master, selection, game, feedback, notice, result, finishAt, renderedQuestion, displayedCount, backTo, recordVersion;
+let master, curriculum, selection, game, feedback, notice, result, finishAt, renderedQuestion, displayedCount, backTo, recordVersion;
 let screen = 'menu', lastTime = performance.now(), startNotice = -Infinity, activePointer = null;
 const categoryName = id => master?.categories.find(item=>item.id===id)?.name ?? id;
-const rankingName = id => master?.categories.flatMap(item=>item.rankings).find(item=>item.id===id)?.title ?? id;
+const rankingName = id => master?.catalog.find(item=>item.id===id)?.title ?? id;
 const set = (id,value) => { if ($(id).textContent !== String(value)) $(id).textContent = value; };
 
 function show(which) {
@@ -45,40 +46,74 @@ function home() {
   show('menu');
 }
 
-function chooseDifficulty(mode) {
-  if (!master) return;
-  selection = { mode };
-  page(modes[mode],
-    '<h2>難易度を選ぶ</h2><p>ゲートが来る間隔はどの難易度でも同じです。</p><div class="pick-grid">'+[3,4,5].map(lanes=>
-      '<button type="button" class="pick" data-lanes="'+lanes+'"><span class="lane-icon" aria-hidden="true">'+'<i></i>'.repeat(lanes)+
-      '</span>'+difficulty[lanes]+'<small>'+lanes+'レーン ／ '+lanes+'択</small></button>').join('')+'</div>');
+
+function defaultScope() {
+  return curriculum.scopes.get(settings.scopeId) ?? curriculum.scopes.values().next().value;
+}
+
+function defaultLanes() {
+  return [3,4,5].includes(settings.lanes) ? settings.lanes : 3;
+}
+
+function updateTitleDescription() {
+  const scope = defaultScope();
+  const eligible = scopeAvailability(scope,defaultLanes());
+  set('time-description',scope.label+'・'+eligible.categories.length+'分野・'+eligible.total+'問');
+}
+
+function chooseScope(mode) {
+  if (!curriculum) return;
+  const selected=defaultScope();
+  const lanes=defaultLanes();
+  selection={mode,scope:selected,lanes};
+  page(modes[mode],'<h2>学習範囲を選ぶ</h2><p class="muted">中学受験向けの学習範囲の目安です。学校や塾によって学習時期は異なります。</p>'+
+    '<p class="muted">'+escape(difficulty[lanes]+'・'+lanes+'択でのタイムアタック必要数と出題可能ランキング数です。')+'</p><div class="pick-grid scope-grid">'+
+    [...curriculum.scopes.values()].map(scope=>{
+      const {categories,total,rankingIds}=scopeAvailability(scope,lanes);
+      return '<button type="button" class="pick" data-scope="'+scope.id+'" aria-pressed="'+(selected.id===scope.id)+'">'+
+        escape(scope.label+' — '+scope.title)+'<small>'+escape(categories.length+'分野・'+total+'問 ／ '+rankingIds.size+'ランキング')+
+        '</small><small>'+escape(scope.categories.map(category=>category.name).join('、'))+'</small></button>';
+    }).join('')+'</div>');
+}
+
+function chooseDifficulty() {
+  const {mode,scope,lanes:selected}=selection;
+  page(modes[mode],'<p class="muted">'+escape(scope.label+' — '+scope.title)+'</p><h2>難易度を選ぶ</h2><div class="pick-grid">'+
+    [3,4,5].map(lanes=>'<button type="button" class="pick" data-lanes="'+lanes+'" aria-pressed="'+(selected===lanes)+
+      '"><span class="lane-icon" aria-hidden="true">'+'<i></i>'.repeat(lanes)+'</span>'+difficulty[lanes]+
+      '<small>'+lanes+'レーン ／ '+lanes+'択</small></button>').join('')+'</div>',()=>chooseScope(mode));
 }
 
 function chooseCategory() {
-  const active = activeCategories(master,selection.lanes);
-  page('分野を選ぶ','<div class="pick-grid">'+master.categories.map((category,index)=>
-    '<button type="button" class="pick" '+(active.includes(category)?'':'disabled ')+
-    'data-category="'+index+'">'+escape(category.name)+'<small>'+(active.includes(category)?config.challengeQuota+'問クリア':'出題データ不足')+'</small></button>').join('')+
-    '</div>',()=>chooseDifficulty(selection.mode));
+  const {scope,lanes}=selection;
+  const available=scopeAvailability(scope,lanes);
+  page('分野を選ぶ','<p class="muted">'+escape(scope.label+' ／ '+difficulty[lanes])+'</p><div class="pick-grid">'+scope.categories.map((category,index)=>{
+    const active=available.categories.includes(category);
+    const label=active?config.challengeQuota+'問クリア':available.excluded.find(item=>item.name===category.name)?.reason??'出題データ不足';
+    return '<button type="button" class="pick" '+(active?'':'disabled ')+'data-category="'+index+'">'+
+      escape(category.name)+'<small>'+escape(label)+'</small></button>';
+  }).join('')+'</div>',chooseDifficulty);
 }
 
-function setup(mode, lanes, category) {
-  const available = activeCategories(master,lanes);
-  const categories = mode === 'challenge' ? available.filter(item=>item.id===category?.id) : available;
+function setup(category) {
+  const {mode,scope,lanes}=selection;
+  const available=scopeAvailability(scope,lanes);
+  const categories=mode==='challenge'?available.categories.filter(item=>item===category):available.categories;
+  const excluded=available.excluded.length ? '<div class="card" role="status"><p>今回の対象外</p><ul>'+
+    available.excluded.map(item=>'<li>'+escape(item.name+'（'+item.reason+'）')+'</li>').join('')+'</ul></div>' : '';
   if (!categories.length) {
-    page('出題データが不足しています','<p class="card">この難易度で遊べる分野がありません。</p>',()=>chooseDifficulty(mode));
+    page('出題データが不足しています',excluded||'<p class="card">この条件で遊べる分野がありません。</p>',
+      mode==='challenge'?chooseCategory:chooseDifficulty);
     return;
   }
-  const first = mode==='endless'?'全分野からランダム':categories[0].name;
-  const amount = mode==='endless'?config.lives+'ライフ':(mode==='time'?categories.length*config.courseQuota:config.challengeQuota)+'問';
-  selection = { mode, lanes, category, categories };
-  const excluded = master.categories.filter(item=>!available.includes(item)).map(item=>item.name);
-  page('スタート準備',
-    '<div class="card"><p>'+escape(modes[mode]+' ／ '+difficulty[lanes]+'（'+lanes+'レーン）')+'</p><p>'+
+  const first=mode==='endless'?'対象分野からランダム':categories[0].name;
+  const amount=mode==='endless'?config.lives+'ライフ':(mode==='time'?available.total:config.challengeQuota)+'問';
+  Object.assign(selection,{category,categories});
+  page('スタート準備','<div class="card"><p>'+
+    escape(modes[mode]+' ／ '+scope.label+' ／ '+difficulty[lanes]+'（'+lanes+'レーン）')+'</p><p>'+
     escape((mode==='endless'?'初期ライフ　':'必要クリア数　')+amount)+'</p><p>最初の分野　'+escape(first)+'</p></div>'+
-    (excluded.length && mode!=='challenge'?'<p role="status">出題データ不足　'+escape(excluded.join('、'))+'</p>':'')+
-    '<div class="actions">'+button('start','カウントダウンを開始',true)+'</div>',
-    mode==='challenge'?chooseCategory:()=>chooseDifficulty(mode));
+    excluded+'<div class="actions">'+button('start','カウントダウンを開始',true)+'</div>',
+    mode==='challenge'?chooseCategory:chooseDifficulty);
 }
 
 function event(name,value) {
@@ -104,7 +139,7 @@ function event(name,value) {
 
 function start() {
   const version = getVersion(store,master.version);
-  game = new Game({ ...selection, version:master.version,
+  game = new Game({ ...selection, version:master.version,scopeId:selection.scope.id,curriculumVersion:curriculum.version,
     weakness:id=>settings.weakness ? weakness(version.rankings[id]) : 0, emit:event });
   game.phaseStart = performance.now();
   feedback = null;
@@ -173,7 +208,11 @@ function renderRace(now) {
   set('format',types[q.type]+(g.retrying?' ／ 再チャレンジ':''));
   set('question-title',q.title);
   set('prompt',q.prompt);
-  set('detail',q.detail+(q.ranking.period?'　'+q.ranking.period:''));
+  const displayContext = q.type==='reverse' ? [q.period] : [
+    q.ranking.period ?? (q.ranking.year ? q.ranking.year+'年' : null),
+    q.ranking.unit, q.ranking.valuePrecision==='published' ? null : '概数・丸め値'
+  ];
+  set('detail',[q.detail,...displayContext].filter(Boolean).join('　'));
   set('notice',ending?'':effect?notice:now-startNotice<480?'START':'');
   $('notice').classList.toggle('wrong',Boolean(effect && !effect.correct));
   if (renderedQuestion !== q) {
@@ -185,7 +224,7 @@ function renderRace(now) {
     overlay('<strong>ポーズ</strong><div class="actions">'+button('resume','走行を再開',true)+button('quit','タイトルに戻る')+'</div>');
   } else if (g.phase === 'countdown') {
     const target = Number.isFinite(g.total)?g.total+'問クリア':g.lives+'ライフ';
-    overlay('<p>'+escape(modes[g.mode]+' ／ '+difficulty[g.lanes])+'</p><p>'+escape(g.category.name+' ／ '+target)+'</p><strong>'+ (displayedCount ?? 3) +'</strong>');
+    overlay('<p>'+escape(modes[g.mode]+' ／ '+selection.scope.label+' ／ '+difficulty[g.lanes])+'</p><p>'+escape(g.category.name+' ／ '+target)+'</p><strong>'+ (displayedCount ?? 3) +'</strong>');
   } else if (ending) {
     overlay('<strong>'+ (g.lives===0?'ゲーム終了':'GOAL!') +'</strong>');
   } else if (active) overlay('');
@@ -197,7 +236,7 @@ function frame(now) {
     renderRace(now);
     if (finishAt !== null && now-finishAt>=config.finishEffect) openResult();
   } else if (screen === 'menu' && now-lastTime > 30) {
-    preview.draw({ preview:true, time:now*.4, selected:1.5, gateTime:1600, timeStamp:now });
+    preview.draw({ preview:true, time:now*.4, selected:1.5, gateTime:config.gateInterval*8/15, timeStamp:now });
     lastTime = now;
   }
   requestAnimationFrame(frame);
@@ -224,8 +263,12 @@ function openResult() {
 
 function records() {
   const versions = Object.keys(store.versions);
-  recordVersion ??= versions.includes(master?.version) ? master.version : versions.sort().at(-1);
-  page('学習記録',recordsHtml(store,recordVersion,categoryName,rankingName));
+  recordVersion ??= master?.version ?? versions.sort().at(-1);
+  const coverage = recordVersion===master?.version || !recordVersion ?
+    [...(curriculum?.scopes.values()??[])].map(scope=>({
+      id:scope.id, rankingIds:new Set([3,4,5].flatMap(lanes=>[...scopeAvailability(scope,lanes).rankingIds]))
+    })) : [];
+  page('学習記録',recordsHtml(store,recordVersion,categoryName,rankingName,coverage,master?.version));
 }
 
 function help() {
@@ -247,7 +290,7 @@ function openSettings() {
 document.addEventListener('click',eventObject=>{
   const b = eventObject.target.closest('button');
   if (!b) return;
-  const { mode, page:which, lanes, category, action, lane } = b.dataset;
+  const { mode, page:which, lanes, category, scope, action, lane } = b.dataset;
   if (lane !== undefined && screen === 'race') {
     game.select(Number(lane),performance.now());
     b.blur();
@@ -261,14 +304,23 @@ document.addEventListener('click',eventObject=>{
   audio.unlock();
   if (action!=='resume') audio.sound('menu');
   if (b.id==='back') backTo?.();
-  if (mode) chooseDifficulty(mode);
+  if (mode) chooseScope(mode);
   if (which) ({ help, records, settings:openSettings })[which]?.();
-  if (lanes) {
-    selection.lanes = Number(lanes);
-    if (selection.mode==='challenge') chooseCategory();
-    else setup(selection.mode,selection.lanes);
+  if (scope) {
+    selection.scope=curriculum.scopes.get(scope);
+    settings.scopeId=scope;
+    saveStore(store);
+    updateTitleDescription();
+    chooseDifficulty();
   }
-  if (category!==undefined) setup(selection.mode,selection.lanes,master.categories[Number(category)]);
+  if (lanes) {
+    settings.lanes=selection.lanes=Number(lanes);
+    saveStore(store);
+    updateTitleDescription();
+    if (selection.mode==='challenge') chooseCategory();
+    else setup();
+  }
+  if (category!==undefined) setup(selection.scope.categories[Number(category)]);
   if (action) handlers[action]?.();
 });
 
@@ -327,8 +379,8 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=true);
 set('connection','ランキングデータを読み込み中…');
 try {
   master = await loadMaster();
-  const total = activeCategories(master,3).length;
-  set('time-description',total+'分野・'+(total*config.courseQuota)+'問を走破');
+  curriculum = await loadCurriculum(master);
+  updateTitleDescription();
   document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=false);
   set('connection','データ '+master.version);
   if ('serviceWorker' in navigator) {

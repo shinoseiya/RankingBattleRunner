@@ -43,6 +43,9 @@ button { cursor: pointer; color: inherit }
 .pick:hover { background: #385248 }
 .pick small { display: block; color: #c8ddce; margin-top: .2em }
 .pick:disabled { opacity: .48; cursor: default }
+.pick[aria-pressed="true"] { border: 2px solid var(--lime); background: #304d40; }
+.scope-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.scope-grid small { line-height: 1.4; }
 .lane-icon { display: flex; gap: 3px; margin: .2rem 0 .65rem; width: 100%; max-width: 110px; }
 .lane-icon i { height: 26px; flex: 1; background: #46685a; border-radius: 5px; border-bottom: 3px solid #acdc9d }
 .lane-icon i:nth-child(2) { background: #8eaf6c }

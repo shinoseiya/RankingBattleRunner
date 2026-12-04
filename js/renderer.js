@@ -1,4 +1,5 @@
 import { config } from './config.js';
+const gateRange = config.speed * config.gateInterval / 1000;
 
 const palette = {
   crops: ['#a9dfd6','#f6eab9','#719a56','#a6b761','#d5ca70','farm'],
@@ -167,8 +168,8 @@ export class Renderer {
     return true;
   }
 
-  geometry(depth) {
-    const t = limit(1 - depth / config.drawDistance,0,1.3);
+  geometry(depth,range=config.drawDistance) {
+    const t = limit(1 - depth / range,0,1.3);
     const p = t ** 1.18;
     return { y: mix(this.horizon,this.h*.9,p), width: this.w*mix(.14,.94,p), p };
   }
@@ -183,7 +184,7 @@ export class Renderer {
 
   gate(depth, lanes, options, state, ghost = false) {
     const {ctx,w,h} = this;
-    const {y,width,p} = this.geometry(depth);
+    const {y,width,p} = this.geometry(depth,gateRange);
     const laneWidth = (ghost ? width : Math.max(width,w*.72))/lanes;
     const halfHeight = limit(h*.087*mix(.65,1.18,p),19,61);
     const labelWidth = laneWidth*.91;
@@ -280,7 +281,7 @@ export class Renderer {
       }
     }
     this.hitAreas = [];
-    this.gate(config.drawDistance*.91,lanes,null,null,true);
+    this.gate(gateRange*.91,lanes,null,null,true);
     if (options || preview) {
       const depth = Math.max(0,gateTime/1000*config.speed);
       this.gate(depth,lanes,options,finishAge>0?feedback:null);

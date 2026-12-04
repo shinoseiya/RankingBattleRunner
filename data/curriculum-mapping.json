@@ -1,0 +1,418 @@
+{
+  "version": "1.0.0",
+  "rankings": {
+    "prefecture_area": {
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "都道府県の面積と人口の基本"
+    },
+    "population": {
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "都道府県の面積と人口の基本"
+    },
+    "population_density": {
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "都道府県の面積と人口の基本"
+    },
+    "rice_table": {
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "日本の米と主要産地"
+    },
+    "rice_paddy": {
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "日本の米と主要産地"
+    },
+    "forest_area": {
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "森林と国土利用の基本"
+    },
+    "forest_rate": {
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "森林と国土利用の基本"
+    },
+    "rice_area": {
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "作物の収穫量と栽培・作付面積を区別"
+    },
+    "tea_area": {
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "作物の収穫量と栽培・作付面積を区別"
+    },
+    "rice_yield": {
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "収穫量と単位面積当たりの生産性を区別"
+    },
+    "agri_output": {
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "生産量と農業産出額を区別"
+    },
+    "jan_aug_range": {
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "月別気温差や日照時間で気候の特色を比較"
+    },
+    "annual_sunshine_normal": {
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "月別気温差や日照時間で気候の特色を比較"
+    },
+    "annual_max_snow_normal": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "降雪の深さの合計と最深積雪を区別"
+    },
+    "population_change_rate": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "人口統計の推移と増減率の比較"
+    },
+    "planted_forest_area": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "森林と人工林の指標や分母を区別"
+    },
+    "planted_forest_rate": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "森林と人工林の指標や分母を区別"
+    },
+    "river_basin": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "地形の長さ・面積・深さの指標を使い分ける"
+    },
+    "lake_depth": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "地形の長さ・面積・深さの指標を使い分ける"
+    },
+    "rice_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "tuber_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "flower_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "industrial_crop_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "vegetable_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "fruit_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "milk_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "beef_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "pork_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "egg_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "broiler_output_share": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "部門別産出額のシェアと数量を区別"
+    },
+    "industry_mix_saitama": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "産業中分類と地域内の製造業構成を比較"
+    },
+    "industry_mix_tokyo": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "産業中分類と地域内の製造業構成を比較"
+    },
+    "industry_mix_kanagawa": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "産業中分類と地域内の製造業構成を比較"
+    },
+    "industry_mix_chiba": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "産業中分類と地域内の製造業構成を比較"
+    },
+    "industry_mix_japan": {
+      "schoolGrade": 5,
+      "examStartGrade": 6,
+      "examStartTerm": "first",
+      "learningDepth": "advanced",
+      "curriculumNote": "産業中分類と地域内の製造業構成を比較"
+    }
+  },
+  "categories": {
+    "prefectures": {
+      "rankingIds": [
+        "prefecture_area",
+        "population",
+        "population_density"
+      ],
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "日本の国土と都道府県の特色"
+    },
+    "mountains": {
+      "rankingIds": [
+        "mountain_height"
+      ],
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "日本の山と標高"
+    },
+    "rivers_lakes": {
+      "rankingIds": [
+        "river_length",
+        "lake_area"
+      ],
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "日本の河川・湖沼の基本"
+    },
+    "climate": {
+      "rankingIds": [
+        "annual_temp",
+        "jan_temp",
+        "aug_temp",
+        "annual_precip_normal",
+        "annual_snowfall_normal"
+      ],
+      "schoolGrade": 4,
+      "examStartGrade": 4,
+      "examStartTerm": "first",
+      "learningDepth": "basic",
+      "curriculumNote": "日本の季節と地域ごとの気候"
+    },
+    "crops": {
+      "rankingIds": [
+        "rice_table",
+        "wheat",
+        "soybean",
+        "potato",
+        "rice_paddy",
+        "buckwheat",
+        "sweet_potato",
+        "tea"
+      ],
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "農作物と主要産地"
+    },
+    "vegetables": {
+      "rankingIds": [
+        "radish",
+        "cabbage",
+        "pepper",
+        "tomato",
+        "eggplant",
+        "carrot",
+        "chinese_cabbage",
+        "cucumber",
+        "lettuce",
+        "green_onion",
+        "spinach",
+        "onion",
+        "broccoli",
+        "pumpkin"
+      ],
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "野菜と主要産地"
+    },
+    "fruits": {
+      "rankingIds": [
+        "mandarin",
+        "apple",
+        "grape",
+        "strawberry",
+        "melon",
+        "watermelon",
+        "pear",
+        "peach",
+        "persimmon",
+        "cherry",
+        "ume"
+      ],
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "果物と主要産地"
+    },
+    "livestock": {
+      "rankingIds": [
+        "beef_cattle",
+        "pigs",
+        "layers",
+        "broilers",
+        "eggs",
+        "dairy_cattle",
+        "raw_milk"
+      ],
+      "schoolGrade": 5,
+      "examStartGrade": 4,
+      "examStartTerm": "second",
+      "learningDepth": "basic",
+      "curriculumNote": "畜産の主要産地と生産指標"
+    },
+    "fisheries": {
+      "rankingIds": [
+        "marine_catch",
+        "aquaculture",
+        "tuna",
+        "mackerel",
+        "oyster",
+        "sardine",
+        "bonito",
+        "saury",
+        "horse_mackerel",
+        "yellowtail_farm",
+        "eel_farm",
+        "amberjack_farm",
+        "bluefin_farm",
+        "round_herring",
+        "fishery_output_value",
+        "marine_species_catch",
+        "marine_species_farm"
+      ],
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "漁業・養殖業の基本指標と主要産地"
+    },
+    "industry": {
+      "rankingIds": [
+        "manufacturing",
+        "industry_pref_transport",
+        "industry_pref_chemical",
+        "industry_pref_food",
+        "industry_pref_petroleum",
+        "industry_pref_steel",
+        "industry_pref_production_machinery",
+        "industry_pref_electronics"
+      ],
+      "schoolGrade": 5,
+      "examStartGrade": 5,
+      "examStartTerm": "first",
+      "learningDepth": "standard",
+      "curriculumNote": "製造業の分布と主要産業"
+    }
+  }
+}

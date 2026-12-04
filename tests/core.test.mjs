@@ -6,13 +6,11 @@ import { AudioManager } from '../js/audio-manager.js';
 import { Game } from '../js/game-engine.js';
 import { activeCategories, prepareMaster, playableEntries } from '../js/ranking-manager.js';
 import { questionPool, QuestionGenerator } from '../js/question-generator.js';
+import { reviewHtml } from '../js/ui.js';
 import { conditionKey, loadStore, recordRun, runSummary } from '../js/storage.js';
 
 const json = async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
-const data = await json('../data/categories.json');
-const raw = { ...data, categories:await Promise.all(data.categories.map(async category=>({
-  ...category, rankings:await json('../data/rankings/'+category.file)
-}))) };
+const raw = await json('../data/social_ranking_master.json');
 const master = prepareMaster(raw);
 function rng(seed) {
   return () => ((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/2**32);
@@ -34,54 +32,176 @@ function cross(game, correct = true, choose = true) {
   game.update(at);
 }
 
-test('all categories have verified questions in 3, 4 and 5 lanes',()=>{
+
+const byId = new Map(raw.rankings.map(ranking=>[ranking.id,ranking]));
+
+function verifyQuestion(q,lanes) {
+  assert.equal(q.options.length,lanes);
+  for (const key of ['entityId','name','shortName']) assert.equal(new Set(q.options.map(option=>option[key])).size,lanes);
+  assert.deepEqual(q.options[q.answerIndex],q.answer);
+  const reference = byId.get(q.ranking.id);
+  assert.equal(reference.enabledByDefault,true);
+  assert.equal(reference.verificationStatus,'primary_checked');
+  assert.ok(reference.allowedQuestionTypes.includes(q.type));
+  assert.ok(reference.maxLaneCountAvailable>=lanes);
+  assert.ok(lanes>=(reference.minLaneCountAvailable??3));
+  if (q.type==='highest' || q.type==='lowest') {
+    assert.equal(q.answer.value,q.type==='highest'?Math.max(...q.options.map(item=>item.value)):Math.min(...q.options.map(item=>item.value)));
+    for (const [index,left] of q.options.entries()) {
+      assert.ok(Number.isFinite(left.value));
+      assert.ok(reference.entries.some(entry=>entry.entityId===left.entityId && entry.value===left.value));
+      for (const right of q.options.slice(index+1)) {
+        const gap=Math.abs(left.value-right.value);
+        assert.ok(gap>q.ranking.roundingWidth);
+        assert.ok(gap+1e-9>=Math.max(Math.abs(left.value),Math.abs(right.value))*reference.minComparisonGapRatio);
+      }
+    }
+    if (q.nationalMinimum) {
+      assert.equal(reference.allowNationalMinimum,true);
+      assert.equal(reference.entries.length,47);
+      assert.equal(q.answer.value,Math.min(...reference.entries.map(item=>item.value)));
+      assert.match(q.prompt,/全国47都道府県/);
+    } else assert.match(q.prompt,/次のうち/);
+  } else {
+    assert.equal(q.options.filter(option=>option.rank===q.answer.rank).length,1);
+    assert.ok(q.answer.rank<=Math.min(config.examRankLimit,reference.maxSpecifiedRank));
+    assert.equal(q.ranking.comparisonOnly,false);
+    for (const choice of q.options) {
+      const optionRanking = byId.get(choice.ranking?.id ?? q.ranking.id);
+      const entity = q.type==='reverse' ? q.entity.entityId : choice.entityId;
+      const known = optionRanking.entries.find(entry=>entry.entityId===entity);
+      assert.ok(Number.isInteger(known?.rank) && known.rank>0 && known.tied!==true);
+      assert.equal(choice.rank,known.rank);
+      assert.equal(choice.value,known.value);
+      assert.equal(optionRanking.entries.filter(entry=>entry.rank===known.rank || entry.value===known.value).length,1);
+      assert.equal(optionRanking.enabledByDefault,true);
+      assert.ok(optionRanking.allowedQuestionTypes.includes(q.type));
+      if (q.type==='reverse') {
+        assert.equal(optionRanking.period??optionRanking.year,reference.period??reference.year);
+        assert.ok(optionRanking.maxLaneCountAvailable>=lanes);
+      }
+    }
+    if (q.type==='sequence') assert.equal(q.answer.rank,q.step);
+    if (q.type==='reverse') assert.match(q.prompt,/次のうち/);
+  }
+}
+
+test('all master templates and 12,000 draws respect category, lane and format rules',()=>{
+  assert.equal(raw.version,'0.3.0');
+  assert.equal(raw.rankings.length,106);
+  assert.equal(raw.rankings.reduce((n,r)=>n+r.entries.length,0),1403);
+  assert.equal(master.categories.flatMap(category=>category.rankings).length,68);
   for (const lanes of [3,4,5]) {
-    assert.equal(activeCategories(master,lanes).length,10);
-    const reverse = questionPool(categories.find(category=>category.id==='climate'),lanes).filter(row=>row.type==='reverse');
-    assert.ok(reverse.length>0);
-    for (const category of categories) {
-      const generator = new QuestionGenerator(categories,lanes,{random:rng(51)});
-      let previous = null;
-      const encounters = new Set();
-      for (let i=0;i<150;i++) {
-        const questions=generator.next(category,3);
-        const first=questions[0];
-        assert.notEqual(first.key,previous);
-        previous=first.key;
-        encounters.add(first.type);
+    const active=activeCategories(master,lanes);
+    assert.equal(active.length,10);
+    const allTypes=new Set();
+    for (const [index,category] of active.entries()) {
+      const generator = new QuestionGenerator(active,lanes,{random:rng(51+index)});
+      const pool = questionPool(category,lanes);
+      const available = new Set(pool.map(item=>item.type));
+      const encountered = new Set();
+      for (const item of pool) {
+        if (item.type==='sequence') {
+          item.sequence.forEach((answer,index)=>verifyQuestion(generator.materialize({
+            ...item,answer,step:index+1,length:item.sequence.length
+          }),lanes));
+        } else verifyQuestion(generator.materialize(item),lanes);
+      }
+      for (let i=0;i<400;i++) {
+        const questions=generator.next(category,i%4===0?1:3);
+        if (i%4===0) assert.equal(questions.length,1);
         for (const q of questions) {
-          assert.equal(q.options.length,lanes);
-          assert.equal(new Set(q.options.map(option=>option.entityId)).size,lanes);
-          assert.equal(q.options[q.answerIndex].entityId,q.answer.entityId);
-          assert.equal(q.options.filter(option=>
-            q.type==='highest'?option.value===Math.max(...q.options.map(item=>item.value)):
-            q.type==='lowest'?option.value===Math.min(...q.options.map(item=>item.value)):
-            option.rank===q.answer.rank).length,1);
-          if (q.type==='highest') assert.equal(q.answer.value,Math.max(...q.options.map(item=>item.value)));
-          if (q.type==='lowest') assert.equal(q.answer.value,Math.min(...q.options.map(item=>item.value)));
+          verifyQuestion(q,lanes);
+          encountered.add(q.type);
+          allTypes.add(q.type);
+          assert.equal(q.ranking.categoryId,category.id);
         }
       }
-      assert.ok(encounters.has('sequence'));
-      if (category.id==='climate') assert.deepEqual([...encounters].sort(),['highest','lowest','reverse','sequence','specified_rank']);
+      assert.deepEqual(encountered,available);
       assert.ok(Math.max(...generator.laneUse)-Math.min(...generator.laneUse)<=1);
+      if (category.id==='climate') assert.deepEqual([...available].sort(),['highest','lowest']);
     }
+    assert.deepEqual([...allTypes].sort(),['highest','lowest','reverse','sequence','specified_rank']);
   }
 });
 
-test('ties, null values, unverified data and bad sources are excluded',async ()=>{
-  const category = raw.categories[0];
-  const ranking=category.rankings[0];
-  const entries=[...ranking.entries,{...ranking.entries[0],entityId:'tie'},
-    {entityId:'missing',name:'欠損',shortName:'欠損',rank:98,value:null}];
-  const usable=playableEntries({...ranking,entries});
-  assert.ok(!usable.some(entry=>['tie','missing',ranking.entries[0].entityId].includes(entry.entityId)));
+test('null rank, ties, per-ranking limits, and unapproved data are handled independently',async ()=>{
   const demo=await json('../data/fixtures/synthetic.json');
   assert.equal(demo.categories.length,10);
-  const transformed=prepareMaster({categories:[{...category,rankings:[
-    {...ranking,verificationStatus:'fixture'},{...ranking,source:{...ranking.source,url:null}},
-    {...ranking,entries:ranking.entries.slice(0,4)}]}]});
+  const category = raw.categories[0];
+  const ranking = raw.rankings[0];
+  const entries=[...ranking.entries.map((entry,i)=>({...entry,rank:i===4?null:entry.rank})),
+    {...ranking.entries[0],entityId:'tie',name:'同順位',shortName:'同順位',tied:true},
+    {entityId:'missing',name:'欠損',shortName:'欠損',rank:98,value:null}];
+  const usable=playableEntries({...ranking,entries});
+  assert.ok(usable.some(entry=>entry.rank===null));
+  assert.ok(!usable.some(entry=>entry.entityId==='missing'));
+  const transformed=prepareMaster({...raw,categories:[category],rankings:[
+    {...ranking,id:'fixture',verificationStatus:'fixture'},
+    {...ranking,id:'no_source',source:{...ranking.source,url:null}},
+    {...ranking,id:'disabled',enabledByDefault:false},
+    {...ranking,id:'restricted',maxSpecifiedRank:2,minLaneCountAvailable:4,maxLaneCountAvailable:4,entries}
+  ]});
+  assert.deepEqual(transformed.categories[0].rankings.map(item=>item.id),['restricted']);
+  assert.equal(activeCategories(transformed,3).length,0);
   assert.equal(activeCategories(transformed,5).length,0);
   assert.equal(activeCategories(transformed,4).length,1);
+  const questions=questionPool(transformed.categories[0],4);
+  assert.ok(questions.some(q=>q.type==='highest' && q.options.some(entry=>entry.rank===null)));
+  assert.ok(questions.every(q=>['highest','lowest'].includes(q.type)));
+  assert.throws(()=>prepareMaster({...raw,rules:{}}));
+});
+
+test('rounded precision, known ranks and incomplete nationwide coverage cannot be bypassed',()=>{
+  const category=raw.categories[0];
+  const model=raw.rankings[0];
+  const values=[100,99,80,60,50];
+  const shaped=prepareMaster({...raw,categories:[category],rankings:[{
+    ...model,id:'rounded',valuePrecision:'published_rounded',roundingWidth:1,rankScope:'全47都道府県',
+    allowedQuestionTypes:['highest','lowest','specified_rank','sequence'],allowNationalMinimum:true,maxSpecifiedRank:2,
+    entries:model.entries.map((entry,i)=>({...entry,value:values[i],rank:[1,2,4,5,6][i]}))
+  }]});
+  const pool=questionPool(shaped.categories[0],3);
+  assert.ok(pool.some(q=>q.type==='highest'));
+  assert.ok(!pool.some(q=>q.nationalMinimum));
+  const high=pool.find(q=>q.type==='highest' && q.answer.rank===1);
+  assert.deepEqual(high.options.map(e=>e.value),[100,80,60]);
+  assert.deepEqual(pool.filter(q=>q.type==='specified_rank').map(q=>q.answer.rank),[1,2]);
+  assert.deepEqual(pool.find(q=>q.type==='sequence').sequence.map(e=>e.rank),[1,2]);
+});
+
+test('format weights are used directly and unavailable types share no weight',()=>{
+  const active=activeCategories(master,5);
+  const category=active.find(item=>item.id==='crops');
+  const climate=active.find(item=>item.id==='climate');
+  const generator=new QuestionGenerator(active,5,{random:rng(756)});
+  for (const [group,remaining,length,eligible] of [
+    [category,3,5000,['highest','specified_rank','lowest','reverse','sequence']],
+    [climate,3,3000,['highest','lowest']],
+    [category,1,3000,['highest','specified_rank','lowest','reverse']]
+  ]) {
+    const counts={};
+    const sum=eligible.reduce((weight,type)=>weight+config.questionWeights[type],0);
+    for(let i=0;i<length;i++){
+      const type=generator.next(group,remaining)[0].type;
+      counts[type]=(counts[type]??0)+1;
+    }
+    assert.deepEqual(Object.keys(counts).sort(),eligible.toSorted());
+    for(const type of eligible) assert.ok(Math.abs(counts[type]/length-config.questionWeights[type]/sum)<.035);
+  }
+});
+
+test('comparison-only review preserves scope shares without fabricated ranks',()=>{
+  const category=master.categories.find(item=>item.id==='industry');
+  const item=questionPool(category,5).find(q=>q.ranking.id==='industry_mix_saitama');
+  const generator = new QuestionGenerator([category],5,{random:rng(17)});
+  const question=generator.materialize(item);
+  const html=reviewHtml([{question,selected:question.options.find(choice=>choice!==question.answer)}]);
+  assert.match(html,/地域内構成比/);
+  assert.match(html,/全国シェア/);
+  assert.match(html,/掲載値の例/);
+  assert.doesNotMatch(html,/null位/);
+  assert.ok(question.options.every(entry=>entry.share===null && Number.isFinite(entry.scopeShare)));
 });
 
 test('gate outcomes are applied once and a miss uses one regular gate interval',()=>{
@@ -91,13 +211,13 @@ test('gate outcomes are applied once and a miss uses one regular gate interval',
   assert.equal(game.selected,4);
   const before=game.question;
   cross(game,false);
-  game.update(7000);
-  assert.deepEqual([game.correct,game.wrong,game.nextGate],[0,1,6000]);
+  game.update(game.launchAt+config.gateInterval);
+  assert.deepEqual([game.correct,game.wrong,game.nextGate],[0,1,2*config.gateInterval]);
   assert.equal(game.question.key,before.key);
   assert.notEqual(game.question.answerIndex,before.answerIndex);
   assert.deepEqual(game.question.options.map(o=>o.entityId).sort(), before.options.map(o=>o.entityId).sort());
   cross(game);
-  assert.deepEqual([game.correct,game.wrong,game.elapsed],[1,1,6000]);
+  assert.deepEqual([game.correct,game.wrong,game.elapsed],[1,1,2*config.gateInterval]);
   assert.equal(events.filter(([name])=>name==='correct').length,1);
   assert.equal(events.filter(([name])=>name==='wrong').length,1);
   assert.equal(runSummary(game).total.firstRight,0);
@@ -123,7 +243,7 @@ test('sequence retry resumes only the current rank and fits every course',()=>{
   assert.equal(game.question.step,1);
 });
 
-test('time attack is exactly 150 seconds and additional enabled categories add gates',()=>{
+test('full time attack takes 300 seconds and added categories add gates',()=>{
   for (const lanes of [3,4,5]) {
     const {game,events}=gameFor('time',categories,lanes);
     for (let i=0;i<50;i++) {
@@ -133,7 +253,7 @@ test('time attack is exactly 150 seconds and additional enabled categories add g
     game.update(1e6);
     assert.equal(game.phase,'finished');
     assert.equal(game.correct,50);
-    assert.equal(game.elapsed,150000);
+    assert.equal(game.elapsed,300000);
     assert.equal(events.filter(([name])=>name==='course').length,9);
   }
   const added = categories.slice(0,2).map(item=>({...item,id:item.id+'-extra'}));
@@ -141,19 +261,19 @@ test('time attack is exactly 150 seconds and additional enabled categories add g
   assert.equal(game.total,60);
   for (let i=0;i<5;i++) { cross(game,false); cross(game); }
   while (game.phase==='running') cross(game);
-  assert.equal(game.elapsed,195000);
+  assert.equal(game.elapsed,65*config.gateInterval);
 });
 
 test('challenge and endless finish according to their own conditions',()=>{
   const challenge=gameFor('challenge',[categories[1]]).game;
   for (let i=0;i<20;i++) cross(challenge);
-  assert.deepEqual([challenge.phase,challenge.correct,challenge.elapsed],['finished',20,60000]);
+  assert.deepEqual([challenge.phase,challenge.correct,challenge.elapsed],['finished',20,20*config.gateInterval]);
   const endless=gameFor('endless').game;
   const initial=endless.category.id;
   for (let i=0;i<5;i++) cross(endless);
   assert.notEqual(endless.category.id,initial);
   for (let i=0;i<config.lives;i++) cross(endless,false);
-  assert.deepEqual([endless.phase,endless.correct,endless.lives,endless.elapsed],['finished',5,0,24000]);
+  assert.deepEqual([endless.phase,endless.correct,endless.lives,endless.elapsed],['finished',5,0,8*config.gateInterval]);
 });
 
 test('pause freezes active time, late input cannot rewrite results, automatic decisions stay unmeasured',()=>{
@@ -186,7 +306,7 @@ test('storage distinguishes conditions and formats accuracy from attempted gates
   while (game.phase==='running') cross(game);
   const store=loadStore();
   const record=recordRun(store,game,true);
-  assert.equal(record.best,63000);
+  assert.equal(record.best,21*config.gateInterval);
   assert.equal(record.previous,null);
   const loaded=loadStore().versions[game.version];
   assert.equal(loaded.total.seen,21);

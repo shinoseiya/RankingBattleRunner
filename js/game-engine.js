@@ -2,8 +2,8 @@ import { config } from './config.js';
 import { shuffle, QuestionGenerator } from './question-generator.js';
 
 export class Game {
-  constructor({ mode, categories, lanes, version, random = Math.random, weakness, emit = () => {} }) {
-    Object.assign(this, { mode, categories, lanes, version, random, emit });
+  constructor({ mode, categories, lanes, version, scopeId, curriculumVersion, rulesVersion = config.rulesVersion, random = Math.random, weakness, emit = () => {} }) {
+    Object.assign(this, { mode, categories, lanes, version, scopeId, curriculumVersion, rulesVersion, random, emit });
     this.generator = new QuestionGenerator(categories, lanes, {random, weakness});
     this.total = mode === 'time' ? categories.length * config.courseQuota : mode === 'challenge' ? config.challengeQuota : Infinity;
     this.batchQuota = mode === 'challenge' ? config.challengeQuota : config.courseQuota;
