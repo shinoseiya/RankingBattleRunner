@@ -1,5 +1,5 @@
 const prefix = 'ranking-battle-runner:' + self.registration.scope + ':';
-const cacheName = prefix + 'release-4';
+const cacheName = prefix + 'release-5';
 const masterPath = './data/social_ranking_master.json';
 const masterUrl = new URL(masterPath,self.registration.scope).href;
 const curriculumPath = './data/curriculum-mapping.json';
@@ -8,7 +8,8 @@ const shell = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './assets/icon-192.png', './assets/icon-512.png', masterPath, curriculumPath, './js/curriculum.js',
   './js/main.js', './js/config.js', './js/game-engine.js', './js/question-generator.js',
-  './js/ranking-manager.js', './js/renderer.js', './js/audio-manager.js', './js/storage.js', './js/ui.js'
+  './js/ranking-manager.js', './js/renderer.js', './js/audio-manager.js', './js/storage.js', './js/ui.js',
+  './integration/nakama-sdk.js', './integration/adapter.js', './integration/game.json'
 ];
 const asRequest = file=>new Request(new URL(file,self.registration.scope),{cache:'reload'});
 self.addEventListener('install',event=>{

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "code": "ranking-battle-runner",
+  "name": "ランキングバトルランナー",
+  "description": "走って覚える日本の地理ランキング",
+  "icon": "🗾",
+  "subject": "社会",
+  "grade": "小4〜小6",
+  "difficulty": "初級・中級・上級",
+  "launch_url": "https://shinoseiya.github.io/RankingBattleRunner/",
+  "game_version": "1.0.0",
+  "sdk_version": "1.0.0",
+  "recognized": true,
+  "criteria": {
+    "min_questions": 20,
+    "min_seconds": 10,
+    "min_correct": 20,
+    "min_completed_units": 20,
+    "require_full_course": true,
+    "allowed_modes": [
+      "time-attack",
+      "category-challenge"
+    ]
+  },
+  "sort_order": 40
+}

@@ -1,11 +1,12 @@
 import { config, difficulty, modes, types } from './config.js';
 import { loadMaster } from './ranking-manager.js';
 import { loadCurriculum, scopeAvailability } from './curriculum.js';
-import { Game } from './game-engine.js';
+import { courseTarget, Game } from './game-engine.js';
 import { Renderer } from './renderer.js';
 import { AudioManager } from './audio-manager.js';
 import { getVersion, loadStore, recordRun, runSummary, saveStore, weakness } from './storage.js';
-import { button, escape, recordsHtml, resultHtml, reviewHtml, time } from './ui.js';
+import { button, escape, nakamaHtml, recordsHtml, resultHtml, reviewHtml, time } from './ui.js';
+import { createNakamaAdapter } from '../integration/adapter.js';
 
 const $ = id => document.getElementById(id);
 const store = loadStore();
@@ -16,9 +17,24 @@ const track = $('track');
 const settings = store.settings;
 let master, curriculum, selection, game, feedback, notice, result, finishAt, renderedQuestion, displayedCount, backTo, recordVersion;
 let screen = 'menu', lastTime = performance.now(), startNotice = -Infinity, activePointer = null;
+let linkedRun = false;
+const nakama = createNakamaAdapter({changed:renderNakama});
 const categoryName = id => master?.categories.find(item=>item.id===id)?.name ?? id;
 const rankingName = id => master?.catalog.find(item=>item.id===id)?.title ?? id;
 const set = (id,value) => { if ($(id).textContent !== String(value)) $(id).textContent = value; };
+
+function renderNakama() {
+  const panel = $('nakama-panel');
+  panel.hidden = screen==='race' || nakama.launch==='standalone';
+  if (panel.hidden) return;
+  const host = screen==='menu' ? $('menu').querySelector('.menu-content') : $('page');
+  if (panel.parentElement!==host) host.append(panel);
+  panel.innerHTML = nakamaHtml(nakama);
+  const busy = nakama.session==='starting';
+  const startButton = host.querySelector('[data-action="start"]');
+  if (startButton) startButton.disabled = busy || (nakama.session==='start-error' && selection?.mode!=='endless');
+  $('back').disabled = busy;
+}
 
 function show(which) {
   screen = which;
@@ -29,6 +45,7 @@ function show(which) {
     window.scrollTo(0,0);
   }
   for (const section of ['menu','page','race']) $(section).hidden = section !== which;
+  renderNakama();
   if (which === 'menu') $('title').focus?.({preventScroll:true});
 }
 
@@ -67,6 +84,7 @@ function chooseScope(mode) {
   const lanes=defaultLanes();
   selection={mode,scope:selected,lanes};
   page(modes[mode],'<h2>学習範囲を選ぶ</h2><p class="muted">中学受験向けの学習範囲の目安です。学校や塾によって学習時期は異なります。</p>'+
+    (mode==='endless' && nakama.launch!=='standalone'?'<p class="card">総合エンドレスは、なかまひろばの報酬対象外です。</p>':'')+
     '<p class="muted">'+escape(difficulty[lanes]+'・'+lanes+'択でのタイムアタック必要数と出題可能ランキング数です。')+'</p><div class="pick-grid scope-grid">'+
     [...curriculum.scopes.values()].map(scope=>{
       const {categories,total,rankingIds}=scopeAvailability(scope,lanes);
@@ -107,11 +125,12 @@ function setup(category) {
     return;
   }
   const first=mode==='endless'?'対象分野からランダム':categories[0].name;
-  const amount=mode==='endless'?config.lives+'ライフ':(mode==='time'?available.total:config.challengeQuota)+'問';
+  const amount=mode==='endless'?config.lives+'ライフ':courseTarget(mode,categories.length)+'問';
   Object.assign(selection,{category,categories});
   page('スタート準備','<div class="card"><p>'+
     escape(modes[mode]+' ／ '+scope.label+' ／ '+difficulty[lanes]+'（'+lanes+'レーン）')+'</p><p>'+
     escape((mode==='endless'?'初期ライフ　':'必要クリア数　')+amount)+'</p><p>最初の分野　'+escape(first)+'</p></div>'+
+    (mode==='endless' && nakama.launch!=='standalone'?'<p class="card">総合エンドレスは、なかまひろばの報酬対象外です。</p>':'')+
     excluded+'<div class="actions">'+button('start','カウントダウンを開始',true)+'</div>',
     mode==='challenge'?chooseCategory:chooseDifficulty);
 }
@@ -122,6 +141,7 @@ function event(name,value) {
     audio.stopMusic(true);
     audio.sound(value?'win':'lose');
     result = recordRun(store,game,true);
+    if (linkedRun) void nakama.finish(game);
     return;
   }
   if (name === 'count') displayedCount = value;
@@ -137,9 +157,13 @@ function event(name,value) {
   audio.sound(name);
 }
 
-function start() {
+async function start(practice=false) {
+  const pendingSelection = selection;
+  const decision = await nakama.start(pendingSelection.mode,courseTarget(pendingSelection.mode,pendingSelection.categories.length),{practice});
+  if (decision==='blocked' || screen==='race') return;
+  linkedRun = decision==='linked';
   const version = getVersion(store,master.version);
-  game = new Game({ ...selection, version:master.version,scopeId:selection.scope.id,curriculumVersion:curriculum.version,
+  game = new Game({ ...pendingSelection, version:master.version,scopeId:pendingSelection.scope.id,curriculumVersion:curriculum.version,
     weakness:id=>settings.weakness ? weakness(version.rankings[id]) : 0, emit:event });
   game.phaseStart = performance.now();
   feedback = null;
@@ -152,6 +176,7 @@ function start() {
   renderer.lane = null;
   $('life-panel').hidden = game.mode !== 'endless';
   show('race');
+  if (document.hidden) pause();
   renderRace(performance.now());
 }
 
@@ -258,7 +283,8 @@ function resume() {
 
 function openResult() {
   if (!result) return;
-  page(game.mode==='endless'?'走行リザルト':'クリアリザルト', resultHtml(game,runSummary(game),result,categoryName),home);
+  page(game.mode==='endless'?'走行リザルト':'クリアリザルト',
+    resultHtml(game,runSummary(game),result,categoryName,nakama.launch!=='standalone'),home);
 }
 
 function records() {
@@ -291,6 +317,13 @@ document.addEventListener('click',eventObject=>{
   const b = eventObject.target.closest('button');
   if (!b) return;
   const { mode, page:which, lanes, category, scope, action, lane } = b.dataset;
+  if (action==='bbs-return') {
+    if (nakama.returnUrl && (!nakama.pending || window.confirm('結果の送信が完了していません。戻ると、なかまひろばに記録されない場合があります。戻りますか？'))) {
+      location.assign(nakama.returnUrl);
+    }
+    return;
+  }
+  if (nakama.session==='starting') return;
   if (lane !== undefined && screen === 'race') {
     game.select(Number(lane),performance.now());
     b.blur();
@@ -298,7 +331,13 @@ document.addEventListener('click',eventObject=>{
   }
   if (b.id==='pause') { pause(); return; }
   const handlers = {
-    start, resume, home, again:start, quit:()=>{ recordRun(store,game,false); home(); },
+    start:()=>start(), resume, home, again:()=>start(true),
+    quit:()=>{ recordRun(store,game,false); nakama.abandon(); home(); },
+    'bbs-retry':()=>nakama.retry(),
+    'bbs-practice':()=>{
+      nakama.continueLocally();
+      if ($('page-content').querySelector('[data-action="start"]') && screen==='page') void start(true);
+    },
     review:()=>page('間違えた問題の復習',reviewHtml(game.misses),openResult)
   };
   audio.unlock();
@@ -374,6 +413,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',()=>{ pause(); audio.pause(); });
 
+renderNakama();
 requestAnimationFrame(frame);
 document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=true);
 set('connection','ランキングデータを読み込み中…');

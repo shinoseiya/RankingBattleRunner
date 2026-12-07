@@ -40,7 +40,7 @@ function weakNames(groups, name) {
   return ids.length ? ids.map(name).join('、') : '記録なし';
 }
 
-export function resultHtml(game, summary, result, categoryName) {
+export function resultHtml(game, summary, result, categoryName, linkedLaunch=false) {
   const total = summary.total;
   const detail = game.mode === 'endless' ? [
     ['最終クリア数',game.correct],['過去最高クリア数',result.best],
@@ -56,7 +56,45 @@ export function resultHtml(game, summary, result, categoryName) {
     (result.improved?'<p class="card">★ 自己ベスト更新</p>':'') + (!result.saved?'<p role="alert">端末に記録を保存できませんでした。</p>':'') +
     stats(items) + '<h2>分野別成績</h2>' + breakdown(summary.categories,categoryName) +
     '<p class="card">苦手分野　'+escape(weakNames(summary.categories,categoryName))+'</p>'+
-    '<div class="actions">'+button('review','間違えた問題を復習（'+game.misses.length+'）',true)+button('again','もう一度')+button('home','タイトル')+'</div>';
+    '<div class="actions">'+button('review','間違えた問題を復習（'+game.misses.length+'）',true)+
+    button('again',linkedLaunch?'もう一度（報酬対象外）':'もう一度')+button('home','タイトル')+'</div>';
+}
+
+export function nakamaHtml(link) {
+  const {session,reportState,receipt,test,returnUrl} = link;
+  const messages = {
+    ready:'報酬対象モードを開始できます。',
+    starting:'なかまひろばにプレイ開始を送信中です。',
+    'start-error':link.launch==='invalid'?'連携情報が無効です。なかまひろばから開き直してください。':
+      '開始通信に失敗しました。なかまひろばから開き直してください。',
+    used:'この画面からの再プレイは報酬対象外です。報酬対象として遊ぶには、なかまひろばから新しく起動してください。'
+  };
+  const reporting = {
+    sending:'学習結果を送信中です。',
+    sent:'なかまひろばが学習結果を受け付けました。',
+    retryable:'学習結果を送信できませんでした。同じ結果を再送できます。',
+    expired:'連携セッションの期限が切れました。なかまひろばから開き直してください。',
+    failed:'学習結果を送信できませんでした。なかまひろばから開き直してください。'
+  };
+  const lines = [reporting[reportState]];
+  if (test) lines.push('テストプレイです。なかまひろばの学習記録と報酬は付与されません。');
+  if (reportState==='sent') {
+    if (Number.isInteger(receipt?.mission?.completed) && Number.isInteger(receipt?.mission?.required)) {
+      lines.push('今日のチャレンジ '+receipt.mission.completed+'／'+receipt.mission.required+'ゲーム達成');
+    }
+    if (typeof receipt?.criteria_met==='boolean') lines.push('完了条件 '+(receipt.criteria_met?'達成':'未達成'));
+    if (typeof receipt?.reward_eligible==='boolean') lines.push('報酬 '+(receipt.reward_eligible?'対象':'対象外'));
+    if (typeof receipt?.reward?.unlocked==='boolean') {
+      const stamp = receipt.reward.newly_unlocked===true?'今回解禁':receipt.reward.unlocked?'解禁済み':'未解禁';
+      const available = receipt.reward.count ?? receipt.mission?.limited_count;
+      lines.push('限定スタンプ '+stamp+(Number.isInteger(available)?'（使えるスタンプ '+available+'個）':''));
+    }
+  }
+  return '<strong>なかまひろば</strong><div role="status">'+[...lines,messages[session]].filter(Boolean)
+    .map(line=>'<p>'+escape(line)+'</p>').join('')+'</div><div class="actions">'+
+    (reportState==='retryable'?button('bbs-retry','学習結果を再送',true):'')+
+    (session==='start-error'?button('bbs-practice','報酬対象外で通常プレイ'):'')+
+    (returnUrl?button('bbs-return','なかまひろばに戻る'):'')+'</div>';
 }
 
 export function recordsHtml(store, selected, categoryName, rankingName, coverage = [], currentVersion) {
