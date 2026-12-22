@@ -4,29 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#152923">
-  <meta name="description" content="走って覚える！日本の地理ランキング">
+  <meta name="description" content="走って学ぶ、日本の旅と中学受験社会">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./css/style.css">
-  <title>ランキングバトルランナー</title>
+  <title>日本街道ランナー</title>
 </head>
 <body>
   <main id="app">
     <section id="menu" class="title-screen" aria-labelledby="title">
       <div class="hero">
         <canvas id="preview" aria-hidden="true"></canvas>
-        <div class="hero-copy"><p class="wordmark">RANKING BATTLE RUNNER</p><h1 id="title">ランキング<br>バトルランナー</h1><p class="subtitle">走って覚える！日本の地理ランキング</p></div>
+        <div class="hero-copy"><p class="wordmark">NIHON KAIDO RUNNER</p><h1 id="title">日本街道<br>ランナー</h1><p class="subtitle">走って学ぶ、日本の旅と中学受験社会</p></div>
       </div>
       <div class="menu-content">
         <h2>コースを選ぶ</h2>
         <div class="mode-list">
           <button class="mode lime" type="button" data-mode="time"><span class="mode-icon" aria-hidden="true">⏱</span><span><b>タイムアタック</b><small id="time-description">全分野を走破</small></span><span class="chevron" aria-hidden="true">›</span></button>
           <button class="mode sky" type="button" data-mode="challenge"><span class="mode-icon" aria-hidden="true">◎</span><span><b>分野別チャレンジ</b><small>好きな分野を集中トレーニング</small></span><span class="chevron" aria-hidden="true">›</span></button>
-          <button class="mode amber" type="button" data-mode="endless"><span class="mode-icon" aria-hidden="true">∞</span><span><b>総合エンドレス</b><small>ライフが尽きるまで何問正解できる？</small></span><span class="chevron" aria-hidden="true">›</span></button>
+          <button class="mode amber" type="button" data-mode="endless"><span class="mode-icon" aria-hidden="true">∞</span><span><b>総合エンドレス</b><small>好きなだけ旅を続ける</small></span><span class="chevron" aria-hidden="true">›</span></button>
         </div>
         <nav class="menu-links" aria-label="その他のメニュー">
-          <button data-page="records" type="button">学習記録</button><button data-page="help" type="button">遊び方</button><button data-page="settings" type="button">設定</button>
+          <button data-page="journal" type="button">旅の手帳</button><button data-page="records" type="button">学習記録</button><button data-page="help" type="button">遊び方</button><button data-page="settings" type="button">設定</button>
         </nav>
         <p id="connection" class="connection" role="status"></p>
         <section id="nakama-panel" class="card" aria-label="なかまひろば連携" hidden></section>

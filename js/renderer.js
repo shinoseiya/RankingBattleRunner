@@ -1,4 +1,9 @@
 import { config } from './config.js';
+const art={};
+for(const name of ['background_tokaido','background_nakasendo','background_checkpoint','answer_gates_3variants','traveler_running_4frames']) {
+  const img=new Image(); img.src=new URL('../assets/kaido/'+name+'.webp',import.meta.url); art[name]=img;
+}
+const ready=img=>img.complete&&img.naturalWidth>0;
 const gateRange = config.speed * config.gateInterval / 1000;
 
 const palette = {
@@ -221,9 +226,14 @@ export class Renderer {
   }
 
   draw({ category = 'crops', lanes = 4, selected = 1.5, time = 0, gateTime = 1600, options, feedback, mood,
-    timeStamp = time, runnerTime = time, finishAge = 0, preview = false }) {
+    timeStamp = time, runnerTime = time, finishAge = 0, preview = false, routeId='tokaido', hard=false, numbered=false }) {
     if (!this.resize()) return;
     const {ctx,w,h} = this;
+    const background=art[hard?'background_checkpoint':routeId==='tokaido'?'background_tokaido':routeId==='nikko'?'background_checkpoint':'background_nakasendo'];
+    if(ready(background)&&ready(art.answer_gates_3variants)&&ready(art.traveler_running_4frames)) {
+      this.watercolor({background,lanes,selected,time,gateTime,options,feedback,mood,timeStamp,runnerTime,finishAge,preview,hard,numbered});
+      return;
+    }
     const [sky,light,hills,field,stripe,kind] = palette[category] ?? palette.crops;
     this.horizon = h*(preview ? .48 : .32);
     const grad = ctx.createLinearGradient(0,0,0,this.horizon*1.5);
@@ -313,4 +323,63 @@ export class Renderer {
     }
     runner(ctx,w/2+(this.lane+.5-lanes/2)*pos.width/lanes,pos.y,limit(Math.min(w,h)/410,.58,1.55),runnerTime,mood,finishAge);
   }
+  watercolor({background,lanes,selected,time,gateTime,options,feedback,timeStamp,runnerTime,preview,hard,numbered}) {
+    const {ctx,w,h}=this;
+    this.horizon=h*.33;
+    ctx.drawImage(background,0,0,w,h);
+    const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const advance=(reduced?0:time)*config.speed/1000;
+    const repeat=config.drawDistance/13;
+    for(let i=13;i>=0;i--) {
+      const far=this.geometry(i*repeat-advance%repeat+repeat*.4);
+      const near=this.geometry(i*repeat-advance%repeat);
+      for(let lane=1;lane<lanes;lane++) {
+        const n=lane/lanes-.5;
+        poly(ctx,'#fff4db99',[[w/2+far.width*n-1,far.y],[w/2+far.width*n+1,far.y],[w/2+near.width*n+2,near.y],[w/2+near.width*n-2,near.y]]);
+      }
+    }
+    const p=this.geometry(Math.max(0,gateTime/1000*config.speed),gateRange);
+    this.hitAreas=[];
+    const sprite=art.answer_gates_3variants;
+    const pos=this.geometry(0);
+    const laneWidth=Math.max(p.width,w*.28)/lanes;
+    if(options||preview) for(let lane=0;lane<lanes;lane++) {
+      const x=w/2+(lane+.5-lanes/2)*laneWidth;
+      const gateWidth=Math.min(w/lanes,Math.max(12,laneWidth*.96));
+      const gateHeight=gateWidth*1.18;
+      const top=p.y-gateHeight*.887;
+      const variant=hard?2:0;
+      ctx.drawImage(sprite,variant*724,0,724,724,x-gateWidth/2,top,gateWidth,gateHeight);
+      if(options) {
+        const label=numbered&&(!options[lane].shortName||options[lane].shortName.length>5||gateWidth<46)?String(lane+1):options[lane].shortName;
+        ctx.fillStyle='#38291f';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.font='800 '+Math.max(10,Math.min(20,gateWidth/(label.length+1)*.7))+'px sans-serif';
+        ctx.fillText(label,x,top+gateHeight*.375,gateWidth*.56);
+      }
+      this.hitAreas.push({x:x-gateWidth/2,y:top,w:gateWidth,h:gateHeight,lane});
+    }
+    if(this.lane===null) this.lane=selected;
+    const dt=limit(timeStamp-this.previousTime,0,68);
+    this.previousTime=timeStamp;
+    this.lane=mix(this.lane,selected,1-Math.exp(-dt/(config.laneMove/3.4)));
+    const playerX=w/2+(this.lane+.5-lanes/2)*pos.width/lanes;
+    const playerHeight=Math.min(h*.27,w*.31);
+    const playerWidth=playerHeight*543/724;
+    const frame=reduced?0:Math.floor(runnerTime/115)%4;
+    const anchors=[[282,696],[278,689],[268,696],[254,689]];
+    const [ax,ay]=anchors[frame];
+    if(!preview) {
+      ellipse(ctx,w/2+(selected+.5-lanes/2)*pos.width/lanes,pos.y,Math.min(42,w/lanes*.6),8,'#e9c36eaa');
+      if(feedback) {
+        const x=w/2+(feedback.lane+.5-lanes/2)*pos.width/lanes;
+        ctx.save();
+        if(feedback.correct) ctx.drawImage(sprite,724,0,724,724,x-pos.width/lanes/2,pos.y-pos.width/lanes*.95,pos.width/lanes,pos.width/lanes*1.07);
+        ctx.fillStyle=feedback.correct?'#215e43':'#a14032'; ctx.font='bold 28px sans-serif';ctx.textAlign='center';ctx.fillText(feedback.correct?'✓':'×',x,pos.y-playerHeight-8);
+        ctx.restore();
+      }
+    }
+    ellipse(ctx,playerX,pos.y+1,playerWidth*.6,playerHeight*.06,'#64482f55');
+    ctx.drawImage(art.traveler_running_4frames,frame*543,0,543,724,playerX-playerWidth*ax/543,pos.y-playerHeight*ay/724,playerWidth,playerHeight);
+  }
+
 }

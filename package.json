@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node tests/serve.mjs",
-    "test": "node --test tests/core.test.mjs tests/curriculum.test.mjs tests/nakama.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "audit": "node tests/kaido-report.mjs"
   }
 }

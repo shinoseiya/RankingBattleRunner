@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ランキングバトルランナー",
-  "short_name": "地理ランナー",
-  "description": "走って覚える！日本の地理ランキング",
+  "name": "日本街道ランナー",
+  "short_name": "街道ランナー",
+  "description": "走って学ぶ、日本の旅と中学受験社会",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",

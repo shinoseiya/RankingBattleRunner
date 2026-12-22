@@ -108,3 +108,55 @@ a { color: #b6e8f5 }
   .notice { top: 93px }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important } }
+/* Transparent watercolor, ink and warm paper. */
+:root { color-scheme:light; background:#e9dfc9; color:#2d3029; --ink:#253d36; --paper:#fbf3df; --lime:#d0ac62; --line:#ac9878; }
+body {background:repeating-linear-gradient(105deg,#eee5d2 0px,#eee5d2 3px,#f2e9d7 4px,#f2e9d7 9px)}
+.hero {border-radius:8px;border-color:#9e8967;background:#c8c8a6}
+.hero::after {background:linear-gradient(180deg,#fbf2dce8 0%,#fbf2dcba 28%,transparent 57%)}
+.hero-copy {color:#263d39;text-align:center}
+.hero h1 {font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.025em;text-shadow:0 1px #fff}
+.wordmark,.subtitle {color:#354a40;letter-spacing:.07em}
+.mode {border:1px solid #af9b7d;border-radius:8px;background:#f9f0dc;box-shadow:0 2px 0 #d7c7aa}
+.mode:hover,.pick:hover,.plain:hover,.menu-links button:hover {background:#e5d9bd}
+.mode-icon {color:#866b49}.chevron{color:#87694d}
+.menu-links {grid-template-columns:repeat(2,1fr)}
+.card,.pick,.stat-grid div,.menu-links button,.plain {color:#283b34;background:#f7edda;border-color:#b8a586;border-radius:8px}
+.pick[aria-pressed=true]{background:#e5d7b7;border-color:#986a3f}
+.pick small,.muted,.connection,.stat-grid span {color:#5d6459}
+.primary{background:#344f4b;color:#fff7df;border-radius:7px}
+input{accent-color:#526c57}
+.lane-icon i{background:#b6976d;border-color:#eee0bc}
+.race,.hud,.race-foot{background:#263f3d;color:#f9eed7}
+.course-row{color:#f3d594}
+.question{position:relative;margin:.4rem .5rem .3rem;top:auto;left:auto;right:auto;padding:.32rem .5rem;background:#fbf2ddf5;border:1px solid #866b4a;box-shadow:0 2px 5px #4a342e66;border-radius:7px;text-align:left}
+.question h2{font-size:clamp(.98rem,4.2vw,1.38rem);line-height:1.35}
+.question p:empty{display:none}
+.question span{color:#685738}.question small{color:#625b4b}
+.candidates{position:relative;left:auto;right:auto;bottom:auto;margin:0 .5rem;display:grid;grid-template-columns:1fr;gap:3px;opacity:1;pointer-events:auto;max-height:42%;overflow-y:auto;touch-action:pan-y}
+.candidates button{display:flex;align-items:center;text-align:left;gap:.4rem;width:100%;min-height:25px;padding:.18rem .4rem;line-height:1.25;font-size:clamp(.76rem,3vw,.95rem);background:#faf1ddeb;color:#293e35;border:1px solid #9f9074;border-radius:4px;overflow-wrap:anywhere}
+.candidates button b{background:#49615b;color:#fef0d6;flex:none;min-width:1.3rem;text-align:center;border-radius:3px}
+.candidates button[aria-pressed=true]{background:#e9d8aa;border:2px solid #405b52;font-weight:800}
+.track{background:#d6c2a1}
+.track.hard .question{border:2px solid #a66734;background:#fff0d1}
+.notice{top:auto;bottom:4%;z-index:2;background:#e7d3a0}
+.overlay-card{background:#fff0d7;border:2px solid #ae8354;color:#263d39;border-radius:9px;max-height:90dvh;overflow:auto}
+.overlay-card strong{color:#a94436}.overlay-card .stamp-title{font-size:2rem}
+.optional-options{display:grid;gap:4px;margin-top:.5rem}
+.journal-row{display:flex;align-items:center;gap:.6rem;padding:.4rem;border-bottom:1px solid #c8ba9c}
+.journal-row small{display:block;color:#625d50;font-size:.75rem}
+.stamp-art,.stamp-empty{display:inline-grid;place-items:center;flex:none;width:52px;height:52px}
+.stamp-art{background-image:url('../assets/kaido/stamps_6designs.webp');background-size:300% 200%;background-position:var(--sx) var(--sy)}
+.stamp-empty{color:#665c4b;border:1px dashed #9c8567;border-radius:50%}
+a{color:#31586d}.bar{background:#477564}
+@media(min-width:740px){.race{max-width:540px}.hero{min-height:620px}}
+@media(max-height:620px){.candidates{max-height:48%}.question h2{font-size:.95rem}.question small{font-size:.62rem}}
+.track {display:flex;flex-direction:column;gap:0}
+.track canvas {position:relative;order:3;inset:auto;flex:1;min-height:0;height:0}
+.question {order:1;flex:none}
+.candidates {order:2;flex:none;margin-bottom:.2rem}
+.candidates.short-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+.overlay-card .stamp-art {width:100px;height:100px}
+.candidates {max-height:60%}
+@media(max-height:620px){.candidates{max-height:60%}}
+.route-map{display:block;width:100%;height:54px;background:#f2e5c9;border-radius:3px;margin:.45rem 0}
+select {max-width:100%;color:#263d39;background:#fcf4e0;border:1px solid #a18c70;padding:.4rem;border-radius:5px}

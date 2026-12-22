@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "code": "ranking-battle-runner",
-  "name": "ランキングバトルランナー",
-  "description": "走って覚える日本の地理ランキング",
+  "name": "日本街道ランナー",
+  "description": "五街道を旅して学ぶ中学受験社会",
   "icon": "🗾",
   "subject": "社会",
   "grade": "小4〜小6",

@@ -1,12 +1,15 @@
 const prefix = 'ranking-battle-runner:' + self.registration.scope + ':';
-const cacheName = prefix + 'release-5';
-const masterPath = './data/social_ranking_master.json';
+const cacheName = prefix + 'kaido-release-7';
+const masterPath = './data/masters/social_ranking_master_v03.json';
 const masterUrl = new URL(masterPath,self.registration.scope).href;
 const curriculumPath = './data/curriculum-mapping.json';
 const curriculumUrl = new URL(curriculumPath,self.registration.scope).href;
 const shell = [
   './', './index.html', './manifest.webmanifest', './css/style.css',
   './assets/icon-192.png', './assets/icon-512.png', masterPath, curriculumPath, './js/curriculum.js',
+  './js/travel.js','./js/travel-game.js',
+  './data/masters/kaido_knowledge_master_v02.json','./data/masters/social_knowledge_master_v01.json','./data/masters/social_basic_question_pool_v01.json','./data/masters/social_basic_questions_v01.json',
+  './assets/kaido/background_tokaido.webp','./assets/kaido/background_nakasendo.webp','./assets/kaido/background_checkpoint.webp','./assets/kaido/answer_gates_3variants.webp','./assets/kaido/traveler_running_4frames.webp','./assets/kaido/stamps_6designs.webp',
   './js/main.js', './js/config.js', './js/game-engine.js', './js/question-generator.js',
   './js/ranking-manager.js', './js/renderer.js', './js/audio-manager.js', './js/storage.js', './js/ui.js',
   './integration/nakama-sdk.js', './integration/adapter.js', './integration/game.json'

@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../',import.meta.url));
 const port = process.env.PORT || 4173;
 const mount = (process.argv[2] ?? '/').replace(/\/?$/,'/');
 const mime = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript',
-  '.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png' };
+  '.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp' };
 createServer(async (req,res)=>{
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

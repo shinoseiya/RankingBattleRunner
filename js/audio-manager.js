@@ -3,15 +3,10 @@ import { config } from './config.js';
 const effects = {
   count: [60], start: [64,72], move: [72], correct: [76,81], wrong: [54,48],
   combo: [72,76,79,84], course: [60,65,69], win: [72,76,79,84,88],
-  lose: [64,60,57,48], menu: [69]
+  lose: [64,60,57,48], stamp:[69,76,81], menu: [69]
 };
-const chords = [[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]];
-const melody = [
-  72,0,76,79,76,0,74,76, 72,0,69,72,76,0,74,72,
-  69,0,72,77,76,0,72,69, 71,0,74,79,77,0,74,71,
-  72,0,76,79,84,0,79,76, 81,0,76,74,72,0,69,72,
-  77,0,76,72,69,0,72,77, 74,0,71,74,79,0,74,71
-];
+const chords = [[50,57,62,65],[55,62,67,69],[57,64,69,72],[53,60,65,69]];
+const melody = [74,0,77,79,81,0,79,77, 74,0,72,74,77,0,79,0, 81,0,84,81,79,0,77,0, 74,0,72,69,72,0,74,0, 77,0,79,81,84,0,81,79, 77,0,74,77,79,0,81,0, 84,0,81,79,77,0,74,0, 72,0,69,72,74,0,0,0];
 
 export class AudioManager {
   constructor(settings) { this.settings = settings; }
@@ -59,8 +54,8 @@ export class AudioManager {
         if (melody[this.step]) this.note(melody[this.step],this.next,tick*.78,.19,'triangle',this.bus);
         if (phase % 2 === 0) this.note(chord[phase===4?1:0]-12,this.next,tick*1.57,.25,'triangle',this.bus);
         if (phase === 2 || phase === 6) {
-          this.note(chord[2],this.next,tick*.88,.065,'square',this.bus);
-          this.note(chord[3],this.next,tick*.85,.065,'square',this.bus);
+          this.note(chord[2],this.next,tick*.88,.065,'sine',this.bus);
+          this.note(chord[3],this.next,tick*.85,.065,'sine',this.bus);
         }
         this.next += tick;
         this.step = (this.step+1)%melody.length;

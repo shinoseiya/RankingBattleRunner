@@ -46,9 +46,9 @@ export function resultHtml(game, summary, result, categoryName, linkedLaunch=fal
     ['最終クリア数',game.correct],['過去最高クリア数',result.best],
     ['プレイ時間',time(game.elapsed)],['不正解回数',game.wrong]
   ] : [
-    ['クリアタイム',time(game.elapsed)],['自己ベスト',time(result.best)],
+    [game.exhausted?'経過時間':'クリアタイム',time(game.elapsed)],['自己ベスト',time(result.best)],
     ['前回の自己ベストとの差',result.previous === null ? '初記録' : (game.elapsed>=result.previous?'+':'−') + seconds(Math.abs(game.elapsed-result.previous))],
-    ['正解数',game.correct],['不正解回数',game.wrong],['通過した総ゲート数',total.seen]
+    ['正解数',game.correct+' / '+game.total],['不正解回数',game.wrong],['通過した総ゲート数',total.seen]
   ];
   const items = [...detail,['正答率',ratio(total.right,total.seen)],['初回回答時の正答率',ratio(total.firstRight,total.first)],
     ['最大連続正解数',game.maxCombo],['平均判断時間',average(total)]];
@@ -57,7 +57,7 @@ export function resultHtml(game, summary, result, categoryName, linkedLaunch=fal
     stats(items) + '<h2>分野別成績</h2>' + breakdown(summary.categories,categoryName) +
     '<p class="card">苦手分野　'+escape(weakNames(summary.categories,categoryName))+'</p>'+
     '<div class="actions">'+button('review','間違えた問題を復習（'+game.misses.length+'）',true)+
-    button('again',linkedLaunch?'もう一度（報酬対象外）':'もう一度')+button('home','タイトル')+'</div>';
+    button('again',linkedLaunch?'設定を確認して再挑戦（報酬対象外）':'設定を確認して再挑戦')+button('home','タイトル')+'</div>';
 }
 
 export function nakamaHtml(link) {
@@ -114,9 +114,9 @@ export function recordsHtml(store, selected, categoryName, rankingName, coverage
       ids?.size??'—',ids?done.length:'—',ids?ids.size-done.length:'—',ids?done.filter(ranking=>weakness(rankings[ranking])>0).length:'—'].map(escape);
   });
   const bests = Object.entries(version?.bests??{}).map(([key,best]) => {
-    const [mode,lanes,categories,limit,interval,scopeId,curriculumVersion,rulesVersion] = JSON.parse(key);
-    return [scopeLabel(scopeId),modes[mode],difficulty[lanes],mode === 'challenge' ? categoryName(categories[0]) : '対象分野（'+categories.length+'）',
-      mode==='endless'?limit+' ライフ':limit+' 問',seconds(interval),scopeId?curriculumVersion+' ／ '+rulesVersion:'—',
+    const [mode,lanes,categories,limit,interval,scopeId,curriculumVersion,rulesVersion,questionType,routeId,detailCategory] = JSON.parse(key);
+    return [scopeLabel(scopeId),modes[mode]+(questionType?' ／ '+(questionType==='ranking'?'ランキング':'基礎知識')+' ／ '+routeId+(detailCategory?' ／ '+detailCategory.split('|').at(-1):''):'') ,difficulty[lanes],mode === 'challenge' ? categoryName(categories[0]) : '対象分野（'+categories.length+'）',
+      mode==='endless'?(rulesVersion==='kaido-2.0'?'任意終了':limit+' ライフ'):limit+' 問',seconds(interval),scopeId?curriculumVersion+' ／ '+rulesVersion:'—',
       mode==='endless'?best+' 問':time(best)].map(escape);
   });
   const mastery = Object.entries(rankings).map(([id,stat])=>[
@@ -161,6 +161,10 @@ function entryCells(entry, ranking, scopeShare) {
 export function reviewHtml(misses) {
   if (!misses.length) return '<p class="card">全問正解！ 復習する問題はありません。</p>';
   return misses.map(({question:q,selected},index) => {
+    if(q.questionType==='basic_knowledge'||(q.type==='sequence'&&q.answer.order)) {
+      const sources=q.sources??(q.ranking.source?[{title:q.ranking.source.name,url:q.ranking.source.url}]:[]);
+      return '<details class="card" open><summary>'+escape(q.title+'　'+q.prompt)+'</summary><p>回答　'+escape(selected.name)+'<br>正解　'+escape(q.answer.name)+'</p><p>'+escape(q.explanation)+(q.answer.order?'<br>'+q.ranking.valid.map(e=>escape(e.rank+'位 '+e.name+' '+e.value+' '+q.ranking.unit)).join('<br>'):'')+'</p>'+sources.map(source=>'<p><a href="'+escape(source.url)+'" target="_blank" rel="noopener noreferrer">'+escape(source.title)+'</a></p>').join('')+'</details>';
+    }
     const ranking = q.ranking;
     const max = Math.max(...ranking.valid.map(item=>item.value));
     const top = ranking.valid.filter(item=>Number.isInteger(item.rank) && item.rank>0 && item.rank<=5);
@@ -180,4 +184,3 @@ export function reviewHtml(misses) {
       }))+source(ranking)+'</details>';
   }).join('');
 }
-

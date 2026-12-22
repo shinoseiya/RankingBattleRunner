@@ -1,1 +1,2 @@
 integration/nakama-sdk.js -text
+data/masters/*.json -text

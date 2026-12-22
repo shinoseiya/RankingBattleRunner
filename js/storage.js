@@ -1,15 +1,20 @@
 import { config } from './config.js';
+import { emptyHistory } from './travel.js';
 
 const key = 'ranking-battle-runner.v1';
 export const defaults = { music:true, effects:true, musicVolume:config.musicVolume, effectsVolume:config.effectsVolume, weakness:true,
-  scopeId:'grade4-first', lanes:3 };
+  scopeId:'grade4-first', lanes:3, routeId:'tokaido', questionType:'ranking' };
 
 export function loadStore() {
   try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
-    return { settings: { ...defaults, ...saved.settings }, versions: saved.versions ?? {} };
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}') ?? {};
+    const history=saved.history;
+    const validHistory=history&&typeof history.seen==='object'&&history.seen&&typeof history.prompts==='object'&&history.prompts&&Array.isArray(history.recent)&&Array.isArray(history.misses)&&history.results&&Number.isInteger(history.cycle);
+    const journey=saved.journey;
+    const validJourney=journey&&journey.routes&&journey.stamps&&journey.bonus;
+    return { settings: { ...defaults, ...saved.settings }, versions: saved.versions ?? {}, schemaVersion:2, history:validHistory?history:emptyHistory(), journey:validJourney?journey:{routes:{},stamps:{},bonus:{}} };
   } catch {
-    return { settings: { ...defaults }, versions: {} };
+    return { settings: { ...defaults }, versions: {}, schemaVersion:2, history:emptyHistory(), journey:{routes:{},stamps:{},bonus:{}} };
   }
 }
 
@@ -47,8 +52,8 @@ export function getVersion(store, version) {
 }
 
 export function conditionKey(game) {
-  const base = [game.mode,game.lanes,game.categories.map(category=>category.id),Number.isFinite(game.total)?game.total:config.lives,config.gateInterval];
-  return JSON.stringify(game.scopeId ? [...base,game.scopeId,game.curriculumVersion,game.rulesVersion] : base);
+  const base = [game.mode,game.lanes,game.categories.map(category=>category.id),Number.isFinite(game.total)?game.total:game.questionType?null:config.lives,config.gateInterval];
+  return JSON.stringify(game.scopeId ? [...base,game.scopeId,game.curriculumVersion,game.rulesVersion,...(game.questionType?[game.questionType,game.routeId,game.detailCategory??'']:[])] : base);
 }
 
 export function recordRun(store, game, complete) {
@@ -69,8 +74,8 @@ export function recordRun(store, game, complete) {
       const scopeKey = JSON.stringify([game.scopeId,game.curriculumVersion,game.rulesVersion]);
       scope = version.scopes[scopeKey] ??= { count:0,total:blank() };
       graded = version.conditions[condition] ??= {
-        mode:game.mode,scopeId:game.scopeId,lanes:game.lanes,categoryIds:game.categories.map(category=>category.id),
-        requiredClears:Number.isFinite(game.total)?game.total:null,initialLives:game.mode==='endless'?config.lives:null,
+        mode:game.mode,playMode:game.playMode,selectedGrade:game.selectedGrade,scopeId:game.scopeId,lanes:game.lanes,categoryIds:game.categories.map(category=>category.id),
+        requiredClears:Number.isFinite(game.total)?game.total:null,initialLives:game.mode==='endless'&&!game.questionType?config.lives:null,questionType:game.questionType,routeId:game.routeId,detailCategory:game.detailCategory,
         masterVersion:game.version,curriculumVersion:game.curriculumVersion,rulesVersion:game.rulesVersion,
         gateInterval:config.gateInterval,count:0,total:blank(),maxCombo:0
       };
@@ -83,7 +88,7 @@ export function recordRun(store, game, complete) {
     for (const attempt of game.attempts) {
       accumulate(version.total,attempt);
       accumulate(getGroup(version.categories,attempt.categoryId),attempt);
-      accumulate(getGroup(version.rankings,attempt.rankingId),attempt);
+      for(const id of attempt.rankingIds??[attempt.rankingId]) accumulate(getGroup(version.rankings,id),attempt);
       accumulate(getGroup(version.types,attempt.type),attempt);
       if (graded) {
         accumulate(graded.total,attempt);
@@ -99,4 +104,3 @@ export function weakness(stat) {
   const slow = stat.decisionCount ? Math.max(0,stat.decisionTotal/stat.decisionCount/config.slowDecision-1) : 0;
   return (1-stat.right/stat.seen)+Math.min(.5,slow);
 }
-

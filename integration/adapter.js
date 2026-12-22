@@ -22,7 +22,8 @@ export function completionPayload(game,target) {
     record_time_ms:game.elapsed,
     first_correct_count:game.attempts.filter(attempt=>attempt.first && attempt.correct).length,
     retry_count:game.attempts.filter(attempt=>!attempt.first).length,
-    master_version:game.version, curriculum_version:game.curriculumVersion, score_type:'none'
+    master_version:game.version, curriculum_version:game.curriculumVersion, score_type:'none',
+    ...(game.questionType?{question_type:game.questionType,route_id:game.routeId,rules_version:game.rulesVersion,selected_grade:game.selectedGrade}: {})
   });
   if (new TextEncoder().encode(JSON.stringify(metadata)).length>2048) return null;
   return Object.freeze({

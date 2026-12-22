@@ -19,9 +19,16 @@ export function resolveCurriculum(ranking,mapping) {
     learningDepth:depths.has(learningDepth)?learningDepth:'standard',curriculumNote};
 }
 
-export function buildCurriculum(master,mapping) {
+export function buildCurriculum(master,mapping,common) {
   if (!mapping || typeof mapping.version!=='string' || !mapping.version) throw new Error('学年分類の形式が正しくありません。');
-  const classifications = new Map(master.catalog.map(ranking=>[ranking.id,resolveCurriculum(ranking,mapping)]));
+  const commonLinks=new Map((common?.rankingIndicatorLinks??[]).map(link=>[link.rankingId,link]));
+  const classifications = new Map(master.catalog.map(ranking=>{
+    const previous=resolveCurriculum(ranking,mapping);
+    if(previous||Object.hasOwn(ranking,'examStartGrade')||Object.hasOwn(ranking,'examStartTerm')) return [ranking.id,previous];
+    const link=commonLinks.get(ranking.id);
+    if(!link) return [ranking.id,null];
+    return [ranking.id,resolveCurriculum({...ranking,examStartGrade:link.examStartGrade,examStartTerm:'first'},mapping)];
+  }));
   const scopes = new Map(studyScopes.map((scope,level)=>[scope.id,{
     ...scope, level, version:mapping.version,
     categories:master.categories.flatMap(category=>{
@@ -45,8 +52,8 @@ export function scopeAvailability(scope,lanes) {
   return {categories,rankingIds,excluded,total:categories.length*config.courseQuota};
 }
 
-export async function loadCurriculum(master) {
+export async function loadCurriculum(master,common) {
   const response = await fetch(curriculumUrl);
   if (!response.ok) throw new Error('学年分類を読み込めませんでした。');
-  return buildCurriculum(master,await response.json());
+  return buildCurriculum(master,await response.json(),common);
 }

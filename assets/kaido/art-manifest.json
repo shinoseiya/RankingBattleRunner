@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "scope": "design_reference_and_prototype_art",
+  "master": "masters/social_ranking_master_v03.json (included)",
+  "assets": [
+    {
+      "path": "assets/answer_gates_3variants.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "kind": "prototype_asset",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "id": "normal",
+          "rect": [
+            0,
+            0,
+            724,
+            724
+          ],
+          "textAnchorInFrame": [
+            351,
+            270
+          ],
+          "groundY": 642
+        },
+        {
+          "id": "correct",
+          "rect": [
+            724,
+            0,
+            724,
+            724
+          ],
+          "textAnchorInFrame": [
+            364,
+            270
+          ],
+          "groundY": 642
+        },
+        {
+          "id": "checkpoint",
+          "rect": [
+            1448,
+            0,
+            724,
+            724
+          ],
+          "textAnchorInFrame": [
+            372,
+            270
+          ],
+          "groundY": 642
+        }
+      ],
+      "note": "Use correct variant only after answer judgement; never reveal correct answer beforehand. Text anchors provisional."
+    },
+    {
+      "path": "assets/background_checkpoint.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "prototype_asset"
+    },
+    {
+      "path": "assets/background_nakasendo.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "prototype_asset"
+    },
+    {
+      "path": "assets/background_tokaido.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "prototype_asset"
+    },
+    {
+      "path": "assets/stamps_6designs.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "kind": "prototype_asset",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "stamps": [
+        {
+          "id": "fuji",
+          "rect": [
+            0,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "id": "pine_coast",
+          "rect": [
+            512,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "id": "mountain_path",
+          "rect": [
+            1024,
+            0,
+            512,
+            512
+          ]
+        },
+        {
+          "id": "inn",
+          "rect": [
+            0,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "id": "bridge",
+          "rect": [
+            512,
+            512,
+            512,
+            512
+          ]
+        },
+        {
+          "id": "castle",
+          "rect": [
+            1024,
+            512,
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "path": "assets/traveler_running_4frames.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "kind": "prototype_asset",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            543,
+            724
+          ],
+          "footAnchorInFrame": [
+            282,
+            696
+          ]
+        },
+        {
+          "rect": [
+            543,
+            0,
+            543,
+            724
+          ],
+          "footAnchorInFrame": [
+            278,
+            689
+          ]
+        },
+        {
+          "rect": [
+            1086,
+            0,
+            543,
+            724
+          ],
+          "footAnchorInFrame": [
+            268,
+            696
+          ]
+        },
+        {
+          "rect": [
+            1629,
+            0,
+            543,
+            724
+          ],
+          "footAnchorInFrame": [
+            254,
+            689
+          ]
+        }
+      ],
+      "note": "Approximate anchors from visual/alpha inspection. Correct alignment and remove stray alpha as needed."
+    },
+    {
+      "path": "concept/01_nakasendo_5lanes.png",
+      "width": 1054,
+      "height": 1492,
+      "mode": "RGB",
+      "kind": "concept"
+    },
+    {
+      "path": "concept/02_tokaido_3lanes.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "concept"
+    },
+    {
+      "path": "concept/03_checkpoint_challenge.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "concept"
+    },
+    {
+      "path": "concept/04_stamp_reward.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "concept"
+    },
+    {
+      "path": "concept/05_route_map.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "concept"
+    },
+    {
+      "path": "concept/06_travel_journal.png",
+      "width": 940,
+      "height": 1672,
+      "mode": "RGB",
+      "kind": "concept"
+    }
+  ],
+  "packageVersion": "2.0",
+  "note": "Artwork inventory retained from v1.0; original PNG files unchanged; v2.0 includes the latest masters. Dedicated backgrounds for koshu, nikko, oshu are not included."
+}

@@ -1,6 +1,6 @@
 import { questionPool } from './question-generator.js';
 
-export const masterUrl = new URL('../data/social_ranking_master.json', import.meta.url);
+export const masterUrl = new URL('../data/masters/social_ranking_master_v03.json', import.meta.url);
 const acceptedVerification = new Set(['primary_checked', 'secondary_checked']);
 const requiredRules = ['missing', 'ties', 'scope', 'reverse', 'approval', 'rounded',
   'publishedRounded', 'missingRank', 'laneCount', 'examFocus', 'scopeComparison', 'scopeShare'];
@@ -90,4 +90,3 @@ export async function loadMaster() {
   if (!response.ok) throw new Error('ランキングデータを読み込めませんでした。');
   return prepareMaster(await response.json());
 }
-
