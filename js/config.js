@@ -1,9 +1,9 @@
 export const config = Object.freeze({
-  gateInterval: 6000, speed: 60, drawDistance: 180, laneMove: 145,
+  gateInterval: 15000, speed: 60, drawDistance: 180, laneMove: 145,
   correctEffect: 460, wrongEffect: 780, finishEffect: 1000, countdown: 3000,
   readableAfter: 420, courseQuota: 5, challengeQuota: 20, lives: 3,
   maxSequence: 3, tempo: 130, musicVolume: 0.24, effectsVolume: 0.55,
-  importanceWeight: 0.32, weaknessWeight: 2, slowDecision: 3800, examRankLimit: 5, rulesVersion: '2.0.0',
+  importanceWeight: 0.32, weaknessWeight: 2, slowDecision: 8000, examRankLimit: 5, rulesVersion: '2.0.0',
   questionWeights: { highest: 35, specified_rank: 25, lowest: 10, reverse: 15, sequence: 15 }
 });
 export const modes = { time: 'タイムアタック', challenge: '分野別チャレンジ', endless: '総合エンドレス' };

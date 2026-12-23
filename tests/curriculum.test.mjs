@@ -116,15 +116,15 @@ function answer(game,correct=true) {
   game.update(deadline);
 }
 
-test('all three modes use their scoped categories and the same six-second deadline',()=>{
-  assert.equal(config.gateInterval,6000);
+test('all three modes use their scoped categories and the same fifteen-second deadline',()=>{
+  assert.equal(config.gateInterval,15000);
   assert.equal(config.speed,60);
   for(const scope of scopes) for(const lanes of [3,4,5]) {
     for(const mode of ['time','challenge','endless']){
       const game=makeGame(scope,mode,lanes);
       const size=scopeAvailability(scope,lanes).total;
       assert.equal(game.total,mode==='time'?size:mode==='challenge'?20:Infinity);
-      game.update(game.launchAt+5999);
+      game.update(game.launchAt+config.gateInterval-1);
       assert.equal(game.attempts.length,0);
       const before=game.question;
       answer(game,false);
@@ -136,7 +136,7 @@ test('all three modes use their scoped categories and the same six-second deadli
         assertQuestion(game.question,game.category,lanes);
         answer(game);
       }
-      assert.equal(game.elapsed,36000);
+      assert.equal(game.elapsed,6*config.gateInterval);
       if(mode==='endless'){
         assert.ok(scope.categories.some(category=>category===game.category));
         assert.equal(game.lives,2);
@@ -170,8 +170,8 @@ test('graded bests and metadata are separate while ranking history is shared and
   saveStore(store);
   const loaded=loadStore().versions['0.3.0'];
   assert.equal(loaded.bests[legacyKey],60000);
-  assert.equal(loaded.bests[conditionKey(first)],126000);
-  assert.equal(loaded.bests[conditionKey(advanced)],120000);
+  assert.equal(loaded.bests[conditionKey(first)],21*config.gateInterval);
+  assert.equal(loaded.bests[conditionKey(advanced)],20*config.gateInterval);
   assert.notEqual(conditionKey(first),conditionKey({...first,curriculumVersion:'2.0'}));
   assert.notEqual(conditionKey(first),conditionKey({...first,rulesVersion:'3.0'}));
   assert.notEqual(conditionKey(first),conditionKey({...first,total:25}));

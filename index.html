@@ -19,11 +19,8 @@
         <div class="hero-copy"><p class="wordmark">NIHON KAIDO RUNNER</p><h1 id="title">日本街道<br>ランナー</h1><p class="subtitle">走って学ぶ、日本の旅と中学受験社会</p></div>
       </div>
       <div class="menu-content">
-        <h2>コースを選ぶ</h2>
         <div class="mode-list">
-          <button class="mode lime" type="button" data-mode="time"><span class="mode-icon" aria-hidden="true">⏱</span><span><b>タイムアタック</b><small id="time-description">全分野を走破</small></span><span class="chevron" aria-hidden="true">›</span></button>
-          <button class="mode sky" type="button" data-mode="challenge"><span class="mode-icon" aria-hidden="true">◎</span><span><b>分野別チャレンジ</b><small>好きな分野を集中トレーニング</small></span><span class="chevron" aria-hidden="true">›</span></button>
-          <button class="mode amber" type="button" data-mode="endless"><span class="mode-icon" aria-hidden="true">∞</span><span><b>総合エンドレス</b><small>好きなだけ旅を続ける</small></span><span class="chevron" aria-hidden="true">›</span></button>
+          <button class="mode lime" id="course-start" type="button" data-action="course" disabled><span><b>コースを選ぶ</b><small id="time-description">街道を選んで旅に出よう</small></span><span class="chevron" aria-hidden="true">›</span></button>
         </div>
         <nav class="menu-links" aria-label="その他のメニュー">
           <button data-page="journal" type="button">旅の手帳</button><button data-page="records" type="button">学習記録</button><button data-page="help" type="button">遊び方</button><button data-page="settings" type="button">設定</button>
@@ -51,12 +48,13 @@
       <div class="track" id="track">
         <canvas id="road" role="img" aria-label="ゲートが接近する道路"></canvas>
         <div class="question">
-          <span id="format"></span><p id="question-title"></p><h2 id="prompt"></h2><small id="detail"></small>
+          <div class="question-meta"><span id="format"></span><span id="answer-time" aria-label="回答残り時間"></span></div><p id="question-title"></p><h2 id="prompt"></h2><small id="detail"></small>
         </div>
-        <div id="candidates" class="candidates" aria-label="回答ゲート"></div>
+        <div class="answer-instruction"><strong>答えをタップ</strong><span>旅人が選んだ門へ移動</span></div>
+        <div id="candidates" class="candidates" aria-label="答えを選ぶ"></div>
         <div id="notice" class="notice" role="status"></div>
       </div>
-      <footer class="race-foot"><span id="interaction">道路をタップ・スワイプ</span><b id="combo"></b></footer>
+      <footer class="race-foot"><span id="interaction">門の通過で答え合わせ</span><b id="combo"></b></footer>
       <div id="overlay" class="overlay" hidden><div class="overlay-card" id="overlay-card"></div></div>
     </section>
   </main>

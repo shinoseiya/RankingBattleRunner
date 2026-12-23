@@ -1,5 +1,5 @@
 const prefix = 'ranking-battle-runner:' + self.registration.scope + ':';
-const cacheName = prefix + 'kaido-release-7';
+const cacheName = prefix + 'kaido-release-8';
 const masterPath = './data/masters/social_ranking_master_v03.json';
 const masterUrl = new URL(masterPath,self.registration.scope).href;
 const curriculumPath = './data/curriculum-mapping.json';

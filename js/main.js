@@ -19,7 +19,7 @@ const track = $('track');
 const settings = store.settings;
 let travel, optional, optionalResult, reviewQuestion, master, curriculum, selection, game, feedback, notice, result, finishAt, renderedQuestion, displayedCount, backTo, recordVersion;
 let screen = 'menu', lastTime = performance.now(), startNotice = -Infinity, activePointer = null;
-let linkedRun = false;
+let linkedRun = false, starting = false;
 const nakama = createNakamaAdapter({changed:renderNakama});
 const categoryName = id => master?.categories.find(item=>item.id===id)?.name ?? id;
 const rankingName = id => master?.catalog.find(item=>item.id===id)?.title ?? travel?.common.knowledgeItems.find(item=>item.knowledgeId===id)?.label ?? id;
@@ -74,16 +74,19 @@ function defaultLanes() {
   return [3,4,5].includes(settings.lanes) ? settings.lanes : 3;
 }
 
-function updateTitleDescription() {
-  const scope = defaultScope();
-  const eligible = scopeAvailability(scope,defaultLanes());
-  set('time-description',scope.label+'・分野ごとに5正答');
+function currentMode() {
+  return Object.hasOwn(modes,settings.lastMode)?settings.lastMode:'endless';
 }
-
-
-function chooseScope(mode) {
-  if (!travel) return;
-  selection={mode,scope:defaultScope(),lanes:defaultLanes(),routeId:settings.routeId,questionType:settings.questionType};
+function currentType() {
+  return Object.hasOwn(questionTypes,settings.questionType)?settings.questionType:'ranking';
+}
+function updateTitleDescription() {
+  if(!curriculum)return;
+  set('time-description',[modes[currentMode()],defaultScope().label,questionTypes[currentType()]].join(' ／ '));
+}
+function chooseCourse() {
+  if(!travel)return;
+  selection={routeId:settings.routeId,lanes:defaultLanes()};
   chooseRoute();
 }
 function routeMap(route) {
@@ -99,71 +102,67 @@ function chooseRoute() {
   page('街道を選ぶ','<p class="muted">五街道の旅を始めよう。模式図の緑が起点、朱が終点。景観はイメージです。</p><div class="pick-grid scope-grid">'+travel.routes.map(r=>
     '<button class="pick" data-route="'+r.routeId+'" aria-pressed="'+(r.routeId===selection.routeId)+'">'+escape(r.name)+routeMap(r)+'<small>'+escape(r.scope)+' / '+r.postCount+'宿'+(r.playableByDefault?'':'・仮景観')+'</small></button>').join('')+'</div>');
 }
-function chooseType() {
-  page('出題区分', '<p class="muted">街道に関係なく全国の知識を学べます。</p><div class="pick-grid">'+Object.entries(questionTypes).map(([id,name])=>
-    '<button class="pick" data-question-type="'+id+'" aria-pressed="'+(id===selection.questionType)+'">'+name+'</button>').join('')+'</div>',chooseRoute);
-}
-function chooseLearning() {
-  const {mode,lanes,routeId,questionType}=selection;
-  page(modes[mode]+' ／ 学習範囲','<p class="muted">中学受験向けの学習範囲の目安です。学校や塾によって異なります。</p><div class="pick-grid scope-grid">'+
-    [...curriculum.scopes.values()].map(scope=>{
-      const categories=categoriesFor(travel,scope,routeId,questionType,lanes);
-      const shown=questionType==='ranking'?scopeAvailability(scope,lanes).categories:categories.filter(c=>c.questions.length);
-      const n=questionType==='ranking'?scopeAvailability(scope,lanes).rankingIds.size:shown.reduce((sum,c)=>sum+c.questions.length,0);
-      return '<button class="pick" data-scope="'+scope.id+'" aria-pressed="'+(scope.id===selection.scope.id)+'">'+escape(scope.label+' — '+scope.title)+'<small>'+shown.length+'分野・'+shown.length*5+'問 ／ '+n+(questionType==='ranking'?'指標':'候補')+'</small><small>'+escape(shown.map(c=>c.name).join('、'))+'</small></button>';
-    }).join('')+'</div>',chooseType);
-}
-function chooseDifficulty() {
-  const {scope,lanes:selected}=selection;
-  page('難易度を選ぶ','<p class="muted">'+escape(scope.label)+'</p><div class="pick-grid">'+[3,4,5].map(lanes=>
-    '<button class="pick" data-lanes="'+lanes+'" aria-pressed="'+(selected===lanes)+'"><span class="lane-icon">'+'<i></i>'.repeat(lanes)+'</span>'+difficulty[lanes]+'<small>'+lanes+'レーン ／ '+lanes+'択</small></button>').join('')+'</div>',chooseLearning);
-}
-function chooseCategory() {
-  const {scope,routeId,questionType,lanes,mode}=selection;
+function playConditions(routeId=settings.routeId,lanes=defaultLanes()) {
+  const mode=currentMode(),questionType=currentType(),scope=defaultScope();
   const all=categoriesFor(travel,scope,routeId,questionType,lanes);
   const available=questionType==='ranking'?scopeAvailability(scope,lanes).categories:all.filter(c=>c.questions.length);
-  selection.available=available;
-  selection.excluded=all.filter(c=>!available.includes(c));
-  const remembered=settings.categoryChoices?.[questionType+':'+mode];
-  const suggested={nakasendo:['地理','歴史'],koshu:['地理'],nikko:['歴史'],oshu:['地理','歴史','公民']}[routeId];
-  selection.categoryIds=available.map(c=>c.id).filter(id=>remembered?remembered.includes(id):questionType==='ranking'||!suggested||suggested.includes(id));
-  if(!selection.categoryIds.length) selection.categoryIds=available.map(c=>c.id);
-  if(mode==='challenge') selection.categoryIds=selection.categoryIds.slice(0,1);
-  const inputType=mode==='challenge'?'radio':'checkbox';
-  page('出題分野を選ぶ','<div class="card settings">'+all.map(c=>'<label>'+escape(c.name)+(available.includes(c)?'':'（出題候補不足）')+
-    '<input type="'+inputType+'" name="category-choice" data-category-id="'+escape(c.id)+'" '+(selection.categoryIds.includes(c.id)?'checked ':'')+(available.includes(c)?'':'disabled')+'></label>').join('')+
-    '</div>'+(questionType==='basic_knowledge'&&mode==='challenge'?'<label>詳細分野（任意） <select id="detail-category"><option value="">すべて</option>'+all.flatMap(c=>[...new Set(c.questions.map(q=>q.category).filter(Boolean))].map(k=>'<option value="'+escape(c.id+'|'+k)+'">'+escape(c.id+'：'+k)+'</option>')).join('')+'</select></label>':'')+'<p class="muted">タイムアタックは1分野につき5正答。分野別は5正答。エンドレスはいつでも終了できます。</p><div class="actions">'+button('prepare','確認へ',true)+'</div>',chooseDifficulty);
+  const key=questionType+':'+mode;
+  const remembered=settings.categoryChoices?.[key];
+  const ids=remembered??(mode==='challenge'?available.slice(0,1):available).map(c=>c.id);
+  let categories=available.filter(c=>ids.includes(c.id));
+  if(mode==='challenge')categories=categories.slice(0,1);
+  const missing=ids.filter(id=>!categories.some(c=>c.id===id));
+  const detailCategory=questionType==='basic_knowledge'&&mode==='challenge'?(settings.detailCategory??''):'';
+  if(detailCategory) {
+    const [domain,category]=detailCategory.split('|');
+    categories=categories.filter(c=>c.id===domain).map(c=>({...c,questions:c.questions.filter(q=>q.category===category)}));
+  }
+  return {routeId,lanes,mode,questionType,scope,all,available,categories,categoryIds:ids,missing,detailCategory,key,
+    excluded:all.filter(c=>!available.includes(c))};
+}
+function chooseDifficulty() {
+  const route=travel.routes.find(r=>r.routeId===selection.routeId);
+  const context=playConditions(selection.routeId,selection.lanes);
+  page('難易度を選んで出発','<p class="muted">'+escape(route.name+' ／ '+modes[context.mode]+' ／ '+context.scope.label+' ／ '+questionTypes[context.questionType])+'</p><div class="pick-grid quick-difficulty">'+[3,4,5].map(lanes=>
+    '<button class="pick" data-lanes="'+lanes+'" aria-pressed="'+(selection.lanes===lanes)+'"><span class="lane-icon">'+'<i></i>'.repeat(lanes)+'</span>'+difficulty[lanes]+'<small>'+lanes+'択・'+config.gateInterval/1000+'秒</small></button>').join('')+'</div>'+
+    (nakama.launch!=='standalone'&&(context.mode==='endless'||travelTarget(context.mode,context.categories)<20)?'<p class="card muted">この設定はなかまひろばの報酬条件（20正答以上）の対象外です。</p>':'')+
+    (context.excluded.length?'<p class="muted">候補不足の分野：'+escape(context.excluded.map(c=>c.name).join('、'))+'</p>':'')+
+    '<p class="muted">出題区分やモード、学習範囲は設定で変更できます。</p>'+button('course-settings','出題設定を変更'),chooseRoute);
+}
+function shortage(reason) {
+  selection.ready=false;
+  page('出題候補が足りません','<p role="alert" class="card">'+escape(reason)+'</p><div class="actions">'+
+    button('course-settings','出題設定を変更',true)+button('new-cycle','新しい出題周回')+'</div><p class="muted">周回を変更しても直近の出題制限と旅の記録は維持します。</p>',chooseDifficulty);
 }
 function setup() {
-  const ids=[...document.querySelectorAll('[data-category-id]:checked')].map(e=>e.dataset.categoryId);
-  if(ids.length) selection.categoryIds=ids;
-  else if(document.querySelector('[data-category-id]')) selection.categoryIds=[];
-  selection.categories=selection.available.filter(c=>selection.categoryIds.includes(c.id));
-  const detail=$('detail-category');
-  if(detail) selection.detailCategory=detail.value;
-  else if(selection.questionType!=='basic_knowledge'||selection.mode!=='challenge') selection.detailCategory='';
-  if(selection.detailCategory){const [domain,category]=selection.detailCategory.split('|');if(selection.categories.some(c=>c.id===domain))selection.categories=selection.categories.map(c=>({...c,questions:c.questions.filter(q=>q.category===category)}));else{page('詳細分野を確認','<p>指定した分野に属する詳細分野を選んでください。</p>',chooseCategory);return;}}
-  const {scope,routeId,questionType,mode,lanes,categories}=selection;
-  if(!categories.length) {page('出題分野が不足しています','<div class="card">適格な分野を選択してください。</div>',chooseCategory);return;}
+  if(starting||!selection)return;
+  Object.assign(selection,playConditions(selection.routeId,selection.lanes));
+  const {scope,routeId,questionType,mode,lanes,categories,missing}=selection;
+  if(missing.length) {
+    shortage('選択した分野の候補が不足しています。'+missing.map(id=>categoryName(id)).join('、')+'。設定で出題分野を変更してください。');
+    return;
+  }
+  if(!categories.length){shortage('この街道・難易度・学習範囲で選択できる分野がありません。');return;}
   const versionId=questionType==='ranking'?master.version:travel.basic.metadata.masterVersion+'-basic';
   const stats=getVersion(store,versionId);
   const options={travel,categories,lanes,questionType,routeId,journey:store.journey,history:store.history,version:versionId,weakness:id=>settings.weakness?weakness(stats.rankings[id]):0};
   let assessment;
   for(let i=0;i<4;i++){
     selection.seed=Math.floor(Math.random()*4294967296);
-    assessment=preflight({...options,random:seededRandom(selection.seed)},mode==='endless'?1:5);
-    if(assessment.ok) break;
+    // Endless only needs a viable next gate; finite courses must meet every selected quota.
+    if(mode==='endless'){
+      const ordered=categories.map(c=>({...options,categories:[c],random:seededRandom(selection.seed)}));
+      assessment={ok:ordered.some(o=>preflight(o,1).ok),reason:'現在の出題履歴では新しい問題を生成できません。'};
+    } else assessment=preflight({...options,random:seededRandom(selection.seed)},5);
+    if(assessment.ok)break;
   }
   selection.ready=assessment.ok;
+  if(!assessment.ok){shortage(assessment.reason);return;}
+  settings.routeId=routeId;settings.lanes=lanes;saveStore(store);
   const route=travel.routes.find(r=>r.routeId===routeId);
-  settings.routeId=routeId;settings.questionType=questionType;settings.lastMode=mode;settings.categoryChoices??={};settings.categoryChoices[questionType+':'+mode]=selection.categoryIds;saveStore(store);
-  page('旅の準備','<div class="card"><p>'+escape(route.name+' ／ '+scope.label+' ／ '+questionTypes[questionType]+' ／ '+lanes+'択')+'</p><p>'+escape(modes[mode]+' ／ '+(mode==='endless'?'任意終了':travelTarget(mode,categories)+'正答'))+'</p><p>'+escape(categories.map(c=>c.name).join('、'))+'</p></div>'+
-    (nakama.launch!=='standalone'&&(mode==='endless'||travelTarget(mode,categories)<20)?'<p class="card">なかまひろばの現行報酬条件は20正答以上です。このコースでは報酬条件を満たしません。</p>':'')+
-    (selection.excluded.length?'<p class="card">候補不足の分野　'+escape(selection.excluded.map(c=>c.name).join('、'))+'</p>':'')+
-    (assessment.ok?'<div class="actions">'+button('start','旅に出る',true)+'</div>':'<p role="alert" class="card">'+escape(assessment.reason)+'</p>')+
-    '<div class="actions">'+button('new-cycle','新しい出題周回')+'</div><p class="muted">周回を変更しても直近の出題制限と旅の記録は維持します。</p>',chooseCategory);
+  page('旅に出る','<div class="card"><p>'+escape(route.name+' ／ '+scope.label+' ／ '+questionTypes[questionType]+' ／ '+lanes+'択')+'</p><p>'+escape(modes[mode]+' ／ '+(mode==='endless'?'任意終了':travelTarget(mode,categories)+'正答'))+'</p></div><div class="actions">'+button('start','旅に出る',true)+'</div>',chooseDifficulty);
+  void start();
 }
-
 function event(name,value) {
   if (name === 'finish') {
     finishAt = performance.now();
@@ -189,14 +188,16 @@ function event(name,value) {
 
 async function start(practice=false) {
   const pendingSelection = selection;
-  if(!pendingSelection.ready) return;
+  if(!pendingSelection.ready||starting) return;
+  starting=true;
   const decision = await nakama.start(pendingSelection.mode,travelTarget(pendingSelection.mode,pendingSelection.categories),{practice});
+  starting=false;
   if (decision==='blocked' || screen==='race') return;
   linkedRun = decision==='linked';
   optional=null; optionalResult=null;
   const versionId=pendingSelection.questionType==='ranking'?master.version:travel.basic.metadata.masterVersion+'-basic';
   const version=getVersion(store,versionId);
-  game = new TravelGame({ ...pendingSelection, travel, history:store.history,journey:store.journey,persist:()=>saveStore(store),version:versionId,scopeId:pendingSelection.scope.id,curriculumVersion:curriculum.version,rulesVersion:'kaido-2.0',random:seededRandom(pendingSelection.seed),
+  game = new TravelGame({ ...pendingSelection, travel, history:store.history,journey:store.journey,persist:()=>saveStore(store),version:versionId,scopeId:pendingSelection.scope.id,curriculumVersion:curriculum.version,rulesVersion:'kaido-2.1',random:seededRandom(pendingSelection.seed),
     weakness:id=>settings.weakness ? weakness(version.rankings[id]) : 0, emit:event });
   if(!game.question) {nakama.abandon();page('出題候補が不足しています','<p>設定を調整するか新しい出題周回を選んでください。</p>',setup);return;}
   game.phaseStart = performance.now();
@@ -248,7 +249,7 @@ function renderRace(now) {
     elapsed + finishAge;
   const projectionTime = ending ? elapsed : anim;
   renderer.draw({
-    category:g.category.theme ?? g.category.id, routeId:g.routeId, hard:g.hard, numbered:true, lanes:g.lanes, selected:g.selected, time:projectionTime,
+    category:g.category.theme ?? g.category.id, routeId:g.routeId, hard:g.hard, lanes:g.lanes, selected:g.selected, time:projectionTime,
     gateTime:ending?0:g.nextGate-elapsed,
     options:ending?feedback?.question.options:q.options,
     feedback:effect, runnerTime:anim, finishAge,
@@ -268,6 +269,8 @@ function renderRace(now) {
   $('track').classList.toggle('hard',g.hard);
   set('question-title',q.questionType==='basic_knowledge'?'':q.title);
   set('prompt',q.prompt);
+  set('answer-time','あと '+Math.max(0,Math.ceil((g.nextGate-elapsed)/1000))+' 秒');
+  $('answer-time').classList.toggle('urgent',g.nextGate-elapsed<=3000);
   const displayContext = q.type==='reverse' ? [q.period] : [
     q.ranking.period ?? (q.ranking.year ? q.ranking.year+'年' : null),
     q.ranking.unit, q.ranking.valuePrecision==='published' ? null : '概数・丸め値'
@@ -278,7 +281,7 @@ function renderRace(now) {
   if (renderedQuestion !== q) {
     renderedQuestion = q;
     $('candidates').classList.toggle('short-options',q.options.every(o=>o.name.length<=10));
-    $('candidates').innerHTML = q.options.map((option,lane)=>'<button type="button" data-lane="'+lane+'"><b>'+String(lane+1)+'</b> '+escape(option.name)+'</button>').join('');
+    $('candidates').innerHTML = q.options.map((option,lane)=>'<button type="button" data-lane="'+lane+'"><span class="choice-mark" aria-hidden="true"></span><span class="choice-text">'+escape(option.name)+'</span><span class="choice-state" aria-hidden="true">選択中</span></button>').join('');
   }
   [...$('candidates').children].forEach((element,lane)=>element.setAttribute('aria-pressed',String(lane===g.selected)));
   if(g.phase==='checkpoint') {
@@ -360,40 +363,57 @@ function journal() {
   page('旅の手帳',rows+'<div class="actions">'+button('journal-review','誤答の解説（'+store.history.misses.length+'）',true)+button('play-review','もう一度解く')+button('reference-knowledge','街道の参考知識')+'</div><p class="muted">「江戸宿場データセット」（ROIS-DS人文学オープンデータ共同利用センター作成、DOI:10.20676/00000477、CC BY 4.0）を五街道抽出、区間限定、起終点分類、ゲームID付与の加工により使用。<br><a href="https://codh.rois.ac.jp/historical-gis/edo-post/">出典</a> ／ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>');
 }
 function help() {
-  page('遊び方','<div class="card"><p>上の問題を読み、正しい答えのゲートがあるレーンに移ろう。ゲートを通過した瞬間に判定されます。</p>'+
-    '<p>道路・ゲートをタップまたはクリック。スワイプと左右キーで隣のレーン、数字キー1〜5で指定したレーンに移れます。Escでポーズできます。</p>'+
+  page('遊び方','<div class="card"><p>問題を読んだら、答えのボタンを直接タップしよう。旅人が選んだ門に自動で移動します。門を通過するまで選び直せます。</p>'+
+    '<p>答えをタップ・クリックするだけで選択できます。道路や門もタップできます。スワイプと左右キーで隣のレーン、数字キー1〜5で指定したレーンに移れます。Escでポーズできます。</p>'+
     '<p>ゲートは'+config.gateInterval/1000+'秒ごと。ミスすると答えが表示され、次は別の問題が来ます。5正答ごとに宿場へ到着し通行印を獲得します。</p></div>'+
     '<h2>出題形式</h2><div class="card"><p>上位・下位比較は選択肢の中で比べます。順位指定は指定の順位を探します。逆引きは対象の順位から指標を探します。連続順位は1位から3位の並びを選びます。</p></div>'+
     '<h2>統計データ</h2><p>統計の年・単位・出典はリザルトの復習画面で確認できます。気候は掲載観測地点の間で比較します。</p>');
 }
 
-function openSettings() {
+function openSettings(back=home) {
+  if(!travel||!curriculum){page('設定','<p>出題データを読み込み中です。</p>',back);return;}
   const options = [['music','BGM','checkbox'],['musicVolume','BGM音量','range'],['effects','効果音','checkbox'],
     ['effectsVolume','効果音の音量','range'],['weakness','苦手ランキングを優先','checkbox']];
-  page('設定','<div class="card settings">'+options.map(([key,label,type])=>'<label>'+label+'<input type="'+type+'" data-setting="'+key+'" '+
+  const conditions=playConditions();
+  const {scope,mode,questionType,all,available,categoryIds,detailCategory}=conditions;
+  const select=(id,label,values,current)=>'<label>'+escape(label)+'<select data-play-setting="'+id+'">'+values.map(([key,name])=>'<option value="'+escape(key)+'" '+(key===current?'selected':'')+'>'+escape(name)+'</option>').join('')+'</select></label>';
+  const domains=all.map(c=>'<label>'+escape(c.name)+(available.includes(c)?'':'（候補不足）')+
+    '<input type="'+(mode==='challenge'?'radio':'checkbox')+'" name="settings-category" data-settings-category="'+escape(c.id)+'" '+(categoryIds.includes(c.id)?'checked ':'')+(!available.includes(c)&&!categoryIds.includes(c.id)?'disabled':'')+'></label>').join('');
+  const detailOptions=questionType==='basic_knowledge'&&mode==='challenge'?[['','すべて'],...all.filter(c=>categoryIds.includes(c.id)).flatMap(c=>[...new Set(c.questions.map(q=>q.category).filter(Boolean))].map(k=>[c.id+'|'+k,k]))]:null;
+  page('設定','<h2>出題設定</h2><div class="card settings play-settings">'+
+    select('lastMode','ゲームモード',Object.entries(modes),mode)+
+    select('questionType','出題区分',Object.entries(questionTypes),questionType)+
+    select('scopeId','学習範囲',[...curriculum.scopes.values()].map(s=>[s.id,s.label+' — '+s.title]),scope.id)+
+    '</div><h2>出題分野</h2><div class="card settings">'+domains+
+    (detailOptions?select('detailCategory','詳細分野',detailOptions,detailCategory):'')+
+    '<p class="muted">現在登録している街道・難易度を基準に候補を表示します。</p></div>'+
+    '<div class="actions">'+button('all-categories','分野を初期選択に戻す')+'</div>'+
+    '<h2>音・学習</h2><div class="card settings">'+options.map(([key,label,type])=>'<label>'+label+'<input type="'+type+'" data-setting="'+key+'" '+
     (type==='checkbox'?(settings[key]?'checked':''):'min="0" max="1" step=".01" value="'+settings[key]+'"')+'></label>').join('')+
-    '</div><p id="save-status" role="status" class="muted"></p>');
+    '</div><p id="save-status" role="status" class="muted">設定は自動保存されます。</p><div class="actions">'+button('settings-done','完了',true)+'</div>',back);
 }
-
 document.addEventListener('click',eventObject=>{
   const b = eventObject.target.closest('button');
   if (!b) return;
-  const { mode, page:which, lanes, category, scope, action, lane } = b.dataset;
+  const { page:which, lanes, action, lane } = b.dataset;
   if (action==='bbs-return') {
     if (nakama.returnUrl && (!nakama.pending || window.confirm('結果の送信が完了していません。戻ると、なかまひろばに記録されない場合があります。戻りますか？'))) {
       location.assign(nakama.returnUrl);
     }
     return;
   }
-  if (nakama.session==='starting') return;
+  if (nakama.session==='starting'||starting) return;
   if (lane !== undefined && screen === 'race') {
     game.select(Number(lane),performance.now());
+    renderRace(performance.now());
     b.blur();
     return;
   }
   if (b.id==='pause') { pause(); return; }
   const handlers = {
-    prepare:setup, 'new-cycle':()=>{if(confirm('新しい出題周回を開始しますか？')){store.history=newCycle(store.history);saveStore(store);setup();}},
+    course:chooseCourse, 'course-settings':()=>openSettings(chooseDifficulty), 'settings-done':()=>backTo?.(),
+    'all-categories':()=>{const key=currentType()+':'+currentMode();if(settings.categoryChoices)delete settings.categoryChoices[key];settings.detailCategory='';saveStore(store);openSettings(backTo);},
+    'new-cycle':()=>{if(confirm('新しい出題周回を開始しますか？')){store.history=newCycle(store.history);saveStore(store);setup();}},
     'journal-review':()=>page('旅の手帳・復習',reviewHtml(store.history.misses),journal), 'play-review':playReview, 'reference-knowledge':referenceKnowledge,
     continue:()=>{optional=null;optionalResult=null;game.resumeCheckpoint(performance.now());if(game.phase==='running')audio.startMusic();},
     optional:()=>{optional=game.optionalQuestion();if(!optional) optionalResult='出題可能な宿場の謎がありません。';},
@@ -410,27 +430,16 @@ document.addEventListener('click',eventObject=>{
   audio.unlock();
   if (action!=='resume') audio.sound('menu');
   if (b.id==='back') backTo?.();
-  if (mode) chooseScope(mode);
-  if (which) ({ help, records, journal, settings:openSettings })[which]?.();
-  if(b.dataset.route){if(selection.routeId!==b.dataset.route)selection.questionType=b.dataset.route==='tokaido'?'ranking':'basic_knowledge';selection.routeId=b.dataset.route;chooseType();}
-  if(b.dataset.questionType){selection.questionType=b.dataset.questionType;chooseLearning();}
+  if (which) ({ help, records, journal, settings:()=>openSettings() })[which]?.();
+  if(b.dataset.route){settings.routeId=selection.routeId=b.dataset.route;saveStore(store);chooseDifficulty();}
   if(action?.startsWith('review-answer-')&&reviewQuestion){const q=reviewQuestion;reviewQuestion=null;const selected=q.options[Number(action.slice(14))];if(selected){const correct=selected.entityId===q.answer.entityId;scored(store.history,q,selected,correct);saveStore(store);page(correct?'正解！':'もう一度覚えよう',reviewHtml([{question:q,selected}])+'<div class="actions">'+button('play-review','次の復習',true)+'</div>',journal);}}
   if(action?.startsWith('optional-')&&optional&&!optionalResult){const correct=game.scoreOptional(optional,Number(action.slice(9)));optionalResult=(correct?'✓ 正解！ ':'正解　'+optional.answer.name+'。 ')+optional.explanation;}
   if(action?.startsWith('round-')){const id=action.slice(6);if(confirm('印を保持して新しい街道周回を開始しますか？')){const p=store.journey.routes[id];p.next=0;p.round++;saveStore(store);journal();}}
-  if (scope) {
-    selection.scope=curriculum.scopes.get(scope);
-    settings.scopeId=scope;
-    saveStore(store);
-    updateTitleDescription();
-    chooseDifficulty();
-  }
   if (lanes) {
     settings.lanes=selection.lanes=Number(lanes);
     saveStore(store);
-    updateTitleDescription();
-    chooseCategory();
+    setup();
   }
-
   if (action) handlers[action]?.();
 });
 
@@ -444,7 +453,18 @@ document.addEventListener('input',eventObject=>{
 });
 
 document.addEventListener('change',eventObject=>{
-  if (eventObject.target.id==='record-version') { recordVersion=eventObject.target.value; records(); }
+  const input=eventObject.target;
+  if (input.id==='record-version') { recordVersion=input.value; records(); return; }
+  const field=input.dataset.playSetting;
+  if(field){
+    settings[field]=input.value;
+    if(field==='questionType'||field==='lastMode'||field==='scopeId')settings.detailCategory='';
+    saveStore(store);updateTitleDescription();openSettings(backTo);
+  } else if(input.dataset.settingsCategory){
+    settings.categoryChoices??={};
+    settings.categoryChoices[currentType()+':'+currentMode()]=[...document.querySelectorAll('[data-settings-category]:checked')].map(e=>e.dataset.settingsCategory);
+    settings.detailCategory='';saveStore(store);openSettings(backTo);
+  }
 });
 
 track.addEventListener('pointerdown',e=>{
@@ -487,14 +507,14 @@ window.addEventListener('pagehide',()=>{ pause(); audio.pause(); });
 
 renderNakama();
 requestAnimationFrame(frame);
-document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=true);
+$('course-start').disabled=true;
 set('connection','ランキングデータを読み込み中…');
 try {
   master = await loadMaster();
   travel = await loadTravel();
   curriculum = await loadCurriculum(master,travel.common);
   updateTitleDescription();
-  document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=false);
+  $('course-start').disabled=false;
   set('connection','データ '+master.version);
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./service-worker.js').then(()=>navigator.serviceWorker.ready).then(()=>{

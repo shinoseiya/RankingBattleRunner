@@ -243,7 +243,7 @@ test('sequence retry resumes only the current rank and fits every course',()=>{
   assert.equal(game.question.step,1);
 });
 
-test('full time attack takes 300 seconds and added categories add gates',()=>{
+test('full time attack uses the configured interval and added categories add gates',()=>{
   for (const lanes of [3,4,5]) {
     const {game,events}=gameFor('time',categories,lanes);
     for (let i=0;i<50;i++) {
@@ -253,7 +253,7 @@ test('full time attack takes 300 seconds and added categories add gates',()=>{
     game.update(1e6);
     assert.equal(game.phase,'finished');
     assert.equal(game.correct,50);
-    assert.equal(game.elapsed,300000);
+    assert.equal(game.elapsed,50*config.gateInterval);
     assert.equal(events.filter(([name])=>name==='course').length,9);
   }
   const added = categories.slice(0,2).map(item=>({...item,id:item.id+'-extra'}));

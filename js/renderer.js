@@ -226,12 +226,12 @@ export class Renderer {
   }
 
   draw({ category = 'crops', lanes = 4, selected = 1.5, time = 0, gateTime = 1600, options, feedback, mood,
-    timeStamp = time, runnerTime = time, finishAge = 0, preview = false, routeId='tokaido', hard=false, numbered=false }) {
+    timeStamp = time, runnerTime = time, finishAge = 0, preview = false, routeId='tokaido', hard=false }) {
     if (!this.resize()) return;
     const {ctx,w,h} = this;
     const background=art[hard?'background_checkpoint':routeId==='tokaido'?'background_tokaido':routeId==='nikko'?'background_checkpoint':'background_nakasendo'];
     if(ready(background)&&ready(art.answer_gates_3variants)&&ready(art.traveler_running_4frames)) {
-      this.watercolor({background,lanes,selected,time,gateTime,options,feedback,mood,timeStamp,runnerTime,finishAge,preview,hard,numbered});
+      this.watercolor({background,lanes,selected,time,gateTime,options,feedback,mood,timeStamp,runnerTime,finishAge,preview,hard});
       return;
     }
     const [sky,light,hills,field,stripe,kind] = palette[category] ?? palette.crops;
@@ -343,6 +343,12 @@ export class Renderer {
     const sprite=art.answer_gates_3variants;
     const pos=this.geometry(0);
     const laneWidth=Math.max(p.width,w*.28)/lanes;
+    if(options&&!preview) {
+      const from=w/2+(selected+.5-lanes/2)*pos.width/lanes;
+      const to=w/2+(selected+.5-lanes/2)*laneWidth;
+      const far=laneWidth*.34,near=pos.width/lanes*.37;
+      poly(ctx,'#3a745944',[[to-far,p.y],[to+far,p.y],[from+near,pos.y],[from-near,pos.y]]);
+    }
     if(options||preview) for(let lane=0;lane<lanes;lane++) {
       const x=w/2+(lane+.5-lanes/2)*laneWidth;
       const gateWidth=Math.min(w/lanes,Math.max(12,laneWidth*.96));
@@ -351,10 +357,22 @@ export class Renderer {
       const variant=hard?2:0;
       ctx.drawImage(sprite,variant*724,0,724,724,x-gateWidth/2,top,gateWidth,gateHeight);
       if(options) {
-        const label=numbered&&(!options[lane].shortName||options[lane].shortName.length>5||gateWidth<46)?String(lane+1):options[lane].shortName;
-        ctx.fillStyle='#38291f';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.font='800 '+Math.max(10,Math.min(20,gateWidth/(label.length+1)*.7))+'px sans-serif';
-        ctx.fillText(label,x,top+gateHeight*.375,gateWidth*.56);
+        const name=options[lane].shortName??options[lane].name;
+        if(gateWidth>=28) {
+          const limitChars=Math.max(2,Math.floor(gateWidth/7));
+          const label=name.length>limitChars?name.slice(0,limitChars-1)+'…':name;
+          ctx.fillStyle='#38291f';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.font='800 '+Math.max(9,Math.min(17,gateWidth/(label.length+1)*.65))+'px sans-serif';
+          ctx.fillText(label,x,top+gateHeight*.375,gateWidth*.59);
+        }
+        if(lane===selected) {
+          ctx.save();
+          ctx.strokeStyle='#275e4f';ctx.lineWidth=Math.max(2,gateWidth*.042);
+          ctx.strokeRect(x-gateWidth*.45,top+gateHeight*.1,gateWidth*.9,gateHeight*.79);
+          ctx.fillStyle='#285f50';ctx.beginPath();
+          ctx.moveTo(x-6,top-10);ctx.lineTo(x+6,top-10);ctx.lineTo(x,top-2);ctx.closePath();ctx.fill();
+          ctx.restore();
+        }
       }
       this.hitAreas.push({x:x-gateWidth/2,y:top,w:gateWidth,h:gateHeight,lane});
     }

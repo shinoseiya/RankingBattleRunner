@@ -3,7 +3,7 @@ import { emptyHistory } from './travel.js';
 
 const key = 'ranking-battle-runner.v1';
 export const defaults = { music:true, effects:true, musicVolume:config.musicVolume, effectsVolume:config.effectsVolume, weakness:true,
-  scopeId:'grade4-first', lanes:3, routeId:'tokaido', questionType:'ranking' };
+  scopeId:'grade4-first', lanes:3, routeId:'tokaido', questionType:'ranking', lastMode:'endless' };
 
 export function loadStore() {
   try {

@@ -139,11 +139,11 @@ test('20, 40, and 50 gate courses plus category challenge report only after loca
     assert.deepEqual([result.mode,result.difficulty,result.correct_count,result.incorrect_count,result.question_count,result.score],
       [mode==='time'?'time-attack':'category-challenge','level-5',target,1,target+1,0]);
     assert.equal(result.session_id,sessionId);
-    assert.equal(result.duration_seconds,(target+1)*6);
+    assert.equal(result.duration_seconds,(target+1)*config.gateInterval/1000);
     assert.deepEqual(result.metadata,{
       completed_units:target,target_units:target,course_completed:true,study_scope:scope,
       ...(mode==='challenge'?{category_id:game.categories[0].id}:{}),
-      record_time_ms:(target+1)*6000,first_correct_count:target-1,retry_count:1,
+      record_time_ms:(target+1)*config.gateInterval,first_correct_count:target-1,retry_count:1,
       master_version:master.version,curriculum_version:curriculum.version,score_type:'none'
     });
     await link.finish(game);

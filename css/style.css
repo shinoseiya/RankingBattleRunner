@@ -160,3 +160,31 @@ a{color:#31586d}.bar{background:#477564}
 @media(max-height:620px){.candidates{max-height:60%}}
 .route-map{display:block;width:100%;height:54px;background:#f2e5c9;border-radius:3px;margin:.45rem 0}
 select {max-width:100%;color:#263d39;background:#fcf4e0;border:1px solid #a18c70;padding:.4rem;border-radius:5px}
+/* The answer itself is the control: no lane number needs to be decoded. */
+.question-meta {display:flex;justify-content:space-between;align-items:center;gap:.45rem}
+#answer-time {font-variant-numeric:tabular-nums;color:#244f47;background:#e0e9d8;border-radius:4px;padding:.12rem .4rem;font-size:.8rem;white-space:nowrap}
+#answer-time.urgent {color:#8c3026;background:#f8d6bf}
+.answer-instruction {order:2;display:flex;justify-content:space-between;align-items:baseline;flex:none;gap:.25rem;padding:.1rem .65rem .2rem;color:#324c43;background:#e7d9bd}
+.answer-instruction strong {font-size:.87rem}
+.answer-instruction span {font-size:.68rem;color:#504f43}
+.candidates {order:3;max-height:60%;gap:4px}
+.candidates.short-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+.candidates button {min-height:36px;line-height:1.35;padding:.25rem .42rem;gap:.35rem;font-size:clamp(.83rem,3.45vw,1.03rem);border:1px solid #887a60;background:#fff7e6;box-shadow:0 1px 0 #c1ac89}
+.choice-mark {width:.8rem;height:.8rem;border:1.5px solid #73766b;border-radius:50%;flex:0 0 .8rem}
+.choice-text {flex:1;min-width:0}
+.choice-state {display:none;white-space:nowrap;font-size:.63rem;font-weight:750}
+.candidates button[aria-pressed=true] {background:#e1ecdb;border:2px solid #356754;color:#1e3e34}
+.candidates button[aria-pressed=true] .choice-mark {border:3px solid #356754;background:#fff8e8}
+.candidates button[aria-pressed=true] .choice-state {display:inline}
+.track canvas {order:4}
+.quick-difficulty .pick{min-height:88px;font-size:1.12rem}
+.play-settings label{align-items:center;gap:.6rem}
+.play-settings select{width:62%;max-width:62%;font-size:.85rem}
+@media(max-height:620px){
+  .candidates button{min-height:29px;font-size:.81rem}
+  .candidates{max-height:61%}
+  .answer-instruction{padding-top:0;padding-bottom:.1rem}
+}
+#course-start {grid-template-columns:minmax(0,1fr) auto}
+#course-start b {font-size:1.16rem}
+#time-description {word-break:keep-all;overflow-wrap:normal}

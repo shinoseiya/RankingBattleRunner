@@ -116,7 +116,7 @@ export function recordsHtml(store, selected, categoryName, rankingName, coverage
   const bests = Object.entries(version?.bests??{}).map(([key,best]) => {
     const [mode,lanes,categories,limit,interval,scopeId,curriculumVersion,rulesVersion,questionType,routeId,detailCategory] = JSON.parse(key);
     return [scopeLabel(scopeId),modes[mode]+(questionType?' ／ '+(questionType==='ranking'?'ランキング':'基礎知識')+' ／ '+routeId+(detailCategory?' ／ '+detailCategory.split('|').at(-1):''):'') ,difficulty[lanes],mode === 'challenge' ? categoryName(categories[0]) : '対象分野（'+categories.length+'）',
-      mode==='endless'?(rulesVersion==='kaido-2.0'?'任意終了':limit+' ライフ'):limit+' 問',seconds(interval),scopeId?curriculumVersion+' ／ '+rulesVersion:'—',
+      mode==='endless'?(rulesVersion?.startsWith('kaido-')?'任意終了':limit+' ライフ'):limit+' 問',seconds(interval),scopeId?curriculumVersion+' ／ '+rulesVersion:'—',
       mode==='endless'?best+' 問':time(best)].map(escape);
   });
   const mastery = Object.entries(rankings).map(([id,stat])=>[

@@ -24,14 +24,28 @@ try{
  await send('Runtime.enable');await send('Page.enable');await send('Network.enable');
  await send('Emulation.setDeviceMetricsOverride',{width:320,height:568,deviceScaleFactor:1,mobile:true});
  await send('Page.navigate',{url:'http://127.0.0.1:4201/RankingBattleRunner/'});
- await wait(()=>run('document.querySelector("#connection").innerText.includes("データ 0.3") && !document.querySelector("[data-mode]").disabled'));
+ await wait(()=>run('document.querySelector("#connection").innerText.includes("データ 0.3") && !document.querySelector("#course-start").disabled'));
  await shot('kaido-title-320');
- await click('[data-mode="challenge"]');await click('[data-route="nikko"]');await click('[data-question-type="basic_knowledge"]');
- await click('[data-scope="grade6"]');await click('[data-lanes="5"]');await click('[data-action="prepare"]');
- console.log('setup',await run('document.querySelector("#page-content").innerText'));
+ // Fresh installation starts from the two course choices only.
+ await click('#course-start');
+ assert.equal(await run('document.querySelectorAll("[data-route]").length'),5);
+ await shot('kaido-route-map-320');
+ await click('[data-route="tokaido"]');
+ assert.equal(await run('document.querySelectorAll("[data-lanes]").length'),3);
+ await shot('kaido-difficulty-320');
+ await click('[data-lanes="3"]');
+ await wait(()=>run('!document.querySelector("#race").hidden && document.querySelector("#overlay").hidden'));
+ assert.equal(await run('document.querySelectorAll("[data-lane]").length'),3);
+ assert(await run('document.querySelector("#answer-time").innerText.includes("15")||document.querySelector("#answer-time").innerText.includes("14")'));
+ await click('#pause');await click('[data-action="end"]');
+ await wait(()=>run('!document.querySelector("#page").hidden'));await click('[data-action="home"]');
+ // Set all other preferences in the settings screen, then start with route and difficulty.
+ await click('[data-page="settings"]');
+ const change=async(name,value)=>run('(()=>{const e=document.querySelector("[data-play-setting=\\"'+name+'\\"]"); e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event("change",{bubbles:true}));return true;})()');
+ await change('lastMode','challenge');await change('questionType','basic_knowledge');await change('scopeId','grade6');
+ await click('[data-settings-category="歴史"]');
  await shot('kaido-settings-320');
- assert(await run('!!document.querySelector("[data-action=start]")'));
- await click('[data-action="start"]');
+ await click('[data-action="settings-done"]');await click('#course-start');await click('[data-route="nikko"]');await click('[data-lanes="5"]');
  await wait(()=>run('!document.querySelector("#race").hidden'));
  await wait(()=>run('document.querySelector("#overlay").hidden'));
  await shot('kaido-race-320');
@@ -43,36 +57,43 @@ try{
  await click('#pause');await shot('kaido-pause-320');
  const time=await run('document.querySelector("#clock").innerText');await sleep(500);assert.equal(await run('document.querySelector("#clock").innerText'),time);
  await click('[data-action="resume"]');
- const chooseCorrect=async()=>run(`(async()=>{const data=await(await fetch('./data/masters/social_basic_question_pool_v01.json')).json();const prompt=document.querySelector('#prompt').innerText;const q=data.questions.find(x=>x.prompt===prompt);if(!q)throw Error(prompt);const answer=q.options.find(o=>o.optionId===q.correctOptionId).text;const buttons=[...document.querySelectorAll('[data-lane]')];const b=buttons.find(x=>x.textContent.slice(1).trim()===answer);if(!b)throw Error(answer);b.click();return true;})()`);
- for(let i=0;i<5;i++){
+ const chooseCorrect=async()=>run(`(async()=>{const data=await(await fetch('./data/masters/social_basic_question_pool_v01.json')).json();const prompt=document.querySelector('#prompt').innerText;const q=data.questions.find(x=>x.prompt===prompt);if(!q)throw Error(prompt);const answer=q.options.find(o=>o.optionId===q.correctOptionId).text;const buttons=[...document.querySelectorAll('[data-lane]')];const b=buttons.find(x=>x.querySelector('.choice-text').textContent===answer);if(!b)throw Error(answer);b.click();return true;})()`);
+ const fullRun=process.env.KAIDO_FULL_RUN==='1';
+ const gates=fullRun?5:1;
+ for(let i=0;i<gates;i++){
+   if(i===0){const prompt=await run('document.querySelector("#prompt").innerText');await sleep(7000);assert.equal(await run('document.querySelector("#prompt").innerText'),prompt);}
    await chooseCorrect();
-   if(i===0){await sleep(3500);await shot('kaido-gates-320');}
+   if(i===0){await sleep(3000);await shot('kaido-gates-320');}
    if(i===4)await shot('kaido-hard-320');
-   await wait(()=>run('document.querySelector("#progress").innerText.startsWith("'+(i+1)+' /")'),9000);
+   await wait(()=>run('document.querySelector("#progress").innerText.startsWith("'+(i+1)+' /")'),18000);
  }
- await wait(()=>run('document.querySelector("#overlay-card").innerText.includes("通行印")'));
- await shot('kaido-stamp-320');
- await click('[data-action="continue"]');
- await wait(()=>run('!document.querySelector("#page").hidden'));
- await shot('kaido-result-320');
- await click('[data-action="home"]');await click('[data-page="journal"]');await shot('kaido-journal-320');
+ if(fullRun){
+   await wait(()=>run('document.querySelector("#overlay-card").innerText.includes("通行印")'));
+   await shot('kaido-stamp-320');
+   await click('[data-action="continue"]');
+   await wait(()=>run('!document.querySelector("#page").hidden'));
+   await shot('kaido-result-320');
+   await click('[data-action="home"]');
+ } else {
+   await click('#pause');await click('[data-action="quit"]');
+ }
+ await click('[data-page="journal"]');await shot('kaido-journal-320');
  await wait(()=>run('navigator.serviceWorker.controller!==null'));
  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await send('Page.reload');
- await wait(()=>run('document.querySelector("#connection").innerText.includes("データ 0.3") && !document.querySelector("[data-mode]").disabled'));
+ await wait(()=>run('document.querySelector("#connection").innerText.includes("データ 0.3") && !document.querySelector("#course-start").disabled'));
  console.log('offline ready',await run('document.querySelector("#connection").innerText'));
+ assert(await run('document.querySelector("#time-description").innerText.includes("分野別チャレンジ")&&document.querySelector("#time-description").innerText.includes("基礎知識")'));
  await send('Emulation.setDeviceMetricsOverride',{width:430,height:932,deviceScaleFactor:1,mobile:true});await shot('kaido-title-430');
  await send('Emulation.setDeviceMetricsOverride',{width:768,height:1024,deviceScaleFactor:1,mobile:true});await shot('kaido-title-tablet');
  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await shot('kaido-title-desktop');
  // Force one real, long normal question through the scheduler as an isolated test fixture.
  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
- const fixture=await run(`(async()=>{const pool=await(await fetch('./data/masters/social_basic_question_pool_v01.json')).json();const candidates=pool.questions.filter(q=>q.enabledByDefault&&q.eligibleGameSlots.includes('normal_basic_gate'));const q=candidates.sort((a,b)=>b.options.reduce((n,o)=>n+o.text.length,0)-a.options.reduce((n,o)=>n+o.text.length,0))[0];const saved=JSON.parse(localStorage.getItem('ranking-battle-runner.v1'));saved.history={cycle:1,seen:Object.fromEntries(pool.questions.filter(x=>x.questionId!==q.questionId).map(x=>[x.questionId,true])),prompts:{},recent:[],misses:[],results:{}};localStorage.setItem('ranking-battle-runner.v1',JSON.stringify(saved));return {route:q.eligibleRouteIds[0],domain:q.examDomain,prompt:q.prompt};})()`);
+ const fixture=await run(`(async()=>{const pool=await(await fetch('./data/masters/social_basic_question_pool_v01.json')).json();const candidates=pool.questions.filter(q=>q.enabledByDefault&&q.eligibleGameSlots.includes('normal_basic_gate'));const q=candidates.sort((a,b)=>b.options.reduce((n,o)=>n+o.text.length,0)-a.options.reduce((n,o)=>n+o.text.length,0))[0];const saved=JSON.parse(localStorage.getItem('ranking-battle-runner.v1'));Object.assign(saved.settings,{lastMode:'endless',questionType:'basic_knowledge',scopeId:'grade6',detailCategory:''});saved.settings.categoryChoices={...saved.settings.categoryChoices,'basic_knowledge:endless':[q.examDomain]};saved.history={cycle:1,seen:Object.fromEntries(pool.questions.filter(x=>x.questionId!==q.questionId).map(x=>[x.questionId,true])),prompts:{},recent:[],misses:[],results:{}};localStorage.setItem('ranking-battle-runner.v1',JSON.stringify(saved));return {route:q.eligibleRouteIds[0],domain:q.examDomain,prompt:q.prompt};})()`);
  await send('Emulation.setDeviceMetricsOverride',{width:320,height:568,deviceScaleFactor:1,mobile:true});
- await send('Page.reload');await wait(()=>run('document.querySelector("#connection").innerText.includes("データ 0.3") && !document.querySelector("[data-mode]").disabled'));
- await click('[data-mode="endless"]');await shot('kaido-route-map-320');
- await click('[data-route="'+fixture.route+'"]');await click('[data-question-type="basic_knowledge"]');await click('[data-scope="grade6"]');await click('[data-lanes="5"]');
- await run('for(const e of document.querySelectorAll("[data-category-id]"))e.checked=e.dataset.categoryId==='+JSON.stringify(fixture.domain)+';true');
- await click('[data-action="prepare"]');await click('[data-action="start"]');await wait(()=>run('!document.querySelector("#race").hidden&&document.querySelector("#overlay").hidden'));
+ await send('Page.reload');await wait(()=>run('document.querySelector("#connection").innerText.includes("データ 0.3") && !document.querySelector("#course-start").disabled'));
+ await click('#course-start');await click('[data-route="'+fixture.route+'"]');await click('[data-lanes="5"]');
+ await wait(()=>run('!document.querySelector("#race").hidden&&document.querySelector("#overlay").hidden'));
  assert.equal(await run('document.querySelector("#prompt").innerText'),fixture.prompt);
  assert(await run('Array.from(document.querySelectorAll(".candidates button")).every(e=>e.scrollWidth<=e.clientWidth+2&&e.scrollHeight<=e.clientHeight+2)'));
  assert(await run('document.querySelector("#candidates").scrollHeight<=document.querySelector("#candidates").clientHeight+2'));
