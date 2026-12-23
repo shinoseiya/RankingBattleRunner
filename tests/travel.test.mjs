@@ -3,7 +3,8 @@ import {prepareMaster} from '../js/ranking-manager.js';
 import {buildCurriculum,scopeAvailability} from '../js/curriculum.js';
 import {buildTravel,categoriesFor,preflight,emptyHistory,eligible,fingerprint,displayed,newCycle,basicEligible,basicQuestion,arrival,Scheduler} from '../js/travel.js';
 import {TravelGame,travelTarget} from '../js/travel-game.js';
-import {config} from '../js/config.js';
+import {config,answerInterval} from '../js/config.js';
+import {conditionKey} from '../js/storage.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 const read = path=>JSON.parse(readFileSync(new URL('../data/'+path,import.meta.url)));
@@ -43,17 +44,50 @@ test('all routes grant one stamp each in actual post order and preserve stamps a
  for(const r of travel.routes){for(const id of r.checkpointIds){const a=arrival(travel,r.routeId,j);assert.equal(a.checkpointId,id);assert(a.fresh);}assert.equal(arrival(travel,r.routeId,j),null);j.routes[r.routeId].next=0;assert.equal(arrival(travel,r.routeId,j).fresh,false);}
  assert.equal(Object.keys(j.stamps).length,215);
 });
-test('actual game keeps fifteen second timing, miss uses different question, fifth correct grants stamp, pauses optional time',()=>{
+test('actual basic game uses ten seconds, repeats a miss, fifth correct grants stamp, and pauses optional time',()=>{
  const events=[];const o=options({emit:(...e)=>events.push(e)});const game=new TravelGame(o);
  game.phaseStart=0;game.update(3000);
  let time=3000;
- function answer(correct){const old=game.question;game.select(correct?old.answerIndex:(old.answerIndex+1)%game.lanes,time+1000);time+=config.gateInterval;game.update(time);return old;}
+ function answer(correct){const old=game.question;game.select(correct?old.answerIndex:(old.answerIndex+1)%game.lanes,time+1000);time+=game.gateInterval;game.update(time);return old;}
+ assert.equal(game.gateInterval,10000);
  for(let i=0;i<4;i++)answer(true);
- const miss=answer(false);assert.equal(game.correct,4);assert.notEqual(game.question.questionId,miss.questionId);assert(game.hard);
+ const miss=answer(false);assert.equal(game.correct,4);assert.equal(game.question.questionId,miss.questionId);assert.notEqual(game.question.answerIndex,miss.answerIndex);assert(game.hard);
  answer(true);assert.equal(game.correct,5);assert.equal(game.wrong,1);assert.equal(game.phase,'checkpoint');assert.equal(Object.keys(o.journey.stamps).length,1);
  const elapsed=game.elapsed;time+=20000;game.update(time);assert.equal(game.elapsed,elapsed);
- game.resumeCheckpoint(time);assert.equal(game.phase,'running');answer(true);assert.equal(game.elapsed,7*config.gateInterval);
+ assert.equal(game.attempts[5].first,false);
+ game.resumeCheckpoint(time);assert.equal(game.phase,'running');answer(true);assert.equal(game.elapsed,7*game.gateInterval);
  assert.equal(game.correct,6);
+});
+test('both question types have their own deadline and repeat the same facts in different lanes until success',()=>{
+ for(const questionType of ['ranking','basic_knowledge'])for(const lanes of [3,4,5]){
+  const categories=questionType==='ranking'?scopeAvailability(scope,lanes).categories:categoriesFor(travel,scope,'tokaido',questionType,lanes).filter(c=>c.questions.length);
+  const game=new TravelGame(options({questionType,lanes,categories,mode:'endless'}));
+  game.phaseStart=0;game.update(config.countdown);
+  const interval=answerInterval(questionType);
+  assert.equal(interval,questionType==='ranking'?6000:10000);
+  assert.equal(game.gateInterval,interval);
+  game.update(config.countdown+interval-1);
+  assert.equal(game.attempts.length,0);
+  const original=game.question;
+  const ids=q=>q.options.map(o=>o.entityId).sort();
+  for(let retry=0;retry<2;retry++){
+   const before=game.question;
+   const deadline=game.launchAt+game.nextGate;
+   game.select((before.answerIndex+1)%lanes,deadline-1);game.update(deadline);
+   assert.equal(game.question.questionId,original.questionId);
+   assert.equal(game.question.correctOptionId,original.correctOptionId);
+   assert.deepEqual(ids(game.question),ids(original));
+   assert.notEqual(game.question.answerIndex,before.answerIndex);
+   assert.equal(game.correct,0);
+  }
+  const deadline=game.launchAt+game.nextGate;
+  game.select(game.question.answerIndex,deadline-1);game.update(deadline);
+  assert.equal(game.correct,1);assert.equal(game.wrong,2);
+  assert.equal(game.elapsed,3*interval);
+  assert.deepEqual(game.attempts.map(a=>a.first),[true,false,false]);
+  assert.notEqual(game.question.questionId,original.questionId);
+  assert.equal(JSON.parse(conditionKey(game))[4],interval);
+ }
 });
 test('ranking candidates all in same selected range and unique answer, sequence is a single gate',()=>{
  for(const lanes of [3,4,5]) {
@@ -85,10 +119,10 @@ test('grade, lane, route and mode eligibility and completion matrix',()=>{
     if(game.phase==='finished')break;
     const q=game.question;assert.equal(q.questionType,questionType);assert.equal(q.options.length,lanes);
     if(questionType==='basic_knowledge') assert(basicEligible(travel.basic.questions.find(raw=>raw.questionId===q.questionId),scope.level<2?4:scope.level+3,route.routeId,lanes));
-    game.select(q.answerIndex,t+1000);t+=config.gateInterval;game.update(t);
+    game.select(q.answerIndex,t+1000);t+=game.gateInterval;game.update(t);
    }
    if(mode!=='endless'){assert.equal(game.correct,limit,JSON.stringify([route.routeId,id,lanes,questionType,mode,game.correct,limit]));if(game.phase==='checkpoint')game.resumeCheckpoint(t);assert.equal(game.phase,'finished');}
-   assert.equal(game.elapsed,game.correct*config.gateInterval);
+   assert.equal(game.elapsed,game.correct*game.gateInterval);
    matrix.passed++;matrix.byMode[questionType+":"+mode]=(matrix.byMode[questionType+":"+mode]??0)+1;matrix.byType[questionType]=(matrix.byType[questionType]??0)+1;
   }
  }

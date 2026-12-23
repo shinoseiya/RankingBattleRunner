@@ -6,8 +6,8 @@ export function courseTarget(mode, categoryCount) {
 }
 
 export class Game {
-  constructor({ mode, categories, lanes, version, scopeId, curriculumVersion, rulesVersion = config.rulesVersion, random = Math.random, weakness, emit = () => {} }) {
-    Object.assign(this, { mode, categories, lanes, version, scopeId, curriculumVersion, rulesVersion, random, emit });
+  constructor({ mode, categories, lanes, version, scopeId, curriculumVersion, rulesVersion = config.rulesVersion, gateInterval = config.gateInterval, random = Math.random, weakness, emit = () => {} }) {
+    Object.assign(this, { mode, categories, lanes, version, scopeId, curriculumVersion, rulesVersion, gateInterval, random, emit });
     this.generator = new QuestionGenerator(categories, lanes, {random, weakness});
     this.total = courseTarget(mode,categories.length);
     this.batchQuota = mode === 'challenge' ? config.challengeQuota : config.courseQuota;
@@ -17,7 +17,7 @@ export class Game {
     this.category = mode === 'endless' ? this.randomCategory() : categories[0];
     this.elapsed = 0;
     this.launchAt = 0;
-    this.nextGate = config.gateInterval;
+    this.nextGate = this.gateInterval;
     this.selected = Math.floor((lanes - 1) / 2);
     this.phase = 'countdown';
     this.phaseStart = null;
@@ -66,7 +66,7 @@ export class Game {
     while (this.phase === 'running' && activeTime >= this.nextGate) {
       this.elapsed = this.nextGate;
       this.crossGate();
-      this.nextGate += config.gateInterval;
+      this.nextGate += this.gateInterval;
     }
     if (this.phase === 'running') this.elapsed = activeTime;
   }
@@ -77,7 +77,7 @@ export class Game {
     if (this.phase !== 'running' || !Number.isInteger(lane) || lane < 0 || lane >= this.lanes) return false;
     const changed = this.selected !== lane;
     this.selected = lane;
-    const visibleTime = this.elapsed - (this.nextGate - config.gateInterval) - config.readableAfter;
+    const visibleTime = this.elapsed - (this.nextGate - this.gateInterval) - config.readableAfter;
     this.decision = visibleTime >= 0 ? visibleTime : null;
     if (changed) this.emit('move', lane);
     return changed;
@@ -87,7 +87,7 @@ export class Game {
     if (this.phase !== 'running' && this.phase !== 'countdown') return false;
     const isCountdown = this.phase === 'countdown';
     if (!isCountdown) this.update(timestamp);
-    if (this.phase === 'finished') return false;
+    if (this.phase !== 'running' && this.phase !== 'countdown') return false;
     this.pausedFrom = this.phase;
     this.countdownElapsed = isCountdown && this.phaseStart !== null ? timestamp - this.phaseStart : 0;
     this.phase = 'paused';

@@ -188,3 +188,16 @@ select {max-width:100%;color:#263d39;background:#fcf4e0;border:1px solid #a18c70
 #course-start {grid-template-columns:minmax(0,1fr) auto}
 #course-start b {font-size:1.16rem}
 #time-description {word-break:keep-all;overflow-wrap:normal}
+/* A quiet post-town stop between course blocks. */
+.rest-scene {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid #c7a77d;border-radius:6px}
+.rest-arrival {display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.5rem .1rem 0;text-align:left}
+.rest-arrival .stamp-title {font-size:clamp(1.35rem,6vw,1.85rem);line-height:1.25}
+.rest-arrival p {font-size:.85rem;margin:.25rem 0 0}
+.overlay-card .rest-arrival .stamp-art {width:66px;height:66px}
+.rest-card .actions {margin-top:.5rem}
+.rest-card .actions button {flex:1;min-width:0;font-size:.84rem}
+.rest-quiz .rest-scene {max-height:112px;object-position:50% 57%}
+@media(max-height:620px){
+  .rest-arrival .stamp-art{width:56px!important;height:56px!important}
+  .rest-card .actions button{padding:.55rem .4rem}
+}

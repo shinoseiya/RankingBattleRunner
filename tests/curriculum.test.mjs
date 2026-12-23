@@ -116,8 +116,8 @@ function answer(game,correct=true) {
   game.update(deadline);
 }
 
-test('all three modes use their scoped categories and the same fifteen-second deadline',()=>{
-  assert.equal(config.gateInterval,15000);
+test('all three ranking modes use their scoped categories and the same six-second deadline',()=>{
+  assert.equal(config.gateInterval,6000);
   assert.equal(config.speed,60);
   for(const scope of scopes) for(const lanes of [3,4,5]) {
     for(const mode of ['time','challenge','endless']){

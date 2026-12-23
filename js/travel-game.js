@@ -1,5 +1,5 @@
 import { Game } from './game-engine.js';
-import { config } from './config.js';
+import { answerInterval, config } from './config.js';
 import { Scheduler, arrival, nextCheckpoint, scored, basicEligible, basicQuestion, eligible, displayed } from './travel.js';
 
 export const travelTarget=(mode,categories)=>mode==='endless'?Infinity:categories.length*config.courseQuota;
@@ -7,7 +7,7 @@ export class TravelGame extends Game {
   constructor(options) {
     // Reuse the existing frame-independent timer, keyboard movement and pause implementation.
     // The legacy constructor needs a ranking category, so initialize it with an empty shell.
-    super({...options, categories:[], mode:'time'});
+    super({...options, categories:[], mode:'time', gateInterval:answerInterval(options.questionType)});
     Object.assign(this,options);
     this.categories=options.categories;
     this.total=travelTarget(this.mode,this.categories);
@@ -54,7 +54,7 @@ export class TravelGame extends Game {
     const selected=q.options[this.selected];
     const correct=selected.entityId===q.correctOptionId;
     this.attempts.push({categoryId:this.category.id,rankingId:q.ranking.id,rankingIds:q.relatedRankingIds??[q.ranking.id],
-      type:q.type,questionType:q.questionType,correct,first:true,decision:this.decision,date:new Date().toISOString()});
+      type:q.type,questionType:q.questionType,correct,first:!this.retrying,decision:this.decision,date:new Date().toISOString()});
     scored(this.history,q,selected,correct);
     this.emit(correct?'correct':'wrong',{question:q,lane:this.selected,correct,time:this.elapsed});
     if(correct) {
@@ -68,6 +68,13 @@ export class TravelGame extends Game {
     } else {
       this.wrong++; this.combo=0;
       this.misses.push({question:q,selected});
+      // Repeat the same fact with the correct option in a different lane until it is learned.
+      this.question=this.scheduler.generator.retry(q);
+      this.decision=null;
+      this.retrying=true;
+      displayed(this.history,this.question);
+      this.persist();
+      return;
     }
     this.persist();
     if(correct&&this.hard&&this.lastArrival) {

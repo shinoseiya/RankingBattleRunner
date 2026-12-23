@@ -319,13 +319,14 @@ test('storage distinguishes conditions and formats accuracy from attempted gates
 
 test('music and sound effects can be enabled separately and pause suspends audio',()=>{
   const scheduled=[];
+  const pitches=[];
   const automation={ setValueAtTime(){},exponentialRampToValueAtTime(){} };
   const connectable={ connect(target){return target;},disconnect(){} };
   class FakeContext {
     currentTime=0;
     destination={};
     state='suspended';
-    createOscillator() { return {...connectable,frequency:{},start(at){scheduled.push(at);},stop(){}}; }
+    createOscillator() { return {...connectable,frequency:{},start(at){scheduled.push(at);pitches.push(this.frequency.value);},stop(){}}; }
     createGain() { return {...connectable,gain:{...automation}}; }
     async resume() { this.state='running'; }
     async suspend() { this.state='suspended'; }
@@ -346,6 +347,20 @@ test('music and sound effects can be enabled separately and pause suspends audio
     const notes=scheduled.length;
     audio.sound('wrong');
     assert.equal(scheduled.length,notes);
+    const leadPitches=[];
+    const indices=[];
+    for(let i=0;i<5;i++){
+      if(i===0)audio.selectTrack(0);else audio.advanceTrack();
+      indices.push(audio.trackIndex);
+      assert.equal(audio.loop,null);
+      const first=pitches.length;
+      audio.startMusic();
+      leadPitches.push(pitches[first]);
+    }
+    assert.deepEqual(indices,[0,1,2,0,1]);
+    assert.equal(new Set(leadPitches.slice(0,3)).size,3);
+    assert.equal(leadPitches[0],leadPitches[3]);
+    assert.equal(leadPitches[1],leadPitches[4]);
     audio.pause();
     assert.equal(audio.loop,null);
     assert.equal(audio.context.state,'suspended');

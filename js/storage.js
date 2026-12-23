@@ -52,7 +52,7 @@ export function getVersion(store, version) {
 }
 
 export function conditionKey(game) {
-  const base = [game.mode,game.lanes,game.categories.map(category=>category.id),Number.isFinite(game.total)?game.total:game.questionType?null:config.lives,config.gateInterval];
+  const base = [game.mode,game.lanes,game.categories.map(category=>category.id),Number.isFinite(game.total)?game.total:game.questionType?null:config.lives,game.gateInterval??config.gateInterval];
   return JSON.stringify(game.scopeId ? [...base,game.scopeId,game.curriculumVersion,game.rulesVersion,...(game.questionType?[game.questionType,game.routeId,game.detailCategory??'']:[])] : base);
 }
 
@@ -77,7 +77,7 @@ export function recordRun(store, game, complete) {
         mode:game.mode,playMode:game.playMode,selectedGrade:game.selectedGrade,scopeId:game.scopeId,lanes:game.lanes,categoryIds:game.categories.map(category=>category.id),
         requiredClears:Number.isFinite(game.total)?game.total:null,initialLives:game.mode==='endless'&&!game.questionType?config.lives:null,questionType:game.questionType,routeId:game.routeId,detailCategory:game.detailCategory,
         masterVersion:game.version,curriculumVersion:game.curriculumVersion,rulesVersion:game.rulesVersion,
-        gateInterval:config.gateInterval,count:0,total:blank(),maxCombo:0
+        gateInterval:game.gateInterval??config.gateInterval,count:0,total:blank(),maxCombo:0
       };
       scope.count++;
       graded.count++;
@@ -99,8 +99,9 @@ export function recordRun(store, game, complete) {
   return { previous, best:version.bests[condition] ?? null, improved, score, saved:saveStore(store) };
 }
 
-export function weakness(stat) {
+export function weakness(stat,questionType='ranking') {
   if (!stat?.seen) return 0;
-  const slow = stat.decisionCount ? Math.max(0,stat.decisionTotal/stat.decisionCount/config.slowDecision-1) : 0;
+  const threshold=questionType==='basic_knowledge'?config.basicSlowDecision:config.slowDecision;
+  const slow = stat.decisionCount ? Math.max(0,stat.decisionTotal/stat.decisionCount/threshold-1) : 0;
   return (1-stat.right/stat.seen)+Math.min(.5,slow);
 }

@@ -1,4 +1,4 @@
-import { config, difficulty, modes, types } from './config.js';
+import { answerInterval, config, difficulty, modes, types } from './config.js';
 import { loadMaster } from './ranking-manager.js';
 import { loadCurriculum, scopeAvailability } from './curriculum.js';
 import { TravelGame, travelTarget } from './travel-game.js';
@@ -19,7 +19,7 @@ const track = $('track');
 const settings = store.settings;
 let travel, optional, optionalResult, reviewQuestion, master, curriculum, selection, game, feedback, notice, result, finishAt, renderedQuestion, displayedCount, backTo, recordVersion;
 let screen = 'menu', lastTime = performance.now(), startNotice = -Infinity, activePointer = null;
-let linkedRun = false, starting = false;
+let linkedRun = false, starting = false, overlayContent = null;
 const nakama = createNakamaAdapter({changed:renderNakama});
 const categoryName = id => master?.categories.find(item=>item.id===id)?.name ?? id;
 const rankingName = id => master?.catalog.find(item=>item.id===id)?.title ?? travel?.common.knowledgeItems.find(item=>item.knowledgeId===id)?.label ?? id;
@@ -124,7 +124,7 @@ function chooseDifficulty() {
   const route=travel.routes.find(r=>r.routeId===selection.routeId);
   const context=playConditions(selection.routeId,selection.lanes);
   page('難易度を選んで出発','<p class="muted">'+escape(route.name+' ／ '+modes[context.mode]+' ／ '+context.scope.label+' ／ '+questionTypes[context.questionType])+'</p><div class="pick-grid quick-difficulty">'+[3,4,5].map(lanes=>
-    '<button class="pick" data-lanes="'+lanes+'" aria-pressed="'+(selection.lanes===lanes)+'"><span class="lane-icon">'+'<i></i>'.repeat(lanes)+'</span>'+difficulty[lanes]+'<small>'+lanes+'択・'+config.gateInterval/1000+'秒</small></button>').join('')+'</div>'+
+    '<button class="pick" data-lanes="'+lanes+'" aria-pressed="'+(selection.lanes===lanes)+'"><span class="lane-icon">'+'<i></i>'.repeat(lanes)+'</span>'+difficulty[lanes]+'<small>'+lanes+'択・'+answerInterval(context.questionType)/1000+'秒</small></button>').join('')+'</div>'+
     (nakama.launch!=='standalone'&&(context.mode==='endless'||travelTarget(context.mode,context.categories)<20)?'<p class="card muted">この設定はなかまひろばの報酬条件（20正答以上）の対象外です。</p>':'')+
     (context.excluded.length?'<p class="muted">候補不足の分野：'+escape(context.excluded.map(c=>c.name).join('、'))+'</p>':'')+
     '<p class="muted">出題区分やモード、学習範囲は設定で変更できます。</p>'+button('course-settings','出題設定を変更'),chooseRoute);
@@ -145,7 +145,7 @@ function setup() {
   if(!categories.length){shortage('この街道・難易度・学習範囲で選択できる分野がありません。');return;}
   const versionId=questionType==='ranking'?master.version:travel.basic.metadata.masterVersion+'-basic';
   const stats=getVersion(store,versionId);
-  const options={travel,categories,lanes,questionType,routeId,journey:store.journey,history:store.history,version:versionId,weakness:id=>settings.weakness?weakness(stats.rankings[id]):0};
+  const options={travel,categories,lanes,questionType,routeId,journey:store.journey,history:store.history,version:versionId,weakness:id=>settings.weakness?weakness(stats.rankings[id],questionType):0};
   let assessment;
   for(let i=0;i<4;i++){
     selection.seed=Math.floor(Math.random()*4294967296);
@@ -172,7 +172,7 @@ function event(name,value) {
     if (linkedRun && value) void nakama.finish(game); else if(linkedRun) nakama.abandon();
     return;
   }
-  if(name==='stamp') { notice='通行印　'+value.name; audio.sound('stamp'); return; }
+  if(name==='stamp') { notice='通行印　'+value.name; audio.advanceTrack(); audio.sound('stamp'); return; }
   if (name === 'count') displayedCount = value;
   if (name === 'start') {
     startNotice = performance.now();
@@ -195,10 +195,11 @@ async function start(practice=false) {
   if (decision==='blocked' || screen==='race') return;
   linkedRun = decision==='linked';
   optional=null; optionalResult=null;
+  audio.selectTrack(store.journey.routes[pendingSelection.routeId]?.next??0);
   const versionId=pendingSelection.questionType==='ranking'?master.version:travel.basic.metadata.masterVersion+'-basic';
   const version=getVersion(store,versionId);
-  game = new TravelGame({ ...pendingSelection, travel, history:store.history,journey:store.journey,persist:()=>saveStore(store),version:versionId,scopeId:pendingSelection.scope.id,curriculumVersion:curriculum.version,rulesVersion:'kaido-2.1',random:seededRandom(pendingSelection.seed),
-    weakness:id=>settings.weakness ? weakness(version.rankings[id]) : 0, emit:event });
+  game = new TravelGame({ ...pendingSelection, travel, history:store.history,journey:store.journey,persist:()=>saveStore(store),version:versionId,scopeId:pendingSelection.scope.id,curriculumVersion:curriculum.version,rulesVersion:'kaido-2.2',random:seededRandom(pendingSelection.seed),
+    weakness:id=>settings.weakness ? weakness(version.rankings[id],pendingSelection.questionType) : 0, emit:event });
   if(!game.question) {nakama.abandon();page('出題候補が不足しています','<p>設定を調整するか新しい出題周回を選んでください。</p>',setup);return;}
   game.phaseStart = performance.now();
   feedback = null;
@@ -227,9 +228,10 @@ function overlay(html) {
     }
     return;
   }
-  if (element.hidden || $('overlay-card').innerHTML !== html) {
+  if (element.hidden || overlayContent !== html) {
     const wasHidden = element.hidden;
     $('overlay-card').innerHTML = html;
+    overlayContent = html;
     element.hidden = false;
     $('race').querySelector('.hud').inert = true;
     track.inert = true;
@@ -250,7 +252,7 @@ function renderRace(now) {
   const projectionTime = ending ? elapsed : anim;
   renderer.draw({
     category:g.category.theme ?? g.category.id, routeId:g.routeId, hard:g.hard, lanes:g.lanes, selected:g.selected, time:projectionTime,
-    gateTime:ending?0:g.nextGate-elapsed,
+    gateTime:ending?0:g.nextGate-elapsed, gateInterval:g.gateInterval,
     options:ending?feedback?.question.options:q.options,
     feedback:effect, runnerTime:anim, finishAge,
     mood:ending?(g.exhausted?'lose':'win'):effect?(effect.correct?'correct':'wrong'):null,
@@ -265,7 +267,7 @@ function renderRace(now) {
   const meter = $('course-progress');
   meter.max = Number.isFinite(g.total)?g.total:g.batchQuota;
   meter.value = Number.isFinite(g.total)?g.correct:g.batchCorrect;
-  set('format',(g.hard?'宿場難問 ／ ':'')+(types[q.type]??'基礎知識'));
+  set('format',(g.hard?'宿場難問 ／ ':'')+(g.retrying?'再挑戦 ／ ':'')+(types[q.type]??'基礎知識'));
   $('track').classList.toggle('hard',g.hard);
   set('question-title',q.questionType==='basic_knowledge'?'':q.title);
   set('prompt',q.prompt);
@@ -285,10 +287,9 @@ function renderRace(now) {
   }
   [...$('candidates').children].forEach((element,lane)=>element.setAttribute('aria-pressed',String(lane===g.selected)));
   if(g.phase==='checkpoint') {
-    audio.stopMusic();
     const p=g.pendingCheckpoint;
     const content=optional&&!optionalResult?'<p>'+escape(optional.prompt)+'</p><div class="optional-options">'+optional.options.map((o,i)=>button('optional-'+i,o.name)).join('')+'</div>':optionalResult?'<p>'+escape(optionalResult)+'</p>':'';
-    overlay('<span class="stamp-art" style="--sx:'+((p.postNumber-1)%3)*50+'%;--sy:'+((Math.floor((p.postNumber-1)/3))%2)*100+'%"></span><strong class="stamp-title">'+escape(p.name)+' 到着</strong><p>通行印 '+(p.fresh?'獲得':'取得済み')+'</p>'+content+'<div class="actions">'+(!optional&&!optionalResult?button('optional','宿場の小さな謎'):'')+button('continue',g.correct===g.total?'結果へ':'旅を続ける',true)+'</div>');
+    overlay('<div class="rest-card'+(optional?' rest-quiz':'')+'"><img class="rest-scene" src="./assets/kaido/rest_at_posttown.webp" width="960" height="640" alt="宿場町の茶屋で旅人がお茶を飲んで休憩しています"><div class="rest-arrival"><div><strong class="stamp-title">'+escape(p.name)+' 到着</strong><p>通行印 '+(p.fresh?'獲得':'取得済み')+'</p></div><span class="stamp-art" style="--sx:'+((p.postNumber-1)%3)*50+'%;--sy:'+((Math.floor((p.postNumber-1)/3))%2)*100+'%"></span></div>'+content+'<div class="actions">'+(!optional&&!optionalResult?button('optional','宿場の小さな謎'):'')+button('continue',g.correct===g.total?'結果へ':'旅を続ける',true)+'</div></div>');
   } else if (g.phase === 'paused') {
     overlay('<strong>ポーズ</strong><div class="actions">'+button('resume','走行を再開',true)+(g.mode==='endless'?button('end','旅を終了'):button('quit','タイトルに戻る'))+'</div>');
   } else if (g.phase === 'countdown') {
@@ -365,7 +366,7 @@ function journal() {
 function help() {
   page('遊び方','<div class="card"><p>問題を読んだら、答えのボタンを直接タップしよう。旅人が選んだ門に自動で移動します。門を通過するまで選び直せます。</p>'+
     '<p>答えをタップ・クリックするだけで選択できます。道路や門もタップできます。スワイプと左右キーで隣のレーン、数字キー1〜5で指定したレーンに移れます。Escでポーズできます。</p>'+
-    '<p>ゲートは'+config.gateInterval/1000+'秒ごと。ミスすると答えが表示され、次は別の問題が来ます。5正答ごとに宿場へ到着し通行印を獲得します。</p></div>'+
+    '<p>ランキングは'+config.gateInterval/1000+'秒、基礎知識は'+config.basicGateInterval/1000+'秒で1問。ミスした問題は選択肢の位置を変えて、正解するまで再出題します。5正答ごとに宿場へ到着し、通行印を獲得します。茶屋で休憩して旅を続けるとBGMが切り替わります。</p></div>'+
     '<h2>出題形式</h2><div class="card"><p>上位・下位比較は選択肢の中で比べます。順位指定は指定の順位を探します。逆引きは対象の順位から指標を探します。連続順位は1位から3位の並びを選びます。</p></div>'+
     '<h2>統計データ</h2><p>統計の年・単位・出典はリザルトの復習画面で確認できます。気候は掲載観測地点の間で比較します。</p>');
 }

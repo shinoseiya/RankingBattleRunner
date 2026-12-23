@@ -4,7 +4,6 @@ for(const name of ['background_tokaido','background_nakasendo','background_check
   const img=new Image(); img.src=new URL('../assets/kaido/'+name+'.webp',import.meta.url); art[name]=img;
 }
 const ready=img=>img.complete&&img.naturalWidth>0;
-const gateRange = config.speed * config.gateInterval / 1000;
 
 const palette = {
   crops: ['#a9dfd6','#f6eab9','#719a56','#a6b761','#d5ca70','farm'],
@@ -189,7 +188,7 @@ export class Renderer {
 
   gate(depth, lanes, options, state, ghost = false) {
     const {ctx,w,h} = this;
-    const {y,width,p} = this.geometry(depth,gateRange);
+    const {y,width,p} = this.geometry(depth,this.gateRange);
     const laneWidth = (ghost ? width : Math.max(width,w*.72))/lanes;
     const halfHeight = limit(h*.087*mix(.65,1.18,p),19,61);
     const labelWidth = laneWidth*.91;
@@ -225,9 +224,10 @@ export class Renderer {
     }
   }
 
-  draw({ category = 'crops', lanes = 4, selected = 1.5, time = 0, gateTime = 1600, options, feedback, mood,
+  draw({ category = 'crops', lanes = 4, selected = 1.5, time = 0, gateTime = 1600, gateInterval=config.gateInterval, options, feedback, mood,
     timeStamp = time, runnerTime = time, finishAge = 0, preview = false, routeId='tokaido', hard=false }) {
     if (!this.resize()) return;
+    this.gateRange=config.speed*gateInterval/1000;
     const {ctx,w,h} = this;
     const background=art[hard?'background_checkpoint':routeId==='tokaido'?'background_tokaido':routeId==='nikko'?'background_checkpoint':'background_nakasendo'];
     if(ready(background)&&ready(art.answer_gates_3variants)&&ready(art.traveler_running_4frames)) {
@@ -294,7 +294,7 @@ export class Renderer {
       }
     }
     this.hitAreas = [];
-    this.gate(gateRange*.91,lanes,null,null,true);
+    this.gate(this.gateRange*.91,lanes,null,null,true);
     if (this.lane === null) this.lane = selected;
     const dt = limit(timeStamp-this.previousTime,0,68);
     this.previousTime = timeStamp;
@@ -323,7 +323,7 @@ export class Renderer {
     }
     runner(ctx,w/2+(this.lane+.5-lanes/2)*pos.width/lanes,pos.y,limit(Math.min(w,h)/410,.58,1.55),runnerTime,mood,finishAge);
   }
-  watercolor({background,lanes,selected,time,gateTime,options,feedback,timeStamp,runnerTime,preview,hard,numbered}) {
+  watercolor({background,lanes,selected,time,gateTime,options,feedback,timeStamp,runnerTime,preview,hard}) {
     const {ctx,w,h}=this;
     this.horizon=h*.33;
     ctx.drawImage(background,0,0,w,h);
@@ -338,7 +338,7 @@ export class Renderer {
         poly(ctx,'#fff4db99',[[w/2+far.width*n-1,far.y],[w/2+far.width*n+1,far.y],[w/2+near.width*n+2,near.y],[w/2+near.width*n-2,near.y]]);
       }
     }
-    const p=this.geometry(Math.max(0,gateTime/1000*config.speed),gateRange);
+    const p=this.geometry(Math.max(0,gateTime/1000*config.speed),this.gateRange);
     this.hitAreas=[];
     const sprite=art.answer_gates_3variants;
     const pos=this.geometry(0);

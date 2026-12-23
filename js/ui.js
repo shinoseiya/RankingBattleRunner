@@ -34,9 +34,9 @@ function breakdown(groups, name) {
   ].map(escape)));
 }
 
-function weakNames(groups, name) {
-  const ids = Object.keys(groups).filter(id => weakness(groups[id]) > 0)
-    .sort((a,b)=>weakness(groups[b])-weakness(groups[a])).slice(0,5);
+function weakNames(groups, name, questionType) {
+  const ids = Object.keys(groups).filter(id => weakness(groups[id],questionType) > 0)
+    .sort((a,b)=>weakness(groups[b],questionType)-weakness(groups[a],questionType)).slice(0,5);
   return ids.length ? ids.map(name).join('、') : '記録なし';
 }
 
@@ -55,7 +55,7 @@ export function resultHtml(game, summary, result, categoryName, linkedLaunch=fal
   return '<p class="muted">'+escape(modes[game.mode]+' ／ '+scopeLabel(game.scopeId)+' ／ '+difficulty[game.lanes]+' ／ データ '+game.version)+'</p>'+
     (result.improved?'<p class="card">★ 自己ベスト更新</p>':'') + (!result.saved?'<p role="alert">端末に記録を保存できませんでした。</p>':'') +
     stats(items) + '<h2>分野別成績</h2>' + breakdown(summary.categories,categoryName) +
-    '<p class="card">苦手分野　'+escape(weakNames(summary.categories,categoryName))+'</p>'+
+    '<p class="card">苦手分野　'+escape(weakNames(summary.categories,categoryName,game.questionType))+'</p>'+
     '<div class="actions">'+button('review','間違えた問題を復習（'+game.misses.length+'）',true)+
     button('again',linkedLaunch?'設定を確認して再挑戦（報酬対象外）':'設定を確認して再挑戦')+button('home','タイトル')+'</div>';
 }
@@ -100,6 +100,7 @@ export function nakamaHtml(link) {
 export function recordsHtml(store, selected, categoryName, rankingName, coverage = [], currentVersion) {
   const versions = [...new Set([...Object.keys(store.versions),currentVersion].filter(Boolean))].sort().reverse();
   const version = store.versions[selected];
+  const questionType=selected?.endsWith('-basic')?'basic_knowledge':'ranking';
   const selection = versions.length ? '<label>データバージョン <select id="record-version">'+versions.map(id=>
     '<option '+(id===selected?'selected ':'')+'value="'+escape(id)+'">'+escape(id)+'</option>').join('')+'</select></label>' : '';
   const total = version?.total ?? blank();
@@ -111,7 +112,7 @@ export function recordsHtml(store, selected, categoryName, rankingName, coverage
     const done=ids?[...ids].filter(ranking=>rankings[ranking]?.seen):[];
     return [label,sessions.reduce((n,s)=>n+s.count,0),
       ratio(sessions.reduce((n,s)=>n+s.total.right,0),sessions.reduce((n,s)=>n+s.total.seen,0)),
-      ids?.size??'—',ids?done.length:'—',ids?ids.size-done.length:'—',ids?done.filter(ranking=>weakness(rankings[ranking])>0).length:'—'].map(escape);
+      ids?.size??'—',ids?done.length:'—',ids?ids.size-done.length:'—',ids?done.filter(ranking=>weakness(rankings[ranking],questionType)>0).length:'—'].map(escape);
   });
   const bests = Object.entries(version?.bests??{}).map(([key,best]) => {
     const [mode,lanes,categories,limit,interval,scopeId,curriculumVersion,rulesVersion,questionType,routeId,detailCategory] = JSON.parse(key);
@@ -121,7 +122,7 @@ export function recordsHtml(store, selected, categoryName, rankingName, coverage
   });
   const mastery = Object.entries(rankings).map(([id,stat])=>[
     rankingName(id), stat.seen,ratio(stat.right,stat.seen),ratio(stat.firstRight,stat.first),
-    stat.first>=5 && stat.firstRight/stat.first>=.8?'定着の目安':weakness(stat)>0?'要復習':'練習中'
+    stat.first>=5 && stat.firstRight/stat.first>=.8?'定着の目安':weakness(stat,questionType)>0?'要復習':'練習中'
   ].map(escape));
   const legacyCount = (version?.count??0)-savedScopes.reduce((n,item)=>n+item.count,0);
   return selection + stats([
@@ -131,7 +132,7 @@ export function recordsHtml(store, selected, categoryName, rankingName, coverage
   ]) + '<h2>学習範囲別</h2>'+table(['学習範囲','プレイ回数','正答率','出題可能','回答済み','未出題','苦手'],byScope)+
   (legacyCount>0?'<p class="muted">旧仕様のプレイ '+legacyCount+'回</p>':'')+
   '<p class="muted">出題可能数は3〜5択の合計から重複を除いた数です。回答済みと苦手の集計には、学習範囲を横断した回答履歴を使います。</p>'+
-  '<p class="card">苦手ランキング　'+escape(weakNames(rankings,rankingName))+'</p>'+
+  '<p class="card">苦手ランキング　'+escape(weakNames(rankings,rankingName,questionType))+'</p>'+
   '<h2>学習範囲・難易度別の自己ベスト</h2>' +(bests.length ? table(['学習範囲','モード','難易度','分野','条件','間隔','分類版／ルール版','記録'],bests) : '<p>完走記録はまだありません。</p>')+
   '<h2>分野別</h2>'+breakdown(version?.categories??{},categoryName)+'<h2>ランキング別の習熟状況</h2>'+
   (mastery.length?table(['指標','回答数','正答率','初回正答率','習熟の目安'],mastery):'<p>まだ回答記録がありません。</p>')+
